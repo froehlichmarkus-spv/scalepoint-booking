@@ -340,6 +340,11 @@ defmodule TymeslotWeb.Router do
       live "/dashboard/plan", DashboardLive, :plan
     end
 
+    # Plain posts so checkout and the portal still open when the LiveView
+    # socket is down. The plan page buttons submit these forms.
+    post "/dashboard/plan/checkout", Dashboard.PlanBillingController, :checkout
+    post "/dashboard/plan/portal", Dashboard.PlanBillingController, :portal
+
     post "/dashboard/payments/connect", Dashboard.PaymentsController, :connect
 
     # Where Stripe sends the host back; must equal `StripeConnectOAuth.redirect_uri/0`.

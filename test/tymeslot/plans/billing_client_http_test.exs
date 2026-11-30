@@ -165,6 +165,31 @@ defmodule Tymeslot.Plans.BillingClientHTTPTest do
              HTTP.create_portal(user, "/dashboard/plan")
   end
 
+  test "a non-https portal return url is replaced with the canonical plan page" do
+    with_config(:tymeslot,
+      plans: [
+        billing_url: "https://billing.test",
+        billing_api_key: "test-key",
+        public_base_url: "http://127.0.0.1:4000"
+      ]
+    )
+
+    user = insert(:user)
+
+    expect(Tymeslot.HTTPClientMock, :request, fn :post, url, body, _headers, _opts ->
+      assert url == "https://billing.test/v1/portal-sessions"
+      decoded = Jason.decode!(body)
+
+      assert decoded["return_url"] ==
+               "https://book.scalepoint-ventures.com/dashboard/plan"
+
+      {:ok, %{status: 200, body: %{"url" => "https://billing.stripe.com/session"}}}
+    end)
+
+    assert {:ok, %{url: "https://billing.stripe.com/session"}} =
+             HTTP.create_portal(user, "http://127.0.0.1:4000/dashboard/plan")
+  end
+
   test "the signed portal link matches the published vector and stays within 14 days" do
     sig = PortalLink.sign("connect", "acc_1", 2_000_000_000, "unit-test-connect-secret")
     assert sig == "8f9447d0fb3a84b42e10210ccd4d6cd1096cd4674d2a4805258fc4ad748a4deb"

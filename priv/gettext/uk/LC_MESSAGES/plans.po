@@ -210,5 +210,25 @@ msgstr "Prices are net. VAT IDs for reverse charge are collected by billing."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Billing is unavailable. Try again in a moment."
-msgstr "Billing is unavailable. Try again in a moment."
+msgid "Payment failed. Update your payment method."
+msgstr "Платіж не пройшов. Оновіть спосіб оплати."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Payment failed. Update your payment method. Pro stays available until %{date}."
+msgstr "Платіж не пройшов. Оновіть спосіб оплати. Pro лишається доступним до %{date}."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro features are paused."
+msgstr "Функції Pro призупинено."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Reactivate Pro"
+msgstr "Відновити Pro"
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "net, plus VAT"
+msgstr "без ПДВ"

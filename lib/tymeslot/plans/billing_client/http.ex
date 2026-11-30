@@ -119,8 +119,18 @@ defmodule Tymeslot.Plans.BillingClient.HTTP do
     end
   end
 
+  # Stripe's portal session requires an absolute https return address. A
+  # relative path, or a configured base that is not https, is replaced with
+  # the public plan page. A caller-supplied https URL is kept, so a staging
+  # host can override the canonical one.
+  @canonical_portal "https://book.scalepoint-ventures.com/dashboard/plan"
+
   defp portal_return_url(url) do
-    if ReturnUrls.https?(url), do: url, else: ReturnUrls.portal()
+    cond do
+      ReturnUrls.https?(url) -> url
+      ReturnUrls.https?(ReturnUrls.portal()) -> ReturnUrls.portal()
+      true -> @canonical_portal
+    end
   end
 
   defp url_param(urls, key) when is_map(urls) do

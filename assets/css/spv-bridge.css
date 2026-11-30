@@ -206,3 +206,27 @@ h1,
   font-family: var(--spv-font-ui);
   font-size: 14px;
 }
+
+/* The plan actions sit in their own stacking context and accept pointer
+   events even when a parent turns them off. The forms stay real boxes:
+   `display: contents` would let a pointer click miss the submit buttons. */
+.gos-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.gos-plan-actions form {
+  display: flex;
+  margin: 0;
+}
+
+.gos-plan-actions button {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
