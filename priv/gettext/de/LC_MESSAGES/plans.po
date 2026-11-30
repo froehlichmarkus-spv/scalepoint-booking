@@ -210,5 +210,25 @@ msgstr "Preise sind netto. USt-IdNr. für das Reverse-Charge-Verfahren erhebt di
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Billing is unavailable. Try again in a moment."
-msgstr "Die Abrechnung ist nicht erreichbar. Versuch es gleich noch einmal."
+msgid "Payment failed. Update your payment method."
+msgstr "Die Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Payment failed. Update your payment method. Pro stays available until %{date}."
+msgstr "Die Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode. Pro bleibt verfügbar bis %{date}."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro features are paused."
+msgstr "Pro-Funktionen sind pausiert."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Reactivate Pro"
+msgstr "Pro reaktivieren"
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "net, plus VAT"
+msgstr "netto zzgl. MwSt."

@@ -307,9 +307,13 @@ defmodule TymeslotWeb.DashboardLive do
             </div>
           </div>
         <% end %>
-        <div class={
-          if @live_action == :calendar, do: "flex-1 min-h-0 flex flex-col", else: "contents"
-        }>
+        <%!-- A real box, not `display: contents`. A contents ancestor has no box
+             of its own, and Chrome's hit test then reports this div's parent
+             for a pointer click inside the section. Playwright's locator.click
+             follows that hit test, so the click never reaches a button here.
+             HTMLElement.click() dispatches on the button anyway, which is why
+             that path still fired phx-click. --%>
+        <div class={@live_action == :calendar && "flex-1 min-h-0 flex flex-col"}>
           <%= if @should_render_feature do %>
             <.live_component
               module={@component_module}
