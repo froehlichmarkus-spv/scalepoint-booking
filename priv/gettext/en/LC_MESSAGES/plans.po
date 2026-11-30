@@ -232,3 +232,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "net, plus VAT"
 msgstr ""
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "Payment didn't go through. Update your card in billing."
+msgstr ""
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "That didn't work. Try again."
+msgstr ""
