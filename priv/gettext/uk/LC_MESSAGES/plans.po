@@ -196,7 +196,7 @@ msgstr "Ваш логотип і колір акценту входять до P
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
 msgid "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
-msgstr "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
+msgstr "Оплата BookDesk24 ще не підключена. Спробуйте пізніше або напишіть на %{email}."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -232,3 +232,13 @@ msgstr "Відновити Pro"
 #, elixir-autogen, elixir-format
 msgid "net, plus VAT"
 msgstr "без ПДВ"
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "Payment didn't go through. Update your card in billing."
+msgstr "Платіж не пройшов. Оновіть картку в розділі оплати."
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "That didn't work. Try again."
+msgstr "Не вдалося. Спробуйте ще раз."

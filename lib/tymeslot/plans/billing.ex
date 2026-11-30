@@ -73,20 +73,17 @@ defmodule Tymeslot.Plans.Billing do
   end
 
   @doc """
-  Sentence shown while growth-os-billing is not connected.
+  Sentence shown while billing is not connected.
 
-  Always the informal German catalog entry, with the product name and the
-  support address.
+  The product name and the support address, in the current locale.
   """
   @spec unavailable_message() :: String.t()
   def unavailable_message do
-    Gettext.with_locale(TymeslotWeb.Gettext, "de", fn ->
-      dgettext(
-        "plans",
-        "BookDesk24 billing is not connected yet. Try again later or write to %{email}.",
-        email: ErrorHTML.support_email()
-      )
-    end)
+    dgettext(
+      "plans",
+      "BookDesk24 billing is not connected yet. Try again later or write to %{email}.",
+      email: ErrorHTML.support_email()
+    )
   end
 
   @doc """
@@ -94,7 +91,7 @@ defmodule Tymeslot.Plans.Billing do
   """
   @spec action_failed_message() :: String.t()
   def action_failed_message do
-    "Das hat nicht geklappt. Versuch es noch einmal. That didn't work. Try again."
+    dgettext("plans", "That didn't work. Try again.")
   end
 
   @doc "Shown when checkout or the portal did not return a page to open."
@@ -108,8 +105,7 @@ defmodule Tymeslot.Plans.Billing do
   """
   @spec payment_failed_message() :: String.t()
   def payment_failed_message do
-    "Die Zahlung ist nicht durchgegangen. Aktualisiere deine Karte in der Abrechnung. " <>
-      "Payment didn't go through. Update your card in billing."
+    dgettext("plans", "Payment didn't go through. Update your card in billing.")
   end
 
   defp signed_portal(user) do

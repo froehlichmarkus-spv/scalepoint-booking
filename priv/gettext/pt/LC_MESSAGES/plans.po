@@ -196,7 +196,7 @@ msgstr "Sua logo e a cor de destaque fazem parte do Pro."
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
 msgid "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
-msgstr "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
+msgstr "A cobrança do BookDesk24 ainda não está conectada. Tente de novo mais tarde ou escreva para %{email}."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -232,3 +232,13 @@ msgstr "Reativar o Pro"
 #, elixir-autogen, elixir-format
 msgid "net, plus VAT"
 msgstr "líquido, mais IVA"
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "Payment didn't go through. Update your card in billing."
+msgstr "O pagamento não foi concluído. Atualize o cartão na cobrança."
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "That didn't work. Try again."
+msgstr "Não deu certo. Tente novamente."

@@ -232,3 +232,13 @@ msgstr "Pro reaktivieren"
 #, elixir-autogen, elixir-format
 msgid "net, plus VAT"
 msgstr "netto zzgl. MwSt."
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "Payment didn't go through. Update your card in billing."
+msgstr "Die Zahlung ist nicht durchgegangen. Aktualisiere deine Karte in der Abrechnung."
+
+#: lib/tymeslot/plans/billing.ex
+#, elixir-autogen, elixir-format
+msgid "That didn't work. Try again."
+msgstr "Das hat nicht geklappt. Versuch es noch einmal."
