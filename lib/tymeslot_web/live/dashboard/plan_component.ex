@@ -280,7 +280,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   defp format_date(%DateTime{} = dt), do: Calendar.strftime(dt, "%Y-%m-%d")
 
   defp format_locale_date(%DateTime{} = dt) do
-    locale = Gettext.get_locale(TymeslotWeb.Gettext) || "en"
+    locale = Gettext.get_locale(TymeslotWeb.Gettext)
     LocaleFormat.format_date(DateTime.to_date(dt), locale)
   end
 
