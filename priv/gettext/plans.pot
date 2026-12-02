@@ -235,3 +235,18 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "That didn't work. Try again."
 msgstr ""
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro ends at the end of this period. You keep all Pro features until then."
+msgstr ""
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro ends on %{date}. You keep all Pro features until then."
+msgstr ""
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Resume subscription"
+msgstr ""

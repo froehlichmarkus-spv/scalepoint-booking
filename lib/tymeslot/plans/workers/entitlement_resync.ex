@@ -1,7 +1,8 @@
 defmodule Tymeslot.Plans.Workers.EntitlementResync do
   @moduledoc """
-  Pulls entitlements for trials, past-due accounts, and periods that have
-  ended, so a missed webhook does not leave a host on the wrong plan.
+  Pulls entitlements for trials, past-due accounts, subscriptions set to
+  end at the period close, and periods that have ended, so a missed webhook
+  does not leave a host on the wrong plan.
   """
 
   use Oban.Worker, queue: :plans, max_attempts: 5

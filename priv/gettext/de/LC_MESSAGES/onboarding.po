@@ -121,7 +121,7 @@ msgstr "Dein Kalender ist die Startseite. Termine, Verfügbarkeit, Integrationen
 #: lib/tymeslot/onboarding/dashboard_tour.ex
 #, elixir-autogen, elixir-format
 msgid "Open it to connect a calendar, customise your booking page, and share your link. It disappears once every step is done."
-msgstr "Open it to connect a calendar, customise your booking page, and share your link. It disappears once every step is done.Öffne sie, um einen Kalender zu verbinden, deine Buchungsseite anzupassen und deinen Link zu teilen. Du verschwindet, sobald alle Schritte erledigt sind."
+msgstr "Öffne sie, um einen Kalender zu verbinden, deine Buchungsseite anzupassen und deinen Link zu teilen. Du verschwindet, sobald alle Schritte erledigt sind."
 
 #: lib/tymeslot/onboarding/dashboard_tour.ex
 #, elixir-autogen, elixir-format

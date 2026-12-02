@@ -11,6 +11,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   use Gettext, backend: TymeslotWeb.Gettext
 
   alias Tymeslot.Plans
+  alias TymeslotWeb.Helpers.LocaleFormat
 
   @impl Phoenix.LiveComponent
   def update(assigns, socket) do
@@ -63,9 +64,10 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
             </p>
             <div id="plan-actions" class="gos-plan-actions">
               <.billing_form
-                :if={@billing_state == :paused}
+                :if={portal_first?(@billing_state)}
                 id="plan-portal"
                 action={~p"/dashboard/plan/portal"}
+                class={if(canceling?(@billing_state), do: "gap-2")}
               >
                 <.portal_button state={@billing_state} />
               </.billing_form>
@@ -97,7 +99,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
                 </button>
               </.billing_form>
               <.billing_form
-                :if={@billing_state != :paused}
+                :if={not portal_first?(@billing_state)}
                 id="plan-portal"
                 action={~p"/dashboard/plan/portal"}
               >
@@ -137,11 +139,12 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
 
   attr :id, :string, required: true
   attr :action, :string, required: true
+  attr :class, :any, default: nil
   slot :inner_block, required: true
 
   defp billing_form(assigns) do
     ~H"""
-    <form id={@id} action={@action} method="post" novalidate>
+    <form id={@id} action={@action} method="post" class={@class} novalidate>
       <input type="hidden" name="_csrf_token" value={Phoenix.Controller.get_csrf_token()} />
       {render_slot(@inner_block)}
     </form>
@@ -151,14 +154,25 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   attr :state, :any, required: true
 
   defp portal_button(assigns) do
+    assigns = assign(assigns, :canceling, canceling?(assigns.state))
+
     ~H"""
+    <button
+      :if={@canceling}
+      id="plan-resume-subscription"
+      type="submit"
+      class="action-button action-button--primary"
+      data-testid="resume-subscription"
+    >
+      {dgettext("plans", "Resume subscription")}
+    </button>
     <button
       id="plan-manage-billing"
       type="submit"
-      class={portal_class(@state)}
-      data-testid={portal_testid(@state)}
+      class={if(@canceling, do: "action-button action-button--secondary", else: portal_class(@state))}
+      data-testid={if(@canceling, do: "manage-billing", else: portal_testid(@state))}
     >
-      {portal_label(@state)}
+      {if(@canceling, do: dgettext("plans", "Manage billing"), else: portal_label(@state))}
     </button>
     """
   end
@@ -189,6 +203,12 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   end
 
   defp billing_state(_plan, %{status: status}) when status in ["past_due", "unpaid"], do: :paused
+
+  defp billing_state(:pro, %{cancel_at_period_end: true, current_period_end: %DateTime{} = ends}) do
+    {:canceling, ends}
+  end
+
+  defp billing_state(:pro, %{cancel_at_period_end: true}), do: :canceling
   defp billing_state(:pro, _entitlement), do: :active
   defp billing_state(_plan, _entitlement), do: :free
 
@@ -203,6 +223,21 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
       "plans",
       "Payment failed. Update your payment method. Pro stays available until %{date}.",
       date: format_date(until)
+    )
+  end
+
+  defp plan_line({:canceling, %DateTime{} = ends}) do
+    dgettext(
+      "plans",
+      "Pro ends on %{date}. You keep all Pro features until then.",
+      date: format_locale_date(ends)
+    )
+  end
+
+  defp plan_line(:canceling) do
+    dgettext(
+      "plans",
+      "Pro ends at the end of this period. You keep all Pro features until then."
     )
   end
 
@@ -221,6 +256,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
 
   defp state_name({:trialing, _ends}), do: "trialing"
   defp state_name({:past_due, _until}), do: "past_due"
+  defp state_name({:canceling, _ends}), do: "canceling"
   defp state_name(state), do: Atom.to_string(state)
 
   defp state_testid({:past_due, _until}), do: "payment-failed"
@@ -230,9 +266,23 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   defp state_class(_state), do: "gos-plan-muted"
 
   defp state_role({:past_due, _until}), do: "alert"
+  defp state_role({:canceling, _ends}), do: "status"
+  defp state_role(:canceling), do: "status"
   defp state_role(_state), do: nil
 
+  defp canceling?({:canceling, _ends}), do: true
+  defp canceling?(:canceling), do: true
+  defp canceling?(_state), do: false
+
+  defp portal_first?(:paused), do: true
+  defp portal_first?(state), do: canceling?(state)
+
   defp format_date(%DateTime{} = dt), do: Calendar.strftime(dt, "%Y-%m-%d")
+
+  defp format_locale_date(%DateTime{} = dt) do
+    locale = Gettext.get_locale(TymeslotWeb.Gettext) || "en"
+    LocaleFormat.format_date(DateTime.to_date(dt), locale)
+  end
 
   defp price_note("2 months free"), do: dgettext("plans", "2 months free")
   defp price_note(note), do: note
