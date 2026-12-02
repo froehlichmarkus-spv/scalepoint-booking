@@ -81,6 +81,7 @@ defmodule Tymeslot.Plans.Queries do
       from e in Entitlement,
         where:
           e.status in ["trialing", "past_due"] or
+            e.cancel_at_period_end == true or
             (not is_nil(e.current_period_end) and e.current_period_end < ^now),
         select: e.user_id
     )
