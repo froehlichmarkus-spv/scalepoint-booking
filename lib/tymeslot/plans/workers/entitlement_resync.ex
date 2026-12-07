@@ -7,6 +7,8 @@ defmodule Tymeslot.Plans.Workers.EntitlementResync do
 
   use Oban.Worker, queue: :plans, max_attempts: 5
 
+  require Logger
+
   alias Tymeslot.Plans
   alias Tymeslot.Plans.BillingClient
   alias Tymeslot.Plans.Queries
@@ -39,18 +41,42 @@ defmodule Tymeslot.Plans.Workers.EntitlementResync do
   defp sync(user_id) do
     case BillingClient.get_entitlement(user_id) do
       {:ok, body} ->
-        payload = %{
-          "data" => body["data"] || body,
-          "version" => body["version"] || body["source_version"]
-        }
+        store_snapshot(user_id, body)
 
-        _unused9 = Plans.upsert_entitlement(payload)
+      {:error, reason} when reason in [:not_found, {:http, 404}] ->
         :ok
 
-      {:error, :not_found} ->
+      {:error, _other} ->
+        {:error, :retry_later}
+    end
+  rescue
+    error in [DBConnection.ConnectionError] ->
+      Logger.warning("Billing resync storage is not ready", reason: Exception.message(error))
+      {:error, :retry_later}
+  end
+
+  defp store_snapshot(user_id, body) do
+    payload = %{
+      "data" => body["data"] || body,
+      "version" => body["version"] || body["source_version"]
+    }
+
+    case Plans.upsert_entitlement(payload) do
+      {:ok, _entitlement} ->
         :ok
 
-      {:error, _unused16} ->
+      {:error, :unknown_account} ->
+        Logger.info("Billing resync skipped an unknown account", user_id: user_id)
+        :ok
+
+      {:error, :invalid_entitlement} ->
+        Logger.warning("Billing resync ignored an unreadable entitlement", user_id: user_id)
+        :ok
+
+      {:error, :not_ready} ->
+        {:error, :retry_later}
+
+      {:error, _other} ->
         {:error, :retry_later}
     end
   end

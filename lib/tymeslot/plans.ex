@@ -8,6 +8,8 @@ defmodule Tymeslot.Plans do
   self-host behaviour.
   """
 
+  require Logger
+
   alias Tymeslot.Features
   alias Tymeslot.Plans.Entitlement
   alias Tymeslot.Plans.Queries
@@ -176,20 +178,15 @@ defmodule Tymeslot.Plans do
   @doc "Writes an entitlement when `source_version` is not older than the stored one."
   @spec upsert_entitlement(map()) :: {:ok, Entitlement.t()} | {:error, term()}
   def upsert_entitlement(attrs) when is_map(attrs) do
-    case normalize(attrs) do
+    case prepare_entitlement(attrs) do
       {:ok, normalized} ->
-        result =
-          Repo.transaction(fn ->
-            write_entitlement(normalized)
-          end)
-
-        with {:ok, entitlement} <- result do
+        with {:ok, entitlement} <- commit_write(normalized) do
           invalidate(entitlement.user_id)
           {:ok, entitlement}
         end
 
-      :error ->
-        {:error, :invalid_entitlement}
+      {:error, reason} ->
+        {:error, reason}
     end
   end
 
@@ -197,33 +194,33 @@ defmodule Tymeslot.Plans do
   Applies one billing event. A repeated `id` is `{:ok, :duplicate}`. An older
   version does not change the row. The caller commits before answering 2xx.
   """
-  @spec ingest_event(map()) :: {:ok, Entitlement.t() | :duplicate | :ignored} | {:error, term()}
-  def ingest_event(%{"id" => event_id, "type" => type} = payload) when is_binary(event_id) do
+  @spec ingest_event(map()) ::
+          {:ok, Entitlement.t() | :duplicate | :ignored | :recorded} | {:error, term()}
+  def ingest_event(%{"id" => event_id, "type" => type} = payload)
+      when is_binary(event_id) and is_binary(type) do
     result =
-      Repo.transaction(fn ->
-        case reserve_delivery(event_id) do
-          :duplicate ->
-            :duplicate
-
-          :ok ->
-            if type == "entitlement.updated" do
-              case normalize(payload) do
-                {:ok, attrs} -> write_entitlement(attrs)
-                :error -> Repo.rollback(:invalid_entitlement)
-              end
-            else
-              :ignored
-            end
-        end
-      end)
+      try do
+        Repo.transaction(fn -> apply_event(event_id, type, payload) end)
+      rescue
+        error in [Ecto.ConstraintError, DBConnection.ConnectionError] ->
+          storage_failure(error)
+      end
 
     case result do
       {:ok, %Entitlement{} = entitlement} ->
         invalidate(entitlement.user_id)
         {:ok, entitlement}
 
+      {:ok, :recorded} = recorded ->
+        Logger.info("Billing refund issued", reason: event_id)
+        recorded
+
       {:ok, other} ->
         {:ok, other}
+
+      {:error, :unknown_account} = error ->
+        Logger.warning("Billing event for an unknown account", reason: external_label(payload))
+        error
 
       {:error, reason} ->
         {:error, reason}
@@ -268,6 +265,83 @@ defmodule Tymeslot.Plans do
     )
 
     :ok
+  end
+
+  defp apply_event(event_id, type, payload) do
+    case reserve_delivery(event_id) do
+      :duplicate ->
+        :duplicate
+
+      :ok ->
+        case type do
+          "entitlement.updated" ->
+            case prepare_entitlement(payload) do
+              {:ok, attrs} -> write_entitlement(attrs)
+              {:error, reason} -> Repo.rollback(reason)
+            end
+
+          "refund.issued" ->
+            :recorded
+
+          _other ->
+            :ignored
+        end
+    end
+  end
+
+  defp prepare_entitlement(attrs) do
+    data = Map.get(attrs, "data") || Map.get(attrs, :data) || attrs
+
+    if unknown_account?(attrs, data) do
+      {:error, :unknown_account}
+    else
+      case normalize(attrs) do
+        {:ok, normalized} -> {:ok, normalized}
+        :error -> {:error, :invalid_entitlement}
+      end
+    end
+  end
+
+  defp unknown_account?(attrs, data) do
+    external = field(data, :external_user_id) || field(attrs, :external_user_id)
+    user_id = user_id_of(attrs, data)
+
+    cond do
+      is_integer(user_id) -> is_nil(Queries.get_user(user_id))
+      is_binary(external) and external != "" -> true
+      true -> false
+    end
+  end
+
+  defp external_label(payload) do
+    data = Map.get(payload, "data") || payload
+    value = field(data, :external_user_id) || field(payload, :external_user_id)
+
+    case value do
+      binary when is_binary(binary) -> String.slice(binary, 0, 80)
+      _missing -> "missing"
+    end
+  end
+
+  defp commit_write(attrs) do
+    Repo.transaction(fn -> write_entitlement(attrs) end)
+  rescue
+    error in [Ecto.ConstraintError, DBConnection.ConnectionError] ->
+      storage_failure(error)
+  end
+
+  defp storage_failure(%Ecto.ConstraintError{type: :foreign_key}) do
+    {:error, :unknown_account}
+  end
+
+  defp storage_failure(%DBConnection.ConnectionError{} = error) do
+    Logger.warning("Billing storage is not ready", reason: Exception.message(error))
+    {:error, :not_ready}
+  end
+
+  defp storage_failure(%Ecto.ConstraintError{} = error) do
+    Logger.warning("Billing storage rejected the write", reason: Exception.message(error))
+    {:error, :invalid_entitlement}
   end
 
   defp write_entitlement(attrs) do
