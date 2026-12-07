@@ -38,14 +38,17 @@ defmodule TymeslotWeb.CalendarSurfaceHelpers do
 
   @doc """
   Signs in a new organiser. Options: `timezone` (default `"Europe/London"`),
-  `preferences` (a keyword list merged into the stored calendar preferences).
+  `locale` (saved interface language; omitted leaves it unset), `preferences`
+  (a keyword list merged into the stored calendar preferences).
   """
   @spec owner(Conn.t(), keyword()) :: %{conn: Conn.t(), user: map(), integration: map()}
   def owner(conn, opts \\ []) do
     ClockHelpers.freeze_clock(@now)
     TestMocks.stub_no_calendar_events()
 
-    user = insert(:user, onboarding_completed_at: @now)
+    user_attrs = [onboarding_completed_at: @now]
+    user_attrs = maybe_locale(user_attrs, Keyword.get(opts, :locale))
+    user = insert(:user, user_attrs)
     insert(:profile, user: user, timezone: Keyword.get(opts, :timezone, "Europe/London"))
 
     preferences =
@@ -76,6 +79,9 @@ defmodule TymeslotWeb.CalendarSurfaceHelpers do
 
     %{conn: conn, user: user, integration: integration}
   end
+
+  defp maybe_locale(attrs, locale) when is_binary(locale), do: Keyword.put(attrs, :locale, locale)
+  defp maybe_locale(attrs, _unset), do: attrs
 
   @doc "A synced, timed event on one of `integration`'s calendars."
   @spec event(map(), String.t(), String.t(), DateTime.t(), pos_integer(), keyword()) :: map()

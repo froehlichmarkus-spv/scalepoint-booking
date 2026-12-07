@@ -15,6 +15,7 @@ defmodule Tymeslot.PlansTest do
   alias Tymeslot.Plans.BookingChrome
   alias Tymeslot.Plans.Entitlement
   alias Tymeslot.Plans.PlanAccess
+  alias Tymeslot.Plans.Queries
   alias Tymeslot.Plans.Webhook
   alias Tymeslot.Repo
   alias Tymeslot.ThemeCustomizations.Tokens
@@ -223,6 +224,41 @@ defmodule Tymeslot.PlansTest do
 
     {ts, sig} = Webhook.signature_headers(nil, nil, "t=#{now},v1=#{hex(body, now)}")
     assert Webhook.verify(body, ts, sig) == :ok
+  end
+
+  test "a cancellation scheduled for the period end is stored and resynced", %{user: user} do
+    ends = DateTime.utc_now() |> DateTime.add(10, :day) |> DateTime.truncate(:second)
+
+    assert {:ok, saved} =
+             Plans.upsert_entitlement(%{
+               "version" => 2,
+               "data" => %{
+                 "external_user_id" => "booking:#{user.id}",
+                 "plan" => "pro",
+                 "status" => "active",
+                 "cancel_at_period_end" => true,
+                 "current_period_end" => DateTime.to_iso8601(ends)
+               }
+             })
+
+    assert saved.cancel_at_period_end
+    assert DateTime.compare(saved.current_period_end, ends) == :eq
+    assert user.id in Queries.due_user_ids(DateTime.utc_now(:second))
+
+    assert {:ok, resumed} =
+             Plans.upsert_entitlement(%{
+               "version" => 3,
+               "data" => %{
+                 "external_user_id" => "booking:#{user.id}",
+                 "plan" => "pro",
+                 "status" => "active",
+                 "cancel_at_period_end" => false,
+                 "current_period_end" => DateTime.to_iso8601(ends)
+               }
+             })
+
+    refute resumed.cancel_at_period_end
+    refute user.id in Queries.due_user_ids(DateTime.utc_now(:second))
   end
 
   test "past_due after grace and canceled are free", %{user: user} do

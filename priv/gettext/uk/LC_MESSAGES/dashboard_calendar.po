@@ -196,23 +196,17 @@ msgstr[2] "%{account} isn't responding. %{count} changes are saved here and will
 #: lib/tymeslot_web/live/dashboard/calendar/sync_banner.ex
 #, elixir-autogen, elixir-format
 msgid "%{account} isn't responding. Its events may be out of date."
-msgstr "%{account} isn't responding. Its events may be out of date."
-"Обліковий запис %{account} не відповідає. Його події можуть бути "
-"застарілими."
+msgstr "Обліковий запис %{account} не відповідає. Його події можуть бути застарілими."
 
 #: lib/tymeslot_web/live/dashboard/calendar/sync_banner.ex
 #, elixir-autogen, elixir-format
 msgid "%{account} isn't responding. Your change to “%{title}” is saved here and will be sent automatically."
-msgstr "%{account} isn't responding. Your change to “%{title}” is saved here and will be sent automatically."
-"Обліковий запис %{account} не відповідає. Вашу зміну в події «%{title}» "
-"збережено тут, і її буде надіслано автоматично."
+msgstr "Обліковий запис %{account} не відповідає. Вашу зміну в події «%{title}» збережено тут, і її буде надіслано автоматично."
 
 #: lib/tymeslot_web/live/dashboard/calendar/sync_banner.ex
 #, elixir-autogen, elixir-format
 msgid "%{account} needs you to sign in again. Until you do, its events may be out of date."
-msgstr "%{account} needs you to sign in again. Until you do, its events may be out of date."
-"Потрібно знову увійти в обліковий запис %{account}. Доти його події можуть "
-"бути застарілими."
+msgstr "Потрібно знову увійти в обліковий запис %{account}. Доти його події можуть бути застарілими."
 
 #: lib/tymeslot_web/live/dashboard/calendar/preview.ex
 #, elixir-autogen, elixir-format
@@ -309,12 +303,7 @@ msgstr "Інша подія саме переміщується. Спробуй�
 #: lib/tymeslot_web/live/dashboard/calendar/shortcut_help.ex
 #, elixir-autogen, elixir-format
 msgid "Arrow keys move between events. Press C to add an event at the next free time. Press Enter to open the focused event, E to edit it, and M to move it: arrow keys then shift it, Shift with the arrow keys changes its length, Enter confirms and Escape cancels. Press Delete to delete the event and Ctrl Z (Cmd Z on a Mac) to undo."
-msgstr "Arrow keys move between events. Press C to add an event at the next free time. Press Enter to open the focused event, E to edit it, and M to move it: arrow keys then shift it, Shift with the arrow keys changes its length, Enter confirms and Escape cancels. Press Delete to delete the event and Ctrl Z (Cmd Z on a Mac) to undo."
-"Клавіші зі стрілками переходять між подіями. Натисніть C, щоб додати подію "
-"на найближчий вільний час. Натисніть Enter, щоб відкрити вибрану подію, E, "
-"щоб її редагувати, і M, щоб перемістити: тоді стрілки зсувають її, Shift зі "
-"стрілками змінює тривалість, Enter підтверджує, а Escape скасовує. Натисніть"
-" Delete, щоб видалити подію, і Ctrl Z (Cmd Z на Mac), щоб скасувати дію."
+msgstr "Клавіші зі стрілками переходять між подіями. Натисніть C, щоб додати подію на найближчий вільний час. Натисніть Enter, щоб відкрити вибрану подію, E, щоб її редагувати, і M, щоб перемістити: тоді стрілки зсувають її, Shift зі стрілками змінює тривалість, Enter підтверджує, а Escape скасовує. Натисніть Delete, щоб видалити подію, і Ctrl Z (Cmd Z на Mac), щоб скасувати дію."
 
 #: lib/tymeslot_web/live/dashboard/calendar/client_strings.ex
 #, elixir-autogen, elixir-format
@@ -525,9 +514,7 @@ msgstr "Перенесено на %{when}"
 #: lib/tymeslot_web/live/dashboard/calendar/client_strings.ex
 #, elixir-autogen, elixir-format
 msgid "Moving %{title}, %{when}. Arrow keys move it, Shift with Up or Down changes how long it lasts, Enter saves, Escape cancels."
-msgstr "Moving %{title}, %{when}. Arrow keys move it, Shift with Up or Down changes how long it lasts, Enter saves, Escape cancels."
-"Переміщення: %{title}, %{when}. Стрілки переміщують подію, Shift зі стрілкою"
-" вгору або вниз змінює тривалість, Enter зберігає, Esc скасовує."
+msgstr "Переміщення: %{title}, %{when}. Стрілки переміщують подію, Shift зі стрілкою вгору або вниз змінює тривалість, Enter зберігає, Esc скасовує."
 
 #: lib/tymeslot_web/live/dashboard/calendar/period_labels.ex
 #, elixir-autogen, elixir-format
@@ -708,9 +695,7 @@ msgstr "Цей календар не приймає правила повтор�
 #: lib/tymeslot_web/live/dashboard/calendar_edit_messages.ex
 #, elixir-autogen, elixir-format
 msgid "This event is moving to another calendar. Please make the change once it has moved."
-msgstr "This event is moving to another calendar. Please make the change once it has moved."
-"Ця подія переміщується до іншого календаря. Внесіть зміну, коли переміщення "
-"завершиться."
+msgstr "Ця подія переміщується до іншого календаря. Внесіть зміну, коли переміщення завершиться."
 
 #: lib/tymeslot_web/live/dashboard/calendar/deletion.ex
 #, elixir-autogen, elixir-format
@@ -725,9 +710,7 @@ msgstr "Це бронювання. Перенесіть або скасуйте 
 #: lib/tymeslot_web/live/dashboard/calendar/delete_confirm_modal.ex
 #, elixir-autogen, elixir-format
 msgid "This is the calendar copy of a booking. Deleting it cancels the booking and tells the guest."
-msgstr "This is the calendar copy of a booking. Deleting it cancels the booking and tells the guest."
-"Це копія бронювання в календарі. Якщо її видалити, бронювання буде "
-"скасовано, а гість отримає повідомлення."
+msgstr "Це копія бронювання в календарі. Якщо її видалити, бронювання буде скасовано, а гість отримає повідомлення."
 
 #: lib/tymeslot_web/live/dashboard/calendar/deletion.ex
 #, elixir-autogen, elixir-format
@@ -752,16 +735,12 @@ msgstr "Перегляд"
 #: lib/tymeslot_web/live/dashboard/calendar/sync_status.ex
 #, elixir-autogen, elixir-format
 msgid "You've asked for several syncs recently. Try again in a few minutes."
-msgstr "You've asked for several syncs recently. Try again in a few minutes."
-"Ви нещодавно запросили кілька синхронізацій. Спробуйте ще раз за кілька "
-"хвилин."
+msgstr "Ви нещодавно запросили кілька синхронізацій. Спробуйте ще раз за кілька хвилин."
 
 #: lib/tymeslot_web/live/dashboard/calendar/sync_banner.ex
 #, elixir-autogen, elixir-format
 msgid "Your change to “%{title}” is saved here and will be sent to %{account} automatically."
-msgstr "Your change to “%{title}” is saved here and will be sent to %{account} automatically."
-"Вашу зміну в події «%{title}» збережено тут, і її буде автоматично надіслано"
-" в обліковий запис %{account}."
+msgstr "Вашу зміну в події «%{title}» збережено тут, і її буде автоматично надіслано в обліковий запис %{account}."
 
 #: lib/tymeslot_web/live/dashboard/calendar/client_strings.ex
 #, elixir-autogen, elixir-format

@@ -9,6 +9,7 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
   import Tymeslot.Factory
 
   alias Tymeslot.Plans
+  alias TymeslotWeb.Helpers.LocaleFormat
 
   setup %{conn: conn} do
     user = insert(:user, onboarding_completed_at: DateTime.utc_now(:second))
@@ -73,6 +74,78 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
     assert html =~ "Pro trial until #{day(ends)}"
     refute html =~ "You are on Pro."
     refute has_element?(view, "[data-testid=payment-failed]")
+  end
+
+  test "a subscription set to end keeps Pro until that day and can be resumed", %{
+    conn: conn,
+    user: user
+  } do
+    ends = DateTime.add(DateTime.utc_now(:second), 12, :day)
+
+    put_plan(user, %{
+      "status" => "active",
+      "cancel_at_period_end" => true,
+      "current_period_end" => DateTime.to_iso8601(ends)
+    })
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan")
+    date = LocaleFormat.format_date(DateTime.to_date(ends), "en")
+
+    assert state(view) == "canceling"
+    assert html =~ "Pro ends on #{date}. You keep all Pro features until then."
+    refute html =~ "You are on Pro."
+    refute html =~ "Pro features are paused."
+    assert has_element?(view, "#plan-resume-subscription[data-testid=resume-subscription]")
+
+    assert has_element?(
+             view,
+             "#plan-manage-billing[data-testid=manage-billing]",
+             "Manage billing"
+           )
+
+    assert Floki.attribute(Floki.parse_document!(html), "#plan-portal", "action") == [
+             "/dashboard/plan/portal"
+           ]
+
+    assert Floki.attribute(Floki.parse_document!(html), "#plan-resume-subscription", "type") == [
+             "submit"
+           ]
+  end
+
+  test "the same ending is said in German, with a German date", %{conn: conn, user: user} do
+    ends = DateTime.add(DateTime.utc_now(:second), 12, :day)
+
+    put_plan(user, %{
+      "status" => "active",
+      "cancel_at_period_end" => true,
+      "current_period_end" => DateTime.to_iso8601(ends)
+    })
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan?locale=de")
+    date = LocaleFormat.format_date(DateTime.to_date(ends), "de")
+
+    assert state(view) == "canceling"
+    assert html =~ "Pro endet am #{date}. Du behältst alle Pro-Funktionen bis dahin."
+    assert html =~ "Abonnement fortsetzen"
+    assert html =~ "Abrechnung verwalten"
+    refute html =~ "Pro ends on"
+    refute html =~ "Resume subscription"
+    refute html =~ "Manage billing"
+    refute html =~ "You are on Pro."
+    assert has_element?(view, "[data-testid=resume-subscription]")
+  end
+
+  test "a scheduled end without a date still says Pro continues until then", %{
+    conn: conn,
+    user: user
+  } do
+    put_plan(user, %{"status" => "active", "cancel_at_period_end" => true})
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan")
+
+    assert state(view) == "canceling"
+    assert html =~ "Pro ends at the end of this period. You keep all Pro features until then."
+    assert has_element?(view, "[data-testid=resume-subscription]")
   end
 
   test "an active plan says Pro", %{conn: conn, user: user} do

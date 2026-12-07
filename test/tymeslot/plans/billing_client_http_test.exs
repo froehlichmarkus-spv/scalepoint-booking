@@ -226,7 +226,9 @@ defmodule Tymeslot.Plans.BillingClientHTTPTest do
            "data" => %{
              "external_user_id" => "booking:#{user.id}",
              "plan" => "pro",
-             "status" => "active"
+             "status" => "active",
+             "cancel_at_period_end" => true,
+             "current_period_end" => "2026-12-20T00:00:00Z"
            }
          }
        }}
@@ -237,6 +239,8 @@ defmodule Tymeslot.Plans.BillingClientHTTPTest do
     assert row.plan == "pro"
     assert row.status == "active"
     assert row.source_version == 4
+    assert row.cancel_at_period_end
+    assert row.current_period_end == ~U[2026-12-20 00:00:00Z]
 
     expect(Tymeslot.HTTPClientMock, :request, fn :get, _url, "", _headers, _opts ->
       {:ok, %{status: 404, body: %{"error" => "unknown"}}}

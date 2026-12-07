@@ -44,9 +44,7 @@ msgstr "Скасувати можна лише варіант «Ця подія�
 #: lib/tymeslot_web/live/dashboard/calendar/series_scope_modal.ex
 #, elixir-autogen, elixir-format
 msgid "“%{title}” repeats. Should the new pattern apply to this and the following events, or to all of them?"
-msgstr "“%{title}” repeats. Should the new pattern apply to this and the following events, or to all of them?"
-"Подія «%{title}» повторюється. Застосувати новий шаблон до цієї й наступних "
-"подій чи до всіх?"
+msgstr "Подія «%{title}» повторюється. Застосувати новий шаблон до цієї й наступних подій чи до всіх?"
 
 #: lib/tymeslot_web/live/dashboard/calendar/series_scope_modal.ex
 #, elixir-autogen, elixir-format
@@ -61,6 +59,4 @@ msgstr "Подія «%{title}» повторюється. Які події зм
 #: lib/tymeslot_web/live/dashboard/calendar/series_scope_modal.ex
 #, elixir-autogen, elixir-format
 msgid "“%{title}” repeats. Which events should your changes apply to? Your answer holds until you close the details."
-msgstr "“%{title}” repeats. Which events should your changes apply to? Your answer holds until you close the details."
-"Подія «%{title}» повторюється. До яких подій застосувати ваші зміни? Вибір "
-"діятиме, доки ви не закриєте деталі."
+msgstr "Подія «%{title}» повторюється. До яких подій застосувати ваші зміни? Вибір діятиме, доки ви не закриєте деталі."

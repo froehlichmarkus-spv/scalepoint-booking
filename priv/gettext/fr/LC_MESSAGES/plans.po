@@ -242,3 +242,18 @@ msgstr "Le paiement n’est pas passé. Mettez à jour votre carte dans la factu
 #, elixir-autogen, elixir-format
 msgid "That didn't work. Try again."
 msgstr "Cela n’a pas fonctionné. Réessayez."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro ends at the end of this period. You keep all Pro features until then."
+msgstr "Pro se termine à la fin de cette période. Vous conservez toutes les fonctions Pro jusque-là."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro ends on %{date}. You keep all Pro features until then."
+msgstr "Pro se termine le %{date}. Vous conservez toutes les fonctions Pro jusque-là."
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Resume subscription"
+msgstr "Reprendre l’abonnement"
