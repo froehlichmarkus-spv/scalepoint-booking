@@ -177,6 +177,7 @@ defmodule TymeslotWeb.Plugs.SecurityHeadersPlugProdTest do
       assert directives["script-src"] == "'self' 'nonce-#{nonce}'"
       assert directives["img-src"] == "'self' data:"
       assert directives["connect-src"] == "'self' #{socket_origin}"
+
       assert directives["frame-src"] ==
                "'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com"
 
@@ -197,6 +198,7 @@ defmodule TymeslotWeb.Plugs.SecurityHeadersPlugProdTest do
 
       assert directives["img-src"] == "'self' data:"
       assert directives["connect-src"] == "'self' #{socket_origin} https://www.google.com"
+
       assert directives["frame-src"] ==
                "'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://www.google.com"
     end
