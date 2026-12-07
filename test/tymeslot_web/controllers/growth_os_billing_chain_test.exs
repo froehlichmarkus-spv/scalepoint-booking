@@ -162,7 +162,7 @@ defmodule TymeslotWeb.GrowthOsBillingChainTest do
       |> assign(:raw_body, body)
       |> post("/webhooks/growth-os-billing", body)
 
-    assert conn.status == 400
+    assert json_response(conn, 401) == %{"error" => "invalid_signature"}
     assert Plans.get_entitlement(user.id) == nil
   end
 

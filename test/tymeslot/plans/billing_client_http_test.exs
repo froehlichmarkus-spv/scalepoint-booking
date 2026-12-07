@@ -250,6 +250,33 @@ defmodule Tymeslot.Plans.BillingClientHTTPTest do
     assert Plans.get_entitlement(user.id).source_version == 4
   end
 
+  test "resync does not crash when billing names an unknown account" do
+    user = insert(:user)
+
+    expect(Tymeslot.HTTPClientMock, :request, fn :get, _url, "", _headers, _opts ->
+      {:ok,
+       %{
+         status: 200,
+         body: %{
+           "version" => 1,
+           "data" => %{
+             "external_user_id" => "booking:refund-smoke-0712",
+             "plan" => "pro",
+             "status" => "active"
+           }
+         }
+       }}
+    end)
+
+    assert :ok = EntitlementResync.perform(struct(Oban.Job, args: %{"user_id" => user.id}))
+    assert Plans.get_entitlement(user.id) == nil
+
+    assert :ok =
+             EntitlementResync.perform(
+               struct(Oban.Job, args: %{"user_id" => "booking:refund-smoke-0712"})
+             )
+  end
+
   test "healthz 2xx marks billing reachable" do
     expect(Tymeslot.HTTPClientMock, :request, fn :get, url, "", headers, _opts ->
       assert url == "https://billing.test/healthz"
