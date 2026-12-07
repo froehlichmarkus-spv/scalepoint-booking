@@ -1,3 +1,8 @@
+# Mirrors /opt/spv-booking/deploy/compose.yml as it runs on spv-crm (checked 2026-12-07).
+# Values come from deploy/.env on the server; the template without real values is
+# deploy/env.example. The image is built on a workstation and loaded with
+# `docker save | ssh docker load`, then retagged as spv-booking:local, so the server
+# .env sets SPV_BOOKING_IMAGE=spv-booking:local. See docs/spv-booking-runbook.md.
 name: spv-booking
 
 services:
@@ -43,12 +48,16 @@ services:
       URL_SCHEME: https
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set SECRET_KEY_BASE}
       DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?set DATA_ENCRYPTION_KEY}
-      DATABASE_URL: ecto://booking:${POSTGRES_PASSWORD}@postgres:5432/booking
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      POSTGRES_USER: booking
+      POSTGRES_DB: booking
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       TYMESLOT_EMBEDDED_DB: "false"
       EMAIL_ADAPTER: smtp
       SEND_EMAILS: ${SEND_EMAILS:-false}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
-      MAIL_FROM: ${MAIL_FROM:-BookDesk24 <noreply@scalepoint-ventures.com>}
+      MAIL_FROM: "${MAIL_FROM:-BookDesk24 <noreply@scalepoint-ventures.com>}"
       MAIL_REPLY_TO: ${MAIL_REPLY_TO:-support@scalepoint-ventures.com}
       EMAIL_FROM_ADDRESS: ${SPV_SENDER_EMAIL:-booking@scalepoint-ventures.com}
       EMAIL_FROM_NAME: ${SPV_SENDER_NAME:-ScalePoint Ventures}
@@ -60,13 +69,13 @@ services:
       SMTP_SSL: ${SMTP_SSL:-false}
       SPV_SENDER_EMAIL: ${SPV_SENDER_EMAIL:-booking@scalepoint-ventures.com}
       SPV_SENDER_NAME: ${SPV_SENDER_NAME:-ScalePoint Ventures}
-      NEUTRAL_SENDER_EMAIL: ${NEUTRAL_SENDER_EMAIL:-booking@bookdesk24.com}
-      NEUTRAL_SENDER_NAME: ${NEUTRAL_SENDER_NAME:-BookDesk24}
+      NEUTRAL_SENDER_EMAIL: ${NEUTRAL_SENDER_EMAIL:-booking@meetdesk24.com}
+      NEUTRAL_SENDER_NAME: ${NEUTRAL_SENDER_NAME:-MeetDesk24}
       NEUTRAL_BRAND_NAME: ${NEUTRAL_BRAND_NAME:-}
       BRAND_CONFIG_DIR: /etc/booking-brands
       BRAND_SEED: "true"
       SEED_NEUTRAL_TENANT: "false"
-      SOURCE_OFFER_URL: ${SOURCE_OFFER_URL:-https://github.com/froehlichmarkus-spv/scalepoint-booking}
+      SOURCE_OFFER_URL: ${SOURCE_OFFER_URL:-}
       PLANS_ENABLED: ${PLANS_ENABLED:-true}
       GROWTH_OS_BILLING_URL: ${GROWTH_OS_BILLING_URL:-}
       GROWTH_OS_BILLING_API_KEY: ${GROWTH_OS_BILLING_API_KEY:-}
@@ -76,19 +85,26 @@ services:
       OUTREACH_WEBHOOK_URL: ${OUTREACH_WEBHOOK_URL:-}
       SPV_OWNER_PASSWORD: ${SPV_OWNER_PASSWORD:?set SPV_OWNER_PASSWORD}
       NEUTRAL_OWNER_PASSWORD: ${NEUTRAL_OWNER_PASSWORD:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_STATE_SECRET: ${GOOGLE_STATE_SECRET:-}
+      ENABLE_GOOGLE_AUTH: ${ENABLE_GOOGLE_AUTH:-false}
       ELIXIR_ERL_OPTIONS: "+S 1:1 +MBas aobf"
     volumes:
       - ./brands:/etc/booking-brands:ro
       - spv-booking_uploads:/app/data
     networks:
       - spv-booking_net
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4000/healthcheck"]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 40s
     restart: unless-stopped
+    # The server runs the app without a container healthcheck today (the deploy
+    # checks probe /healthcheck over 127.0.0.1:4473 instead). The image ships curl,
+    # so this block can be enabled with the next approved server compose change.
+    # healthcheck:
+    #   test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4000/healthcheck"]
+    #   interval: 30s
+    #   timeout: 5s
+    #   retries: 5
+    #   start_period: 40s
 
 networks:
   spv-booking_net:

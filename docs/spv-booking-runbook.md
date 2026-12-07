@@ -4,20 +4,66 @@ Der Checkout auf dem Server ist `/opt/spv-booking`. Compose und die Marken liege
 
 Es wird kein Volume gelöscht.
 
-## main ziehen und Container neu starten
+## Image bauen und ausrollen (Stand 2026-12-07)
+
+Auf dem Server wird nicht gebaut und nichts aus einer Registry gezogen. Das Image entsteht auf einer Arbeitsmaschine aus einem `main`-Commit und wird per `docker save | ssh docker load` übertragen. `deploy/.env` setzt `SPV_BOOKING_IMAGE=spv-booking:local`. Ein Deploy heißt also: `spv-booking:local` neu taggen und den Dienst `app` neu erstellen. Die Serveruhr läuft auf UTC.
+
+SSH: `ssh -o BatchMode=yes -i ~/.ssh/spv_crm root@37.27.9.176` (unten `$SSH`).
+
+### 1. Bauen (Arbeitsmaschine)
 
 ```sh
-cd /opt/spv-booking
-git fetch origin main
-git checkout main
-git pull --ff-only origin main
-
-cd /opt/spv-booking/deploy
-docker compose -p spv-booking -f compose.yml pull
-docker compose -p spv-booking -f compose.yml up -d --no-build
+SHA=<voller main-SHA>; S=${SHA:0:8}
+git clone https://github.com/froehlichmarkus-spv/scalepoint-booking.git src
+cd src && git checkout "$SHA"
+docker build -f Dockerfile.docker -t "spv-booking:$S" . > "../build-$S.log" 2>&1   # Standardziel (release), etwa 5 Minuten
 ```
 
-`git pull` holt Compose und die Markendateien. Der laufende Code kommt aus `SPV_BOOKING_IMAGE`. Auf dem Server wird nicht gebaut.
+### 2. Übertragen (berührt die laufende App nicht)
+
+```sh
+docker save "spv-booking:$S" | gzip -1 | $SSH 'gunzip | docker load'
+```
+
+### 3. Ausrollen (Server)
+
+```sh
+$SSH bash -s <<EOS
+set -e; cd /opt/spv-booking/deploy
+LIVE=<sha8 des laufenden Images>; TS=\$(TZ=Europe/Berlin date +%Y%m%d-%H%M)
+docker tag spv-booking:local spv-booking:prev-\$LIVE            # Rollback-Tag
+cp -p .env .env.bak-\$TS; cp -p compose.yml compose.yml.bak-\$TS
+docker tag spv-booking:$S spv-booking:local
+docker compose -p spv-booking -f compose.yml up -d --no-build --pull never app
+EOS
+```
+
+Vorher prüfen, dass `spv-booking:local` wirklich das Image von `LIVE` ist (`docker image inspect -f '{{.Id}}'`). Werte aus `.env` nie ausgeben.
+
+### 4. Prüfen
+
+```sh
+for p in /healthcheck /auth/login /bookdesk24; do
+  curl -s -o /dev/null -w "$p %{http_code}\n" "https://book.scalepoint-ventures.com$p"
+done
+$SSH 'docker inspect -f "{{.RestartCount}} {{.State.Status}}" spv-booking-app'
+```
+
+Erwartet: dreimal `200`, `0 running`. In den ersten etwa 30 Sekunden antworten `/healthcheck` und `/auth/login` mit `502`, weil `start-docker.sh` zuerst migriert und die Marken seedet. Nach etwa 45 Sekunden erneut prüfen, erst dann über einen Rollback entscheiden.
+
+Eingeloggte Plan-Seite ohne Passwort und ohne Formular: über `bin/tymeslot rpc` eine kurze Sitzung für den Testnutzer anlegen (`Tymeslot.Auth.Session.create_session/2`), das signierte Session-Cookie nur in eine Datei im Container schreiben, auf dem Server `curl -H "Cookie: _tymeslot_key=..." https://book.scalepoint-ventures.com/dashboard/plan` aufrufen, danach `Tymeslot.Auth.Session.delete_session/1` und die temporären Dateien löschen. Cookie und Token verlassen den Server nicht und werden nicht ausgegeben.
+
+### 5. Zurück
+
+```sh
+$SSH 'cd /opt/spv-booking/deploy && docker tag spv-booking:prev-<LIVE> spv-booking:local && docker compose -p spv-booking -f compose.yml up -d --no-build --pull never app'
+```
+
+### Hinweise
+
+- Die Image-ID unterscheidet sich zwischen Arbeitsmaschine und Server (Config- gegen Manifest-Digest). Nach Tag vergleichen.
+- Ein Image belegt auf dem Server etwa 1,9 GB. Alte Tags nur nach ausdrücklichem OK löschen.
+- `deploy/compose.yml` im Repo entspricht der Datei auf dem Server. Wer sie auf dem Server ändert, zieht das Repo im selben Zug nach.
 
 ## Migrationen
 
@@ -36,7 +82,7 @@ docker compose -p spv-booking -f compose.yml exec -T app bin/tymeslot eval 'Tyme
 
 ## Healthcheck
 
-Compose prüft im Container `GET /healthcheck` auf Port 4000. Von der Maschine aus:
+Der Server betreibt die App derzeit ohne Container-Healthcheck (der Block in `deploy/compose.yml` ist auskommentiert). Von der Maschine aus:
 
 ```sh
 curl -fsS http://127.0.0.1:4473/healthcheck
@@ -59,7 +105,7 @@ Container zusätzlich stoppen, Volumes behalten:
 SPV_STOP_STACK=yes ops/rollback-caddy.sh
 ```
 
-Ein älteres Image wieder einsetzen: `SPV_BOOKING_IMAGE` in `deploy/.env` auf den vorherigen Tag setzen, dann `docker compose -p spv-booking -f compose.yml up -d --no-build` aus `/opt/spv-booking/deploy`.
+Ein älteres Image wieder einsetzen: siehe „Image bauen und ausrollen“, Schritt 5 (`spv-booking:prev-<sha>` auf `spv-booking:local` taggen, dann `app` mit `--no-build --pull never` neu erstellen). `deploy/.env` bleibt unverändert.
 
 ## Abrechnung einschalten
 
