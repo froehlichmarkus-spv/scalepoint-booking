@@ -44,7 +44,6 @@ defmodule Tymeslot.SalesRooms.Storage do
       {:error, :invalid_image_format} -> {:error, :invalid_image}
       {:error, {:image_too_large, _over}} -> {:error, :too_large}
       {:error, reason} when is_atom(reason) -> {:error, reason}
-      _other -> {:error, :invalid_image}
     end
   end
 
@@ -83,9 +82,6 @@ defmodule Tymeslot.SalesRooms.Storage do
          :ok <- pdf_header(binary),
          :ok <- pdf_actions(binary) do
       :ok
-    else
-      {:error, reason} when is_atom(reason) -> {:error, reason}
-      _other -> {:error, :invalid_pdf}
     end
   end
 
