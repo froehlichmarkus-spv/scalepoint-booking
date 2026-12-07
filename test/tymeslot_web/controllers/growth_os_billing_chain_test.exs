@@ -6,9 +6,9 @@ defmodule TymeslotWeb.GrowthOsBillingChainTest do
   the trial that ends without a payment.
 
   The payloads are the shape billing's `entitlements.native("booking", ...)`
-  sends, including how it maps its own `read_only` state: `past_due` with a
-  `grace_until` in the past after failed payments, and `canceled` with plan
-  `free` when a trial or subscription has ended.
+  sends. A failed payment stays `past_due` until `grace_until`; once that
+  instant has passed the plan is Free. A payload whose status is `read_only`
+  or `canceled` is Free immediately, even when `grace_until` is still ahead.
   """
 
   use TymeslotWeb.ConnCase, async: false

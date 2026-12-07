@@ -5,11 +5,13 @@ defmodule Tymeslot.PlansTest do
 
   import Tymeslot.ConfigTestHelpers
   import Tymeslot.Factory
+  import Tymeslot.Test.ClockHelpers
 
   alias Tymeslot.Brands
 
   alias Tymeslot.Integrations.Calendar.Management
   alias Tymeslot.MeetingTypes
+  alias Tymeslot.MeetingTypes.MeetingTypeSchema
   alias Tymeslot.Plans
   alias Tymeslot.Plans.AccessChecker
   alias Tymeslot.Plans.BookingChrome
@@ -306,6 +308,134 @@ defmodule Tymeslot.PlansTest do
 
     Plans.invalidate(user.id)
     assert Plans.effective_plan(user.id) == :free
+  end
+
+  test "read_only and canceled are free even when grace is still ahead of now", %{user: user} do
+    now = ~U[2026-08-01 12:00:00Z]
+    freeze_clock(now)
+    grace = now |> DateTime.add(5, :day) |> DateTime.to_iso8601()
+
+    assert {:ok, read_only} = grant(user, 2, %{"status" => "read_only", "grace_until" => grace})
+    assert read_only.status == "read_only"
+    assert Plans.effective_plan(user.id) == :free
+    assert user.id in Queries.due_user_ids(now)
+    refute user.id in Queries.protected_user_ids()
+
+    assert {:ok, canceled} = grant(user, 3, %{"status" => "canceled", "grace_until" => grace})
+    assert canceled.status == "canceled"
+    Plans.invalidate(user.id)
+    assert Plans.effective_plan(user.id) == :free
+  end
+
+  test "read_only pauses every event type except the oldest and deletes none", %{user: user} do
+    now = ~U[2026-08-02 12:00:00Z]
+    freeze_clock(now)
+
+    older =
+      insert(:meeting_type, user: user, name: "Older", inserted_at: ~U[2026-01-01 00:00:00Z])
+
+    newer =
+      insert(:meeting_type, user: user, name: "Newer", inserted_at: ~U[2026-06-01 00:00:00Z])
+
+    assert {:ok, _saved} =
+             grant(user, 2, %{
+               "status" => "read_only",
+               "grace_until" => DateTime.to_iso8601(DateTime.add(now, 6, :day))
+             })
+
+    assert Plans.effective_plan(user.id) == :free
+    assert Repo.get!(MeetingTypeSchema, older.id).is_active
+    assert Repo.get!(MeetingTypeSchema, newer.id).is_active
+    refute PlanAccess.paused?(older)
+    assert PlanAccess.paused?(newer)
+    assert Enum.map(PlanAccess.reject_paused([newer, older]), & &1.id) == [older.id]
+  end
+
+  test "past_due follows the injected now, not the wall clock", %{user: user} do
+    wall = DateTime.utc_now(:second)
+    grace = DateTime.add(wall, 2, :day)
+
+    freeze_clock(DateTime.add(grace, 3600, :second))
+
+    assert {:ok, _after} =
+             grant(user, 2, %{
+               "status" => "past_due",
+               "grace_until" => DateTime.to_iso8601(grace)
+             })
+
+    assert DateTime.compare(grace, wall) == :gt
+    assert Plans.effective_plan(user.id) == :free
+
+    freeze_clock(DateTime.add(grace, -3600, :second))
+    Plans.invalidate(user.id)
+    assert Plans.effective_plan(user.id) == :pro
+  end
+
+  test "a payload test clock decides grace only while the flag is on", %{user: user} do
+    wall = DateTime.utc_now(:second)
+    grace = DateTime.add(wall, 2, :day)
+    clock = DateTime.add(grace, 1, :day)
+
+    with_test_clock(false)
+
+    assert {:ok, ignored} =
+             grant(user, 2, %{
+               "status" => "past_due",
+               "grace_until" => DateTime.to_iso8601(grace),
+               "test_clock_at" => DateTime.to_iso8601(clock)
+             })
+
+    assert ignored.test_clock_at == nil
+    assert Plans.effective_plan(user.id) == :pro
+
+    with_test_clock(true)
+
+    assert {:ok, stored} =
+             grant(user, 3, %{
+               "status" => "past_due",
+               "grace_until" => DateTime.to_iso8601(grace),
+               "test_clock" => %{"frozen_time" => DateTime.to_unix(clock)}
+             })
+
+    assert DateTime.compare(stored.test_clock_at, clock) == :eq
+    Plans.invalidate(user.id)
+    assert Plans.effective_plan(user.id) == :free
+
+    with_test_clock(false)
+    Plans.invalidate(user.id)
+    assert Plans.effective_plan(user.id) == :pro
+  end
+
+  test "read_only stays free when a test clock is still inside grace", %{user: user} do
+    now = ~U[2026-09-01 12:00:00Z]
+    freeze_clock(now)
+    with_test_clock(true)
+
+    assert {:ok, _saved} =
+             grant(user, 2, %{
+               "status" => "read_only",
+               "plan" => "pro",
+               "grace_until" => DateTime.to_iso8601(DateTime.add(now, 4, :day)),
+               "as_of" => DateTime.to_iso8601(now)
+             })
+
+    assert Plans.effective_plan(user.id) == :free
+  end
+
+  defp grant(user, version, data) do
+    Plans.upsert_entitlement(%{
+      "version" => version,
+      "data" =>
+        Map.merge(
+          %{"external_user_id" => "booking:#{user.id}", "plan" => "pro"},
+          data
+        )
+    })
+  end
+
+  defp with_test_clock(enabled) do
+    plans = Application.get_env(:tymeslot, :plans, [])
+    with_config(:tymeslot, plans: Keyword.put(plans, :billing_test_clock, enabled))
   end
 
   defp type_attrs(user, name),

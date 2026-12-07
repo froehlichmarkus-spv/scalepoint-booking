@@ -1,14 +1,17 @@
 defmodule TymeslotWeb.Dashboard.PlanLiveTest do
-  use TymeslotWeb.ConnCase, async: true
+  use TymeslotWeb.ConnCase, async: false
 
   @moduletag :live
   @moduletag :payments
 
   import Phoenix.LiveViewTest
   import Tymeslot.AuthTestHelpers
+  import Tymeslot.ConfigTestHelpers
   import Tymeslot.Factory
+  import Tymeslot.Test.ClockHelpers
 
   alias Tymeslot.Plans
+  alias TymeslotWeb.Dashboard.PlanNoticeComponent
   alias TymeslotWeb.Helpers.LocaleFormat
 
   setup %{conn: conn} do
@@ -50,7 +53,10 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
 
     assert html =~ "Die Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode."
     assert html =~ "Pro bleibt verfügbar bis #{day(until)}"
+    assert html =~ "Abrechnung verwalten"
+    refute html =~ "Manage billing"
     refute html =~ "You are on Pro."
+    assert hd(action_ids(html)) == "plan-portal"
 
     put_plan(user, %{
       "plan" => "free",
@@ -172,6 +178,8 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
     assert has_element?(view, "[data-testid=payment-failed]")
     assert html =~ "Payment failed. Update your payment method."
     assert html =~ "Pro stays available until #{day(until)}"
+    assert has_element?(view, "#plan-manage-billing", "Manage billing")
+    assert hd(action_ids(html)) == "plan-portal"
     refute html =~ "You are on Pro."
     refute html =~ "You are on Free."
   end
@@ -224,6 +232,155 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
     assert Floki.attribute(Floki.parse_document!(html), "#plan-portal", "action") == [
              "/dashboard/plan/portal"
            ]
+  end
+
+  test "read_only and canceled are Free immediately, whatever grace_until says", %{
+    conn: conn,
+    user: user
+  } do
+    now = ~U[2026-08-01 12:00:00Z]
+    freeze_clock(now)
+    grace = now |> DateTime.add(4, :day) |> DateTime.to_iso8601()
+
+    put_plan(user, %{"status" => "read_only", "grace_until" => grace})
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan")
+
+    assert Plans.effective_plan(user.id) == :free
+    assert state(view) == "paused"
+    assert html =~ "Pro features are paused."
+    refute html =~ "You are on Pro."
+    refute html =~ "Payment failed."
+
+    put_plan(user, %{"status" => "canceled", "grace_until" => grace, "plan" => "pro"})
+    {:ok, canceled, canceled_html} = live(conn, ~p"/dashboard/plan?locale=de")
+
+    assert Plans.effective_plan(user.id) == :free
+    assert state(canceled) == "paused"
+    assert canceled_html =~ "Pro-Funktionen sind pausiert."
+    refute canceled_html =~ "Du nutzt Pro."
+    refute canceled_html =~ "You are on Pro."
+  end
+
+  test "past due after the injected instant is Free even when grace is ahead of the wall clock",
+       %{conn: conn, user: user} do
+    grace = DateTime.add(DateTime.utc_now(:second), 2, :day)
+    freeze_clock(DateTime.add(grace, 3600, :second))
+
+    put_plan(user, %{
+      "status" => "past_due",
+      "grace_until" => DateTime.to_iso8601(grace)
+    })
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan")
+
+    assert DateTime.compare(grace, DateTime.utc_now()) == :gt
+    assert Plans.effective_plan(user.id) == :free
+    assert state(view) == "paused"
+    assert html =~ "Pro features are paused."
+    refute html =~ "You are on Pro."
+    refute has_element?(view, "[data-testid=payment-failed]")
+  end
+
+  test "past due inside the injected grace stays Pro and shows the banner without a query param",
+       %{conn: conn, user: user} do
+    grace = DateTime.add(DateTime.utc_now(:second), -1, :day)
+    freeze_clock(DateTime.add(grace, -3600, :second))
+
+    put_plan(user, %{
+      "status" => "past_due",
+      "grace_until" => DateTime.to_iso8601(grace)
+    })
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/plan?locale=de")
+
+    assert DateTime.compare(grace, DateTime.utc_now()) == :lt
+    assert Plans.effective_plan(user.id) == :pro
+    assert state(view) == "past_due"
+    assert has_element?(view, "[data-testid=payment-failed]")
+    assert html =~ "Die Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode."
+    assert html =~ "Pro bleibt verfügbar bis #{day(grace)}"
+    assert html =~ "Abrechnung verwalten"
+    refute html =~ "Manage billing"
+    refute html =~ "billing=payment_failed"
+    assert hd(action_ids(html)) == "plan-portal"
+  end
+
+  test "a payload test clock moves the plan page only while the flag is on", %{
+    conn: conn,
+    user: user
+  } do
+    wall = DateTime.utc_now(:second)
+    grace = DateTime.add(wall, 3, :day)
+    clock = DateTime.add(grace, 1, :day)
+
+    with_test_clock(false)
+
+    put_plan(user, %{
+      "status" => "past_due",
+      "grace_until" => DateTime.to_iso8601(grace),
+      "frozen_time" => DateTime.to_unix(clock)
+    })
+
+    {:ok, still_pro, _html} = live(conn, ~p"/dashboard/plan")
+    assert state(still_pro) == "past_due"
+    assert Plans.effective_plan(user.id) == :pro
+
+    with_test_clock(true)
+
+    put_plan(user, %{
+      "status" => "past_due",
+      "grace_until" => DateTime.to_iso8601(grace),
+      "frozen_time" => DateTime.to_unix(clock)
+    })
+
+    {:ok, restricted, restricted_html} = live(conn, ~p"/dashboard/plan")
+    assert Plans.effective_plan(user.id) == :free
+    assert state(restricted) == "paused"
+    assert restricted_html =~ "Pro features are paused."
+
+    with_test_clock(false)
+    Plans.invalidate(user.id)
+    {:ok, production, _html} = live(conn, ~p"/dashboard/plan")
+    assert state(production) == "past_due"
+    assert Plans.effective_plan(user.id) == :pro
+  end
+
+  test "the overview banner links to manage billing only while grace is open", %{
+    conn: conn,
+    user: user
+  } do
+    with_config(:tymeslot, plans_enabled: true)
+    mount_plan_notice()
+
+    grace = DateTime.add(DateTime.utc_now(:second), 2, :day)
+
+    put_plan(user, %{
+      "status" => "past_due",
+      "grace_until" => DateTime.to_iso8601(grace)
+    })
+
+    {:ok, view, html} = live(conn, ~p"/dashboard/overview")
+    assert html =~ "A payment is past due. Update billing to keep Pro."
+    assert has_element?(view, "[data-testid=plan-notice-manage-billing]", "Manage billing")
+
+    freeze_clock(DateTime.add(grace, 60, :second))
+    {:ok, closed, closed_html} = live(conn, ~p"/dashboard/overview")
+    refute closed_html =~ "A payment is past due."
+    refute has_element?(closed, "[data-testid=plan-notice-manage-billing]")
+
+    freeze_clock(DateTime.add(grace, -3600, :second))
+    {:ok, german, german_html} = live(conn, ~p"/dashboard/overview?locale=de")
+    german_copy = "Eine Zahlung ist überfällig. Aktualisiere die Abrechnung, um Pro zu behalten."
+    assert german_html =~ german_copy
+
+    assert has_element?(
+             german,
+             "[data-testid=plan-notice-manage-billing]",
+             "Abrechnung verwalten"
+           )
+
+    refute german_html =~ "A payment is past due."
+    refute german_html =~ "Manage billing"
   end
 
   test "an unpaid plan is paused the same way", %{conn: conn, user: user} do
@@ -302,4 +459,25 @@ defmodule TymeslotWeb.Dashboard.PlanLiveTest do
   end
 
   defp day(dt), do: Calendar.strftime(dt, "%Y-%m-%d")
+
+  defp action_ids(html) do
+    html
+    |> Floki.parse_document!()
+    |> Floki.find("#plan-actions form")
+    |> Floki.attribute("id")
+  end
+
+  defp with_test_clock(enabled) do
+    plans = Application.get_env(:tymeslot, :plans, [])
+    with_config(:tymeslot, plans: Keyword.put(plans, :billing_test_clock, enabled))
+  end
+
+  defp mount_plan_notice do
+    original = Application.get_env(:tymeslot, :dashboard_notice_components, [])
+    Application.put_env(:tymeslot, :dashboard_notice_components, [PlanNoticeComponent])
+
+    on_exit(fn ->
+      Application.put_env(:tymeslot, :dashboard_notice_components, original)
+    end)
+  end
 end

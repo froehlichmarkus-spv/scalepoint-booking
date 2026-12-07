@@ -12,7 +12,7 @@ defmodule Tymeslot.Plans.Entitlement do
   @type t :: %__MODULE__{}
 
   @plans ~w(free pro)
-  @statuses ~w(none trialing active past_due canceled unpaid)
+  @statuses ~w(none trialing active past_due canceled unpaid read_only)
   @intervals ~w(month year)
 
   schema "plan_entitlements" do
@@ -24,6 +24,7 @@ defmodule Tymeslot.Plans.Entitlement do
     field :current_period_end, :utc_datetime
     field :cancel_at_period_end, :boolean, default: false
     field :grace_until, :utc_datetime
+    field :test_clock_at, :utc_datetime
     field :billing_account_ref, :string
     field :source_version, :integer, default: 0
     field :show_badge_on_pro, :boolean, default: false
@@ -43,6 +44,7 @@ defmodule Tymeslot.Plans.Entitlement do
       :current_period_end,
       :cancel_at_period_end,
       :grace_until,
+      :test_clock_at,
       :billing_account_ref,
       :source_version,
       :show_badge_on_pro

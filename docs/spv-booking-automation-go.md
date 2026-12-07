@@ -15,7 +15,7 @@ Never print, echo, cat or log a secret value. Check names only (`grep -c '^NAME=
 | Signup hook | `UserRegisteredHook` runs in the same transaction as signup: local 14-day Pro trial, then `POST /v1/accounts {trial:true}` to billing |
 | Billing push | billing `MODULE_BOOKING_WEBHOOK_URL=https://book.scalepoint-ventures.com/webhooks/growth-os-billing`; Booking verifies `X-GOS-Signature` (HMAC-SHA256, 5 min) with `GROWTH_OS_BILLING_WEBHOOK_SECRET`. Probe 2026-11-27: wrong key 400, billing key accepted. No booking push has happened yet (0 booking accounts at billing). |
 | Resync | Oban cron every 6 h pulls `GET /v1/entitlements` for trials, past-due and ended periods |
-| Access | Pro while `trialing` (trial not over), `active`, or `past_due` inside `grace_until`; else Free (1 event type, 1 calendar, Pro features off, extra event types paused, not deleted) |
+| Access | Pro while `trialing` (trial not over), `active`, or `past_due` inside `grace_until`. Free immediately on `read_only` or `canceled`, and when `past_due` `grace_until` is not still ahead. Grace is compared with the payload's test-clock time only when `GROWTH_OS_BILLING_TEST_CLOCK` is on; otherwise the wall clock. Free: 1 event type, 1 calendar, Pro features off, extra event types paused, not deleted |
 | Booking mails | `SEND_EMAILS=true`, Resend, From `BookDesk24 <noreply@scalepoint-ventures.com>`, Reply-To `support@scalepoint-ventures.com`. Booking sends account and booking mails only, no plan mails |
 | Billing mails | billing sends trial_ending, subscription_started, payment_failed_d0/d3/d6, read_only, payment_recovered, cancel_scheduled, subscription_ended. `trial_started` exists only in the local billing copy, not deployed |
 | Billing mode | `ALLOW_LIVE_MODE=false`, `MAIL_ALLOW_REAL_RECIPIENTS=false`, `MAIL_TEST_RECIPIENT` is a Resend sink, so billing mails in test mode do not reach a person today |
@@ -158,7 +158,7 @@ curl -fsS -X POST https://billing.scalepoint-ventures.com/internal/tick -H "Auth
 | 6.4 | Create a second event type, enable a Pro feature (polls) | Allowed during trial |
 | 6.5 | `/dashboard/plan` → Pro monthly → Stripe checkout with 4242 | Back on `/dashboard/plan?checkout=success` ("Activating your plan…"), then `pro`/`active`; `subscription_started` mail |
 | 6.6 | Customer portal from the plan page: replace card with 4000 0000 0000 0341; advance clock past `current_period_end`; tick | `payment_failed_d0` mail; plan `pro`, `past_due`, `grace_until` ≈ +7 days; dashboard banner "A payment is past due" |
-| 6.7 | Advance +3 d, tick; +6 d, tick; +7 d, tick | `payment_failed_d3`, `payment_failed_d6`, then `read_only` mail; plan `free` (status `past_due`, `grace_until` in the past); extra event type paused, polls off |
+| 6.7 | Advance +3 d, tick; +6 d, tick; +7 d, tick | `payment_failed_d3`, `payment_failed_d6`, then `read_only` mail; plan `free` immediately (`status` `read_only`, or `past_due` with `grace_until` in the past); extra event type paused, polls off |
 | 6.8 | Portal: card 4242, pay the open invoice | `payment_recovered` mail; plan `pro`/`active`; paused event type public again |
 | 6.9 | Portal: cancel | `cancel_scheduled` mail; still `pro` with `cancel_at_period_end: true`; advance past period end, tick → `subscription_ended` mail, plan `free` |
 | 6.10 | Sign up `markus+boo-e2e2@…`, advance its clock past day 14, tick | `trial_ending` mail before the end; after it plan `free` (`canceled`) |
