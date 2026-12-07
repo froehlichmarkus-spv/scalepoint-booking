@@ -79,9 +79,8 @@ defmodule Tymeslot.SalesRooms.Storage do
     with {:ok, stat} <- File.stat(path),
          :ok <- pdf_size(stat.size),
          {:ok, binary} <- File.read(path),
-         :ok <- pdf_header(binary),
-         :ok <- pdf_actions(binary) do
-      :ok
+         :ok <- pdf_header(binary) do
+      pdf_actions(binary)
     end
   end
 
