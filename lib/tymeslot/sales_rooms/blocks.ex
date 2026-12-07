@@ -123,6 +123,20 @@ defmodule Tymeslot.SalesRooms.Blocks do
 
   def add_image(_blocks, _type, _path, _alt), do: {:error, :unknown}
 
+  @doc "Sets the hero picture. The path must already be one this app stored."
+  @spec set_hero_image([map()], String.t(), String.t()) :: {:ok, [map()]} | {:error, :alt | :path}
+  def set_hero_image(blocks, path, alt) do
+    blocks = normalize(blocks)
+    block = Enum.find(blocks, &(&1["id"] == "hero"))
+    label = clip(alt, "alt")
+
+    cond do
+      not Regex.match?(@image_path, path) -> {:error, :path}
+      label == "" -> {:error, :alt}
+      true -> {:ok, replace(blocks, Map.put(block, "image", image_entry(path, label)))}
+    end
+  end
+
   @doc "Appends a brochure. The path must already be one this app stored."
   @spec add_brochure([map()], String.t(), String.t()) ::
           {:ok, [map()]} | {:error, :name | :limit | :path}
@@ -210,7 +224,14 @@ defmodule Tymeslot.SalesRooms.Blocks do
     |> Map.put("enabled", raw["enabled"] == true)
     |> copy_text(raw)
     |> copy_lists(raw)
+    |> copy_hero_image(raw)
   end
+
+  defp copy_hero_image(%{"type" => "hero"} = block, raw) do
+    Map.put(block, "image", image_from(raw["image"]))
+  end
+
+  defp copy_hero_image(block, _raw), do: block
 
   defp copy_text(block, raw) do
     Enum.reduce(["headline", "subline", "url", "label"], block, fn key, acc ->

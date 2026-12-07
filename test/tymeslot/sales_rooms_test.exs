@@ -19,6 +19,16 @@ defmodule Tymeslot.SalesRoomsTest do
     %{user: user, profile: profile}
   end
 
+  test "a hero picture survives a later edit" do
+    path = "sales_rooms/1/images/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.png"
+    {:ok, blocks} = Blocks.set_hero_image(Blocks.defaults(), path, "Abstract field")
+    {:ok, blocks} = Blocks.put_text(blocks, "hero", %{"headline" => "A quarter you can run"})
+
+    hero = Enum.find(blocks, &(&1["type"] == "hero"))
+    assert hero["image"]["alt"] == "Abstract field"
+    assert hero["headline"] == "A quarter you can run"
+  end
+
   test "a youtube, vimeo or loom link becomes a fixed embed address" do
     assert {:ok, %{src: "https://www.youtube-nocookie.com/embed/dQw4w9wgxcQ"}} =
              Embeds.parse("https://www.youtube.com/watch?v=dQw4w9wgxcQ")

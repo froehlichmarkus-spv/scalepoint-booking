@@ -7,130 +7,181 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
   use Phoenix.Component
   use Gettext, backend: TymeslotWeb.Gettext
 
+  alias Tymeslot.Profiles
+  alias Tymeslot.Profiles.Avatars.Fallback
+
+  import TymeslotWeb.Components.CoreComponents.Icons, only: [icon: 1]
+
   attr :room, :map, required: true
+  attr :profile, :map, default: nil
 
   @spec story(map()) :: Phoenix.LiveView.Rendered.t()
   def story(assigns) do
+    assigns =
+      assign(assigns,
+        host: host(assigns.profile),
+        cta: cta_label(assigns.room.blocks)
+      )
+
     ~H"""
-    <section id="sales-room" class="sales-room__story">
+    <div id="sales-room" class="sales-room__story">
       <%= for block <- @room.blocks do %>
-        {block_markup(block, @room.id)}
+        {block_markup(block, @room.id, %{host: @host, cta: @cta})}
       <% end %>
+    </div>
+    """
+  end
+
+  attr :title, :string, required: true
+  attr :id, :string, required: true
+  slot :inner_block, required: true
+
+  defp section(assigns) do
+    ~H"""
+    <section class="sales-room__section" id={@id} aria-labelledby={"#{@id}-title"}>
+      <h2 class="sales-room__section-title" id={"#{@id}-title"}>{@title}</h2>
+      {render_slot(@inner_block)}
     </section>
     """
   end
 
-  defp block_markup(%{"type" => "hero"} = block, _room_id) do
-    assigns = %{block: block}
+  defp block_markup(%{"type" => "hero"} = block, _room_id, meta) do
+    assigns = %{block: block, host: meta.host, cta: meta.cta}
 
     ~H"""
     <header class="sales-room__hero">
-      <img
-        :if={image?(@block["image"])}
-        src={src(@block["image"]["path"])}
-        alt={@block["image"]["alt"]}
-      />
-      <h2>{@block["headline"]}</h2>
-      <p :if={@block["subline"] != ""}>{@block["subline"]}</p>
+      <figure :if={image?(@block["image"])} class="sales-room__hero-visual">
+        <img src={src(@block["image"]["path"])} alt={@block["image"]["alt"]} />
+      </figure>
+      <div :if={@host} class="sales-room__host">
+        <span class="sales-room__initials" aria-hidden="true">{@host.initials}</span>
+        <p class="sales-room__host-name">{@host.name}</p>
+      </div>
+      <h1 class="sales-room__title">{@block["headline"]}</h1>
+      <p :if={@block["subline"] != ""} class="sales-room__subline">{@block["subline"]}</p>
+      <a :if={@cta} class="sales-room__cta" href="#sales-room-book">{@cta}</a>
     </header>
     """
   end
 
-  defp block_markup(%{"type" => "offer"} = block, _room_id) do
+  defp block_markup(%{"type" => "offer"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <ul class="sales-room__offer">
-      <li :for={point <- @block["points"]}>{point}</li>
-    </ul>
+    <.section id="sales-room-offer" title={dgettext("booking", "What is included")}>
+      <ol class="sales-room__points">
+        <li :for={{point, index} <- Enum.with_index(@block["points"], 1)}>
+          <span class="sales-room__index" aria-hidden="true">{index}</span>
+          <span>{point}</span>
+        </li>
+      </ol>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "gallery"} = block, _room_id) do
+  defp block_markup(%{"type" => "gallery"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <ul class="sales-room__gallery">
-      <li :for={image <- @block["images"]}>
-        <img src={src(image["path"])} alt={image["alt"]} />
-      </li>
-    </ul>
+    <.section id="sales-room-gallery" title={dgettext("booking", "A look at the work")}>
+      <ul class="sales-room__gallery">
+        <li :for={image <- @block["images"]}>
+          <figure>
+            <img src={src(image["path"])} alt="" />
+            <figcaption>{image["alt"]}</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "video"} = block, _room_id) do
+  defp block_markup(%{"type" => "video"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <div class="sales-room__video">
-      <iframe
-        src={@block["src"]}
-        title={dgettext("booking", "Video")}
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-    </div>
+    <.section id="sales-room-video" title={dgettext("booking", "Video")}>
+      <div class="sales-room__video">
+        <iframe
+          src={@block["src"]}
+          title={dgettext("booking", "Video")}
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "brochure"} = block, room_id) do
+  defp block_markup(%{"type" => "brochure"} = block, room_id, _meta) do
     assigns = %{block: block, room_id: room_id}
 
     ~H"""
-    <ul class="sales-room__brochures">
-      <li :for={file <- @block["files"]}>
-        <a href={"/downloads/sales-room/#{@room_id}/#{file["id"]}"}>
-          {file["name"]}
-          <span>{dgettext("booking", "Download")}</span>
-        </a>
-      </li>
-    </ul>
+    <.section id="sales-room-documents" title={dgettext("booking", "Documents")}>
+      <ul class="sales-room__brochures">
+        <li :for={file <- @block["files"]}>
+          <a href={"/downloads/sales-room/#{@room_id}/#{file["id"]}"}>
+            <span>{file["name"]}</span>
+            <span class="sales-room__download">{dgettext("booking", "Download")}</span>
+          </a>
+        </li>
+      </ul>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "testimonials"} = block, _room_id) do
+  defp block_markup(%{"type" => "testimonials"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <ul class="sales-room__quotes">
-      <li :for={item <- @block["items"]}>
-        <blockquote>
-          <p>{item["quote"]}</p>
-          <footer>{item["name"]}</footer>
-        </blockquote>
-      </li>
-    </ul>
+    <.section id="sales-room-quotes" title={dgettext("booking", "In their words")}>
+      <ul class="sales-room__quotes">
+        <li :for={item <- @block["items"]}>
+          <blockquote>
+            <p>{item["quote"]}</p>
+            <footer>{item["name"]}</footer>
+          </blockquote>
+        </li>
+      </ul>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "logos"} = block, _room_id) do
+  defp block_markup(%{"type" => "logos"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <ul class="sales-room__logos">
-      <li :for={image <- @block["images"]}>
-        <img src={src(image["path"])} alt={image["alt"]} />
-      </li>
-    </ul>
+    <.section id="sales-room-logos" title={dgettext("booking", "Worked with")}>
+      <ul class="sales-room__logos">
+        <li :for={image <- @block["images"]}>
+          <img src={src(image["path"])} alt={image["alt"]} />
+        </li>
+      </ul>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "faq"} = block, _room_id) do
+  defp block_markup(%{"type" => "faq"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
-    <div class="sales-room__faq">
-      <details :for={item <- @block["items"]}>
-        <summary>{item["question"]}</summary>
-        <p>{item["answer"]}</p>
-      </details>
-    </div>
+    <.section id="sales-room-faq" title={dgettext("booking", "Questions")}>
+      <div class="sales-room__faq">
+        <details :for={item <- @block["items"]}>
+          <summary>
+            <span>{item["question"]}</span>
+            <.icon name="hero-chevron-down" class="sales-room__chevron" />
+          </summary>
+          <p>{item["answer"]}</p>
+        </details>
+      </div>
+    </.section>
     """
   end
 
-  defp block_markup(%{"type" => "cta"} = block, _room_id) do
+  defp block_markup(%{"type" => "cta"} = block, _room_id, _meta) do
     assigns = %{block: block}
 
     ~H"""
@@ -140,7 +191,24 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
     """
   end
 
-  defp block_markup(_block, _room_id), do: nil
+  defp block_markup(_block, _room_id, _meta), do: nil
+
+  defp host(nil), do: nil
+
+  defp host(profile) do
+    name = Profiles.display_name(profile)
+
+    if is_binary(name) and String.trim(name) != "" do
+      %{name: name, initials: Fallback.initials(profile)}
+    end
+  end
+
+  defp cta_label(blocks) do
+    Enum.find_value(blocks, fn
+      %{"type" => "cta", "label" => label} when is_binary(label) and label != "" -> label
+      _other -> nil
+    end)
+  end
 
   defp image?(nil), do: false
 

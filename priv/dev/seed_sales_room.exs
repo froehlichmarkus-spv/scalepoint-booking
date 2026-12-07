@@ -1,5 +1,5 @@
 # Local demo for the sales room. No invented customers, logos or testimonials.
-# The picture is drawn here: flat blocks of the product colours.
+# Pictures are generated diagrams, not photographs of people.
 #
 #   PLANS_ENABLED=true SPV_DEMO_CALENDAR=true mix run priv/dev/seed_sales_room.exs
 
@@ -27,8 +27,13 @@ defmodule SeedSalesRoom do
     picture = draw_picture()
 
     hosts = [
-      %{email: "story@example.com", username: "story", name: "Studio", plan: :pro},
-      %{email: "calendar@example.com", username: "calendar", name: "Studio", plan: :free}
+      %{email: "story@example.com", username: "story", name: "Northline Studio", plan: :pro},
+      %{
+        email: "calendar@example.com",
+        username: "calendar",
+        name: "Northline Studio",
+        plan: :free
+      }
     ]
 
     Enum.each(hosts, fn host ->
@@ -42,6 +47,14 @@ defmodule SeedSalesRoom do
         |> Repo.update()
 
       {:ok, profile} = Profiles.update_booking_theme(profile, "4")
+
+      {:ok, profile} =
+        ProfileQueries.update_intro(profile, %{
+          headline: "A working session for the next quarter.",
+          bio:
+            "Northline Studio helps a leadership team decide the offer and the plan, then puts the first working session on the calendar."
+        })
+
       # Saving the room is a Pro action. Both accounts are Pro while the
       # content is written; the free host is then downgraded and the blocks stay.
       set_plan(user, :pro)
@@ -88,19 +101,40 @@ defmodule SeedSalesRoom do
   end
 
   defp ensure_meeting(user) do
-    existing = MeetingTypeQueries.list_all_meeting_types(user.id)
+    types = MeetingTypeQueries.list_all_meeting_types(user.id)
 
-    unless Enum.any?(existing, &(&1.name == "Conversation")) do
-      {:ok, _type} =
-        MeetingTypes.create_meeting_type(%{
-          user_id: user.id,
-          name: "Conversation",
-          duration_minutes: 30,
-          is_active: true,
-          locations: [
-            %{"kind" => "custom", "label" => "Online", "details" => "A call", "position" => 0}
-          ]
+    case types do
+      [] ->
+        {:ok, _type} =
+          MeetingTypes.create_meeting_type(%{
+            user_id: user.id,
+            name: "Working session",
+            duration_minutes: 45,
+            is_active: true,
+            locations: [
+              %{
+                "kind" => "custom",
+                "label" => "Video call",
+                "details" => "A working session",
+                "position" => 0
+              }
+            ]
+          })
+
+      types ->
+        keeper = Enum.find(types, &(&1.name == "Working session")) || hd(types)
+
+        keeper
+        |> Ecto.Changeset.change(%{
+          name: "Working session",
+          duration_minutes: 45,
+          is_active: true
         })
+        |> Repo.update!()
+
+        Enum.each(List.delete(types, keeper), fn extra ->
+          extra |> Ecto.Changeset.change(%{is_active: false}) |> Repo.update!()
+        end)
     end
   end
 
@@ -115,34 +149,40 @@ defmodule SeedSalesRoom do
     })
   end
 
-  defp ensure_room(profile, picture) do
+  defp ensure_room(profile, pictures) do
     {:ok, blocks} =
       Blocks.put_text(Blocks.defaults(), "hero", %{
-        "headline" => "Book a conversation",
-        "subline" => "Pick a time. The story on this page is yours to write."
+        "headline" => "A quarter you can actually run.",
+        "subline" =>
+          "We sit with a leadership team, decide the offer and the 90-day plan, and leave with the first working session already booked."
       })
 
     {:ok, blocks} =
       Blocks.put_text(blocks, "offer", %{
         "points" =>
-          "A clear offer beside the calendar\nYour photos, a video, and a brochure\nQuestions answered before you meet"
+          "The offer, on one page\nA 90-day plan with an owner for each move\nThe weekly meeting that keeps the plan honest"
       })
 
     {:ok, blocks} =
       Blocks.put_text(blocks, "faq", %{
         "items" => %{
           "0" => %{
-            "question" => "How do I book?",
-            "answer" => "Choose a free time on the calendar. You get a confirmation straight away."
+            "question" => "Who is the working session for?",
+            "answer" =>
+              "A founder or a small leadership team that needs the next quarter decided, not another deck."
           },
           "1" => %{
-            "question" => "Can I move the meeting?",
-            "answer" => "The confirmation has a link to pick another time."
+            "question" => "What do we leave with?",
+            "answer" => "The offer, the plan, and the dates already on the calendar."
+          },
+          "2" => %{
+            "question" => "What should I bring?",
+            "answer" => "The current offer and last quarter's numbers. Nothing else."
           }
         }
       })
 
-    {:ok, blocks} = Blocks.put_text(blocks, "cta", %{"label" => "Choose a time"})
+    {:ok, blocks} = Blocks.put_text(blocks, "cta", %{"label" => "Book a working session"})
 
     blocks =
       blocks
@@ -150,18 +190,35 @@ defmodule SeedSalesRoom do
       |> Blocks.toggle("offer")
       |> Blocks.toggle("faq")
       |> Blocks.toggle("cta")
+      |> Blocks.toggle("gallery")
 
-    {:ok, room} = SalesRooms.save(profile, blocks)
+    {:ok, blocks} =
+      Blocks.set_hero_image(
+        blocks,
+        store!(profile, pictures.hero),
+        "Abstract composition in teal, ink and warm paper"
+      )
 
-    case Storage.store_image(profile.id, picture) do
-      {:ok, path} ->
-        {:ok, with_image} = Blocks.add_image(room.blocks, "gallery", path, "Geometric colour field")
-        with_image = Blocks.toggle(with_image, "gallery")
-        {:ok, _saved} = SalesRooms.save(profile, with_image)
+    blocks =
+      Enum.reduce(pictures.gallery, blocks, fn {file, caption}, acc ->
+        {:ok, acc} = Blocks.add_image(acc, "gallery", store!(profile, file), caption)
+        acc
+      end)
 
-      {:error, reason} ->
-        IO.puts("picture skipped: #{inspect(reason)}")
-    end
+    {:ok, _room} = SalesRooms.save(profile, blocks)
+  end
+
+  defp store!(profile, file) do
+    # Storing strips the file in place, so each upload gets its own copy.
+    copy =
+      Path.join(
+        System.tmp_dir!(),
+        "sales-room-#{profile.id}-#{System.unique_integer([:positive])}.png"
+      )
+
+    File.cp!(file, copy)
+    {:ok, path} = Storage.store_image(profile.id, copy)
+    path
   end
 
   defp set_plan(user, :pro) do
@@ -189,35 +246,19 @@ defmodule SeedSalesRoom do
   end
 
   defp draw_picture do
-    path = Path.join(System.tmp_dir!(), "sales-room-field.png")
-    script = Path.join(System.tmp_dir!(), "sales-room-field.py")
-
-    File.write!(script, """
-    import struct, sys, zlib
-    w, h = 960, 540
-    navy, teal, sand = (17, 30, 50), (70, 145, 137), (246, 245, 242)
-    rows = []
-    for y in range(h):
-        row = bytearray([0])
-        for x in range(w):
-            if 80 <= x <= 420 and 70 <= y <= 470:
-                colour = teal
-            elif 480 <= x <= 880 and 140 <= y <= 400:
-                colour = navy
-            else:
-                colour = sand
-            row.extend(colour)
-        rows.append(bytes(row))
-    raw = b"".join(rows)
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-    png = b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
-    open(sys.argv[1], "wb").write(png)
-    """)
-
-    {output, 0} = System.cmd("python3", [script, path])
+    dir = Path.join(System.tmp_dir!(), "sales-room-pictures")
+    script = Path.expand("sales_room_pictures.py", __DIR__)
+    {output, 0} = System.cmd("python3", [script, dir])
     if output != "", do: IO.puts(output)
-    path
+
+    %{
+      hero: Path.join(dir, "hero.png"),
+      gallery: [
+        {Path.join(dir, "quarter.png"), "A quarter mapped as four moves"},
+        {Path.join(dir, "offer.png"), "The offer, reduced to one page"},
+        {Path.join(dir, "week.png"), "How a week is split across the work"}
+      ]
+    }
   end
 end
 

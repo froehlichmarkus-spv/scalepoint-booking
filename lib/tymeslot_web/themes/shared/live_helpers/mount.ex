@@ -30,7 +30,9 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
   alias TymeslotWeb.Live.Scheduling.Handlers.SlotFetchingHandlerComponent
   alias TymeslotWeb.Themes.Shared.ChoicesInUrl
   alias TymeslotWeb.Themes.Shared.ChosenLength
+  alias TymeslotWeb.Themes.Shared.Journey.Facts.MeetingType
   alias TymeslotWeb.Themes.Shared.Journey.Facts.Series
+  alias TymeslotWeb.Themes.Shared.Journey.Navigators.Continuous
   alias TymeslotWeb.Themes.Shared.Journey.Runtime
   alias TymeslotWeb.Themes.Shared.LiveHelpers.StepEntry
   alias TymeslotWeb.Themes.Shared.PathHandlers
@@ -200,6 +202,7 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
         |> resume_overview_entry(params)
         |> Runtime.transition_to(initial_state, params)
         |> Runtime.resume(params)
+        |> reveal_sales_room_calendar()
 
       if socket.redirected do
         {:noreply, socket}
@@ -254,6 +257,22 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
         socket.assigns[:organizer_user_id]
       )
     )
+  end
+
+  # A sales room with one way to meet opens on the calendar. The list stays
+  # above it, so a host who later adds a second type still asks the visitor
+  # to choose. Other journeys keep their own first step.
+  defp reveal_sales_room_calendar(%{assigns: assigns} = socket) do
+    types = assigns[:meeting_types] || []
+    continuous = match?(%{navigator: Continuous}, assigns[:journey])
+
+    if assigns[:sales_room] && continuous && is_nil(assigns[:meeting_type]) && match?([_], types) do
+      socket
+      |> MeetingType.default(:only)
+      |> Runtime.settle()
+    else
+      socket
+    end
   end
 
   # The onboarding's last step shows the host a QR code of their own page

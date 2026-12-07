@@ -72,6 +72,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Wrapper do
         data-layout={@brand.layout}
         data-portrait={if(@brand.portrait, do: "on", else: "off")}
         data-copy="1"
+        data-branded={if(@should_show_branding == true, do: "on", else: "off")}
       >
         <style>
           {@brand_style}
@@ -103,10 +104,9 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Wrapper do
           )}
         </p>
         <LegalLinks.footer links={@legal_links} />
-        <p :if={Brands.powered_by(@brand)} class="room-powered">
+        <p :if={Brands.powered_by(@brand) && @should_show_branding != true} class="room-powered">
           {Brands.powered_by(@brand)}
         </p>
-        <p class="room-source"><a href="/source">AGPLv3 source</a></p>
       </div>
     </ThemeShell.theme_shell>
     """

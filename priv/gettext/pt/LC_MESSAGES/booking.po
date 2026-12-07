@@ -921,11 +921,6 @@ msgstr "Terms"
 msgid "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
 msgstr "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
 
-#: lib/tymeslot_web/themes/shared/components/legal_links.ex
-#, elixir-autogen, elixir-format
-msgid "Quellcode (AGPLv3)"
-msgstr "Quellcode (AGPLv3)"
-
 #: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "A consultant in golden-hour light, before a call. Illustrative image, generated for ScalePoint. Not a customer."
@@ -1030,3 +1025,38 @@ msgstr "Transferir"
 #, elixir-autogen, elixir-format
 msgid "Video"
 msgstr "Vídeo"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "A look at the work"
+msgstr "Um olhar sobre o trabalho"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "Documentos"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "In their words"
+msgstr "Nas palavras deles"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Questions"
+msgstr "Perguntas"
+
+#: lib/tymeslot_web/themes/shared/components/legal_links.ex
+#, elixir-autogen, elixir-format
+msgid "Source code (AGPLv3)"
+msgstr "Código-fonte (AGPLv3)"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "What is included"
+msgstr "O que está incluído"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Worked with"
+msgstr "Com quem trabalhámos"

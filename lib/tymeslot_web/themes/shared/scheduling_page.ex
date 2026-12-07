@@ -86,7 +86,7 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
           <AwaitingPayment.awaiting_payment checkout_url={@awaiting_payment_checkout_url} />
         <% @sales_room -> %>
           <div class="sales-room">
-            <SalesRoom.story room={@sales_room} />
+            <SalesRoom.story room={@sales_room} profile={assigns[:organizer_profile]} />
             <div id="sales-room-book" class="sales-room__book">
               <JourneyComponents.frame navigator={@page_navigator}>
                 <.live_component

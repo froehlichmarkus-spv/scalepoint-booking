@@ -17,6 +17,7 @@ defmodule TymeslotWeb.Themes.Folio.Components.Masthead do
 
   alias Tymeslot.Demo
   alias Tymeslot.Profiles
+  alias Tymeslot.Profiles.Avatars
   alias Tymeslot.ThemeCustomizations.Tokens
   alias TymeslotWeb.Themes.Shared.Components.ProfileIntro
 
@@ -54,7 +55,11 @@ defmodule TymeslotWeb.Themes.Folio.Components.Masthead do
       </div>
       <div :if={@organizer_profile} class="folio-identity">
         <img
-          class="folio-portrait"
+          class={[
+            "folio-portrait",
+            is_nil(Avatars.uploaded_avatar_path(@organizer_profile)) &&
+              "folio-portrait--initials"
+          ]}
           src={Demo.avatar_url(@organizer_profile, :original)}
           alt={Demo.avatar_alt_text(@organizer_profile)}
         />

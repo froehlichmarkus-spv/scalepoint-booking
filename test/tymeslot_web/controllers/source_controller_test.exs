@@ -46,6 +46,6 @@ defmodule TymeslotWeb.SourceControllerTest do
 
     assert html =~ ~s(data-testid="source-offer")
     assert html =~ @url
-    assert html =~ "Quellcode (AGPLv3)"
+    assert html =~ "Source code (AGPLv3)"
   end
 end

@@ -40,6 +40,11 @@
   display: none;
 }
 
+.folio-page[data-copy="1"] .folio-identity:not(:has(.room)) .profile-intro__headline,
+.folio-page[data-copy="1"] .folio-identity:not(:has(.room)) .folio-identity__bio {
+  display: block;
+}
+
 .folio-page[data-layout] .folio-masthead {
   max-width: none;
   color: var(--room-text);
@@ -72,6 +77,47 @@
   object-fit: cover;
   object-position: 50% 18%;
   box-shadow: var(--folio-room-portrait-shadow);
+}
+
+.folio-page[data-layout="sales_room"] .folio-portrait--initials {
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  max-height: none;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  box-shadow: none;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  row-gap: var(--space-sm);
+  align-items: center;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-portrait--initials {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__text {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__bio,
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__after {
+  grid-column: 1 / -1;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__name {
+  font-size: var(--theme-font-size-2xl);
+  font-weight: 620;
+  overflow-wrap: normal;
 }
 
 .folio-page[data-layout] .folio-identity__name {
@@ -334,4 +380,43 @@
   padding: 0 var(--folio-gutter);
   color: var(--gos-text-2);
   font-size: var(--theme-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.folio-page:has(.gos-powered-by) .room-powered {
+  display: none;
+}
+
+.folio-page .gos-powered-by {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--line-1);
+  border-radius: var(--radius-full);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: var(--shadow-geometry-sm) color-mix(in srgb, var(--theme-text) 18%, transparent);
+  font-size: var(--theme-font-size-xs);
+  line-height: var(--theme-line-height-snug);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.folio-page .gos-powered-by strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.folio-page:has(.gos-powered-by),
+.folio-page[data-branded="on"] {
+  padding-bottom: calc(var(--space-2xl) + var(--space-lg));
+}
+
+.folio-page[data-layout] .legal-links {
+  max-width: calc(100% - 2 * var(--space-md));
 }
