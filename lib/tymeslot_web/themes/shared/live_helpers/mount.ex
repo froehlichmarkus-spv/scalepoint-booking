@@ -14,6 +14,7 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
 
   alias Tymeslot.Integrations.Calendar
   alias Tymeslot.Onboarding
+  alias Tymeslot.SalesRooms
 
   alias TymeslotWeb.Live.Scheduling.{
     AvailabilityHelpers,
@@ -80,6 +81,7 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
     socket =
       socket
       |> assign_owner_preview(params)
+      |> assign_sales_room()
       |> assign_refused_calendars()
       |> announce_handoff(params)
       |> EntryRefusal.flash(params)
@@ -241,6 +243,17 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.Mount do
     socket
     |> assign(:owner_preview, socket.assigns[:owner_preview] || verified_token != nil)
     |> assign(:preview_token, socket.assigns[:preview_token] || verified_token)
+  end
+
+  defp assign_sales_room(socket) do
+    assign(
+      socket,
+      :sales_room,
+      SalesRooms.public_for(
+        socket.assigns[:organizer_profile],
+        socket.assigns[:organizer_user_id]
+      )
+    )
   end
 
   # The onboarding's last step shows the host a QR code of their own page

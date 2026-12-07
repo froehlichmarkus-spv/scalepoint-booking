@@ -447,3 +447,10 @@ msgstr "Sbalit menu"
 #, elixir-autogen, elixir-format
 msgid "Expand menu"
 msgstr "Rozbalit menu"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#: lib/tymeslot_web/helpers/page_titles.ex
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Sales room"
+msgstr "Prodejní místnost"

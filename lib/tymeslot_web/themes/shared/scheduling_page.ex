@@ -27,8 +27,15 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
   """
 
   use Phoenix.Component
+  use Gettext, backend: TymeslotWeb.Gettext
 
-  alias TymeslotWeb.Themes.Shared.Components.{AwaitingPayment, DemoThemeSwitcher, ErrorComponent}
+  alias TymeslotWeb.Themes.Shared.Components.{
+    AwaitingPayment,
+    DemoThemeSwitcher,
+    ErrorComponent,
+    SalesRoom
+  }
+
   alias TymeslotWeb.Themes.Shared.Journey
   alias TymeslotWeb.Themes.Shared.Journey.Components, as: JourneyComponents
   alias TymeslotWeb.Themes.Shared.PathHandlers
@@ -43,7 +50,8 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
       assign(assigns,
         page_wrapper: wrapper,
         page_parts: parts(journey, assigns),
-        page_navigator: journey.navigator
+        page_navigator: journey.navigator,
+        sales_room: visible_room(assigns)
       )
 
     ~H"""
@@ -76,6 +84,23 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
           />
         <% @page_parts == :awaiting_payment -> %>
           <AwaitingPayment.awaiting_payment checkout_url={@awaiting_payment_checkout_url} />
+        <% @sales_room -> %>
+          <div class="sales-room">
+            <SalesRoom.story room={@sales_room} />
+            <div id="sales-room-book" class="sales-room__book">
+              <JourneyComponents.frame navigator={@page_navigator}>
+                <.live_component
+                  :for={{module, id, extra} <- @page_parts}
+                  module={module}
+                  id={id}
+                  {step_assigns(assigns, extra)}
+                />
+              </JourneyComponents.frame>
+            </div>
+            <a class="sales-room__book-tab" href="#sales-room-book">
+              {dgettext("booking", "Choose a time")}
+            </a>
+          </div>
         <% true -> %>
           <JourneyComponents.frame navigator={@page_navigator}>
             <.live_component
@@ -93,6 +118,16 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
   # The page's owner previewing it (a verified preview token) is not a
   # visitor to win over, so their preview never carries the branding
   # extension's invitation to make a page of their own.
+  defp visible_room(assigns) do
+    room = assigns[:sales_room]
+    state = assigns[:current_state]
+
+    if room && state not in [:confirmation, :awaiting_payment] &&
+         is_nil(assigns[:scheduling_error_message]) do
+      room
+    end
+  end
+
   defp branding(%{owner_preview: true}), do: false
 
   # A visitor's page leaves the decision to the branding extension. Resolving

@@ -309,7 +309,7 @@ msgstr "Wiadomość (opcjonalnie)"
 #: lib/tymeslot_web/themes/shared/components/booking_form.ex
 #, elixir-autogen, elixir-format
 msgid "Name"
-msgstr "Imię i nazwisko"
+msgstr "Imię"
 
 #: lib/tymeslot_web/themes/quill/scheduling/components/custom_questions_component.ex
 #: lib/tymeslot_web/themes/quill/scheduling/components/length_component.ex
@@ -1019,3 +1019,18 @@ msgstr "The guest picks a free time. You get the booking, and the video link is 
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr "You're booked"
+
+#: lib/tymeslot_web/themes/shared/scheduling_page.ex
+#, elixir-autogen, elixir-format
+msgid "Choose a time"
+msgstr "Wybierz termin"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Download"
+msgstr "Pobierz"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Wideo"

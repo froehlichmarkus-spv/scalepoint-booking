@@ -230,3 +230,56 @@ h1,
   z-index: 1;
   pointer-events: auto;
 }
+
+.sales-room-editor {
+  display: grid;
+  gap: 16px;
+  max-width: 72rem;
+  padding: 24px 16px 48px;
+}
+
+.sales-room-editor__layout {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 60rem) {
+  .sales-room-editor__layout {
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+.sales-room-editor__order {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sales-room-editor__order li,
+.sales-room-editor__form,
+.sales-room-editor__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sales-room-editor__form,
+.sales-room-editor form {
+  display: grid;
+  gap: 12px;
+}
+
+.sales-room-editor__pair {
+  display: grid;
+  gap: 8px;
+}
+
+.sales-room-editor__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,155 @@
+/* The host's story beside the booking column. Reads theme roles only, so
+   every theme carries it without a palette of its own. The column stays
+   sticky on a wide page. A narrow page keeps one column and a button that
+   jumps to the calendar. */
+
+.sales-room {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.sales-room__story {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+  color: var(--theme-text);
+  font-family: var(--theme-font-family);
+}
+
+.sales-room__hero,
+.sales-room__offer,
+.sales-room__gallery,
+.sales-room__video,
+.sales-room__brochures,
+.sales-room__quotes,
+.sales-room__logos,
+.sales-room__faq,
+.sales-room__close {
+  margin: 0;
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--line-1);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.sales-room__hero h2,
+.sales-room__quotes p,
+.sales-room__faq summary {
+  margin: 0;
+  color: var(--theme-text);
+  font-size: var(--theme-font-size-sm);
+}
+
+.sales-room__hero p,
+.sales-room__offer,
+.sales-room__quotes footer,
+.sales-room__faq p,
+.sales-room__brochures a {
+  margin: 0;
+  color: var(--theme-text-secondary);
+  font-size: var(--theme-font-size-xs);
+  line-height: var(--theme-line-height-relaxed);
+}
+
+.sales-room__hero img,
+.sales-room__gallery img,
+.sales-room__logos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+
+.sales-room__offer,
+.sales-room__gallery,
+.sales-room__brochures,
+.sales-room__quotes,
+.sales-room__logos {
+  display: grid;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+}
+
+.sales-room__gallery,
+.sales-room__logos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+}
+
+.sales-room__video {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sales-room__video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.sales-room__faq details {
+  border-top: var(--border-width-thin) solid var(--line-1);
+  padding-top: var(--space-sm);
+}
+
+.sales-room__cta,
+.sales-room__book-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  font-family: var(--theme-font-family);
+  text-decoration: none;
+}
+
+.sales-room__book {
+  min-width: 0;
+}
+
+.sales-room__book-tab {
+  position: fixed;
+  z-index: 30;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  left: var(--space-md);
+}
+
+@media (min-width: 60rem) {
+  .sales-room {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  }
+
+  .sales-room__book {
+    position: sticky;
+    top: var(--space-md);
+    max-height: calc(100dvh - var(--space-xl));
+    overflow: auto;
+  }
+
+  /* Folio already splits host and calendar across the viewport. Inside this
+     column that split overflows, so the booking steps stack under the host
+     and the column itself stays put. */
+  .folio-page[data-layout] .sales-room__book .journey--continuous {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .folio-page[data-layout] .sales-room__book .folio-masthead,
+  .folio-page[data-layout] .sales-room__book .journey--continuous > :not(.folio-masthead) {
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .sales-room__book-tab {
+    display: none;
+  }
+}

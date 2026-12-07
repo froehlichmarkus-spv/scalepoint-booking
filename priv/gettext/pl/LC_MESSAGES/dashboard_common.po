@@ -443,3 +443,10 @@ msgstr "Zwiń menu"
 #, elixir-autogen, elixir-format
 msgid "Expand menu"
 msgstr "Rozwiń menu"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#: lib/tymeslot_web/helpers/page_titles.ex
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Sales room"
+msgstr "Pokój sprzedaży"

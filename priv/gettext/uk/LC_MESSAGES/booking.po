@@ -1022,3 +1022,18 @@ msgstr "The guest picks a free time. You get the booking, and the video link is 
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr "You're booked"
+
+#: lib/tymeslot_web/themes/shared/scheduling_page.ex
+#, elixir-autogen, elixir-format
+msgid "Choose a time"
+msgstr "Обрати час"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Download"
+msgstr "Завантажити"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Відео"

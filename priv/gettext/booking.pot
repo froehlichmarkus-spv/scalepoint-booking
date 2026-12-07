@@ -1015,3 +1015,18 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr ""
+
+#: lib/tymeslot_web/themes/shared/scheduling_page.ex
+#, elixir-autogen, elixir-format
+msgid "Choose a time"
+msgstr ""
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Download"
+msgstr ""
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr ""

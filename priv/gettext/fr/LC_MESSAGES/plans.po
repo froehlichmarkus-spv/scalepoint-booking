@@ -257,3 +257,8 @@ msgstr "Pro se termine le %{date}. Vous conservez toutes les fonctions Pro jusqu
 #, elixir-autogen, elixir-format
 msgid "Resume subscription"
 msgstr "Reprendre l’abonnement"
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Story beside the calendar"
+msgstr "Récit à côté du calendrier"

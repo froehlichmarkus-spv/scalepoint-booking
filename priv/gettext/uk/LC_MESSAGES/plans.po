@@ -257,3 +257,8 @@ msgstr "Pro завершується %{date}. До того часу вам до
 #, elixir-autogen, elixir-format
 msgid "Resume subscription"
 msgstr "Відновити підписку"
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Story beside the calendar"
+msgstr "Історія поруч із календарем"
