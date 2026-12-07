@@ -80,7 +80,7 @@ defmodule Tymeslot.Plans.Queries do
     Repo.all(
       from e in Entitlement,
         where:
-          e.status in ["trialing", "past_due"] or
+          e.status in ["trialing", "past_due", "read_only"] or
             e.cancel_at_period_end == true or
             (not is_nil(e.current_period_end) and e.current_period_end < ^now),
         select: e.user_id

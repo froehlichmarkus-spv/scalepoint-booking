@@ -194,12 +194,21 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
     |> assign(:rows, comparison_rows())
   end
 
-  defp billing_state(_plan, %{status: "trialing", trial_ends_at: %DateTime{} = ends}) do
-    if future?(ends), do: {:trialing, ends}, else: :free
+  defp billing_state(_plan, %{status: status}) when status in ["read_only", "canceled"],
+    do: :paused
+
+  defp billing_state(
+         _plan,
+         %{status: "trialing", trial_ends_at: %DateTime{} = ends} = entitlement
+       ) do
+    if still_open?(ends, entitlement), do: {:trialing, ends}, else: :free
   end
 
-  defp billing_state(_plan, %{status: "past_due", grace_until: %DateTime{} = until}) do
-    if future?(until), do: {:past_due, until}, else: :paused
+  defp billing_state(
+         _plan,
+         %{status: "past_due", grace_until: %DateTime{} = until} = entitlement
+       ) do
+    if still_open?(until, entitlement), do: {:past_due, until}, else: :paused
   end
 
   defp billing_state(_plan, %{status: status}) when status in ["past_due", "unpaid"], do: :paused
@@ -212,7 +221,9 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   defp billing_state(:pro, _entitlement), do: :active
   defp billing_state(_plan, _entitlement), do: :free
 
-  defp future?(%DateTime{} = at), do: DateTime.compare(at, DateTime.utc_now(:second)) == :gt
+  defp still_open?(%DateTime{} = at, entitlement) do
+    DateTime.compare(at, Plans.comparison_now(entitlement)) == :gt
+  end
 
   defp plan_line({:trialing, %DateTime{} = ends}) do
     dgettext("plans", "Pro trial until %{date}", date: format_date(ends))
@@ -249,6 +260,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   defp portal_label(_state), do: dgettext("plans", "Manage billing")
 
   defp portal_class(:paused), do: "action-button action-button--primary"
+  defp portal_class({:past_due, _until}), do: "action-button action-button--primary"
   defp portal_class(_state), do: "action-button action-button--secondary"
 
   defp portal_testid(:paused), do: "reactivate-pro"
@@ -275,6 +287,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
   defp canceling?(_state), do: false
 
   defp portal_first?(:paused), do: true
+  defp portal_first?({:past_due, _until}), do: true
   defp portal_first?(state), do: canceling?(state)
 
   defp format_date(%DateTime{} = dt), do: Calendar.strftime(dt, "%Y-%m-%d")

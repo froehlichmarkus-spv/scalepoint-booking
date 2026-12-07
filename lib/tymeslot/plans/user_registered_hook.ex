@@ -12,7 +12,7 @@ defmodule Tymeslot.Plans.UserRegisteredHook do
   alias Tymeslot.Plans.BillingClient
   alias Tymeslot.Plans.Queries
 
-  @statuses ~w(none trialing active past_due canceled)
+  @statuses ~w(none trialing active past_due canceled read_only)
 
   @impl Tymeslot.Auth.Behaviours.UserRegisteredHook
   def on_user_registered(user_id, metadata) when is_integer(user_id) do

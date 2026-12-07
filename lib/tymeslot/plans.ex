@@ -10,6 +10,7 @@ defmodule Tymeslot.Plans do
 
   require Logger
 
+  alias Tymeslot.Clock
   alias Tymeslot.Features
   alias Tymeslot.Plans.Entitlement
   alias Tymeslot.Plans.Queries
@@ -234,6 +235,22 @@ defmodule Tymeslot.Plans do
     Queries.get_entitlement(user_id)
   end
 
+  @doc """
+  Instant a trial end or past-due grace period is compared with.
+
+  This is `Tymeslot.Clock.utc_now/0` truncated to a second, so a test can
+  freeze it. A billing test-clock timestamp stored on the entitlement is
+  used instead only when `GROWTH_OS_BILLING_TEST_CLOCK` is on. The flag off
+  ignores that timestamp even if a payload sent one.
+  """
+  @spec comparison_now(Entitlement.t() | nil) :: DateTime.t()
+  def comparison_now(entitlement \\ nil) do
+    case stored_test_clock(entitlement) do
+      %DateTime{} = at -> DateTime.truncate(at, :second)
+      _unused22 -> now()
+    end
+  end
+
   @spec external_user_id(integer()) :: String.t()
   def external_user_id(user_id), do: "booking:#{user_id}"
 
@@ -395,19 +412,22 @@ defmodule Tymeslot.Plans do
          plan when plan in ["free", "pro"] <- string_field(data, :plan),
          status when is_binary(status) <- string_field(data, :status) || "none" do
       {:ok,
-       %{
-         user_id: user_id,
-         plan: plan,
-         status: status,
-         interval: blank_to_nil(string_field(data, :interval)),
-         trial_ends_at: parse_dt(field(data, :trial_ends_at)),
-         current_period_end: parse_dt(field(data, :current_period_end)),
-         cancel_at_period_end: field(data, :cancel_at_period_end) == true,
-         grace_until: grace_until(data),
-         billing_account_ref: blank_to_nil(string_field(data, :billing_account_ref)),
-         source_version: version_of(attrs, data),
-         show_badge_on_pro: false
-       }}
+       Map.merge(
+         %{
+           user_id: user_id,
+           plan: plan,
+           status: status,
+           interval: blank_to_nil(string_field(data, :interval)),
+           trial_ends_at: parse_dt(field(data, :trial_ends_at)),
+           current_period_end: parse_dt(field(data, :current_period_end)),
+           cancel_at_period_end: field(data, :cancel_at_period_end) == true,
+           grace_until: grace_until(data),
+           billing_account_ref: blank_to_nil(string_field(data, :billing_account_ref)),
+           source_version: version_of(attrs, data),
+           show_badge_on_pro: false
+         },
+         clock_attrs(attrs, data)
+       )}
     else
       _unused7 -> :error
     end
@@ -463,7 +483,11 @@ defmodule Tymeslot.Plans do
   end
 
   defp compute_plan(user_id) do
-    if comped?(user_id), do: :pro, else: classify(get_entitlement(user_id), now())
+    entitlement = get_entitlement(user_id)
+
+    if comped?(user_id),
+      do: :pro,
+      else: classify(entitlement, comparison_now(entitlement))
   end
 
   defp classify(nil, _unused22), do: :free
@@ -473,6 +497,10 @@ defmodule Tymeslot.Plans do
   end
 
   defp classify(%{status: "active"}, _unused38), do: :pro
+
+  # Billing's read_only (and a canceled subscription) is Free at once.
+  # A grace_until that is still ahead must not keep Pro.
+  defp classify(%{status: status}, _unused41) when status in ["read_only", "canceled"], do: :free
 
   defp classify(%{status: "past_due", grace_until: %DateTime{} = until}, now) do
     if DateTime.compare(until, now) == :gt, do: :pro, else: :free
@@ -550,5 +578,53 @@ defmodule Tymeslot.Plans do
 
   defp parse_dt(_unused17), do: nil
 
-  defp now, do: DateTime.utc_now(:second)
+  defp clock_attrs(attrs, data) do
+    if test_clock_enabled?() do
+      case parse_clock(clock_value(data) || clock_value(attrs)) do
+        %DateTime{} = at -> %{test_clock_at: at}
+        _unused11 -> %{}
+      end
+    else
+      %{test_clock_at: nil}
+    end
+  end
+
+  defp test_clock_enabled?, do: config(:billing_test_clock, false) == true
+
+  defp stored_test_clock(%{test_clock_at: %DateTime{} = at}) do
+    if test_clock_enabled?(), do: at
+  end
+
+  defp stored_test_clock(_unused19), do: nil
+
+  defp clock_value(map) when is_map(map) do
+    field(map, :test_clock_at) || field(map, :as_of) || field(map, :frozen_time) ||
+      nested_clock(field(map, :test_clock))
+  end
+
+  defp clock_value(_unused14), do: nil
+
+  defp nested_clock(%{} = clock) do
+    field(clock, :frozen_time) || field(clock, :at) || field(clock, :test_clock_at)
+  end
+
+  defp nested_clock(value) when is_integer(value) or is_binary(value), do: value
+  defp nested_clock(_unused17), do: nil
+
+  defp parse_clock(nil), do: nil
+  defp parse_clock(true), do: nil
+  defp parse_clock(false), do: nil
+  defp parse_clock(%DateTime{} = dt), do: DateTime.truncate(dt, :second)
+
+  defp parse_clock(unix) when is_integer(unix) and unix > 0 do
+    case DateTime.from_unix(unix) do
+      {:ok, dt} -> DateTime.truncate(dt, :second)
+      _unused7 -> nil
+    end
+  end
+
+  defp parse_clock(iso) when is_binary(iso), do: parse_dt(iso)
+  defp parse_clock(_unused17), do: nil
+
+  defp now, do: DateTime.truncate(Clock.utc_now(), :second)
 end
