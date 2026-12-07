@@ -72,6 +72,7 @@ msgid "Included"
 msgstr "Incluído"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
+#: lib/tymeslot_web/live/dashboard/plan_notice_component.ex
 #, elixir-autogen, elixir-format
 msgid "Manage billing"
 msgstr "Gerenciar cobrança"
