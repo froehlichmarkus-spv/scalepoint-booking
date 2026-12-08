@@ -14,6 +14,7 @@ defmodule TymeslotWeb.Themes.Rhythm.Scheduling.Components.ConfirmationComponent 
   alias TymeslotWeb.Themes.Shared.ChosenLength
   alias TymeslotWeb.Themes.Shared.Components.ApprovalNotice
   alias TymeslotWeb.Themes.Shared.Components.CustomAnswers
+  alias TymeslotWeb.Themes.Shared.Components.DemoConfirmation
   alias TymeslotWeb.Themes.Shared.Components.GroupSession
   alias TymeslotWeb.Themes.Shared.Components.LocationField
   alias TymeslotWeb.Themes.Shared.Components.MeetingPrice
@@ -36,6 +37,7 @@ defmodule TymeslotWeb.Themes.Rhythm.Scheduling.Components.ConfirmationComponent 
       assign(assigns,
         next_day_end: LocalizationHelpers.booking_next_day_end(assigns),
         follow_ups: ConfirmationText.follow_ups?(assigns),
+        demo: DemoConfirmation.demo?(assigns),
         series_count: SeriesSummary.booked_count(assigns)
       )
 
@@ -211,12 +213,13 @@ defmodule TymeslotWeb.Themes.Rhythm.Scheduling.Components.ConfirmationComponent 
                   </div>
                 </div>
 
-                <div class="ticket-footer">
+                <div :if={!@demo} class="ticket-footer">
                   <div class="email-confirmation">
                     <.icon name="hero-envelope" class="email-icon" />
                     <span>{dgettext("booking_confirmation", "Sent to")} <strong>{@email}</strong></span>
                   </div>
                 </div>
+                <DemoConfirmation.note :if={@demo} />
               </div>
 
               <CustomAnswers.custom_answers
@@ -250,7 +253,7 @@ defmodule TymeslotWeb.Themes.Rhythm.Scheduling.Components.ConfirmationComponent 
                   {dgettext("booking_confirmation", "Schedule Another Meeting")}
                 </button>
 
-                <p :if={@follow_ups} class="help-text">
+                <p :if={@follow_ups && !@demo} class="help-text">
                   {if ApprovalDisplay.awaiting_approval?(assigns),
                     do:
                       dgettext(

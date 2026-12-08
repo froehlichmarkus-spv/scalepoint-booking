@@ -12,6 +12,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ConfirmationComponent d
   alias TymeslotWeb.Themes.Shared.BookingText
   alias TymeslotWeb.Themes.Shared.Components.ApprovalNotice
   alias TymeslotWeb.Themes.Shared.Components.CustomAnswers
+  alias TymeslotWeb.Themes.Shared.Components.DemoConfirmation
   alias TymeslotWeb.Themes.Shared.Components.GroupSession
   alias TymeslotWeb.Themes.Shared.Components.LocationField
   alias TymeslotWeb.Themes.Shared.Components.MeetingPrice
@@ -38,6 +39,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ConfirmationComponent d
         navigable_steps: Runtime.navigable_steps(assigns),
         step_numbers: Runtime.step_numbers(assigns),
         follow_ups: ConfirmationText.follow_ups?(assigns),
+        demo: DemoConfirmation.demo?(assigns),
         series_count: SeriesSummary.booked_count(assigns)
       )
 
@@ -157,7 +159,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ConfirmationComponent d
                       </div>
                     </div>
 
-                    <div class="confirmation-border-top mt-3 pt-3 border-t">
+                    <div :if={!@demo} class="confirmation-border-top mt-3 pt-3 border-t">
                       <div class="confirmation-email-row">
                         <div class="confirmation-icon-wrapper rounded-full">
                           <.icon name="hero-envelope-mini" class="confirmation-email-link w-4 h-4" />
@@ -172,6 +174,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ConfirmationComponent d
                         </p>
                       </div>
                     </div>
+                    <DemoConfirmation.note :if={@demo} />
 
                     <div
                       :if={@guest_emails not in [nil, []]}
@@ -224,7 +227,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ConfirmationComponent d
                     </button>
                   </div>
 
-                  <p :if={@follow_ups} class="confirmation-help-text mt-3 text-xs">
+                  <p :if={@follow_ups && !@demo} class="confirmation-help-text mt-3 text-xs">
                     {if ApprovalDisplay.awaiting_approval?(assigns),
                       do:
                         dgettext(

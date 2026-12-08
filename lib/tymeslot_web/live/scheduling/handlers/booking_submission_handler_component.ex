@@ -147,9 +147,8 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
   # Handles successful booking creation: records the meeting on the socket
   # for the confirmation step. A real booking puts no flash: the
   # confirmation step is the feedback, and a toast would cover its heading
-  # on phones and in embeds. A demo booking keeps one, because the
-  # confirmation step says a confirmation email was sent and a demo sends
-  # none.
+  # on phones and in embeds. A demo booking keeps one: the confirmation
+  # says nothing was sent, and the toast says the same.
   @spec handle_booking_success(Phoenix.LiveView.Socket.t(), map(), map(), module()) ::
           {:ok, Phoenix.LiveView.Socket.t()}
   defp handle_booking_success(socket, meeting, validated_data, orchestrator) do

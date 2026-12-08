@@ -36,7 +36,9 @@ defmodule TymeslotWeb.Live.Scheduling.ShowcaseBookingTest do
     RateLimiter.clear_all()
     AvailabilityCache.clear_all()
     TestMocks.setup_subscription_mocks()
-    ShowcaseBrand.install()
+    # The live showcase brand is named BookDesk24. A different name would be
+    # written over that word in the confirmation, the way every other string is.
+    ShowcaseBrand.install(name: "BookDesk24")
 
     recaptcha = Application.get_env(:tymeslot, :recaptcha, [])
     Application.put_env(:tymeslot, :recaptcha, Keyword.put(recaptcha, :booking_enabled, false))
@@ -106,7 +108,16 @@ defmodule TymeslotWeb.Live.Scheduling.ShowcaseBookingTest do
     BookingDriver.book(view)
     _drained = :sys.get_state(view.pid)
 
-    assert render(view) =~ "Demo:"
+    html = render(view)
+    assert html =~ "Demo:"
+    assert html =~ "This was a demo booking. Nothing was sent."
+    assert html =~ "With your own BookDesk24 page, your guest gets a confirmation email here."
+    assert html =~ "Create your booking page"
+    assert html =~ ~s(href="/auth/signup")
+    refute html =~ "Sent to"
+    refute html =~ "Confirmation sent to"
+    refute html =~ "Check your email"
+    refute html =~ "Check your confirmation email"
     assert Repo.aggregate(MeetingSchema, :count) == 0
     assert Repo.aggregate(Job, :count) == jobs_before
     assert_no_email_sent()
