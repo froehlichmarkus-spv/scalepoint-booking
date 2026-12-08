@@ -26,4 +26,12 @@ defmodule TymeslotWeb.MarketingControllerTest do
 
     refute body =~ "/legal/imprint"
   end
+
+  test "the public page links no demo booking page that does not exist", %{conn: conn} do
+    body = conn |> get(~p"/bookdesk24") |> html_response(200)
+
+    refute body =~ ~s(href="/nordlicht")
+    refute body =~ "See a booking page"
+    assert body =~ ~s(href="/auth/signup")
+  end
 end
