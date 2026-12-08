@@ -318,7 +318,7 @@
 .gos-auth-main{display:flex;flex-direction:column;padding:24px 32px}.gos-auth-top{display:flex;justify-content:flex-end;font-size:var(--gos-text-sm);color:var(--gos-text-3);gap:6px}
 .gos-auth-form{width:100%;max-width:400px;margin:auto;padding:32px 0;display:grid;gap:18px}
 .gos-auth-form .head{display:grid;gap:6px}.gos-auth-form h1{font-size:32px;font-weight:600;letter-spacing:-.035em;line-height:1.15;color:var(--gos-text-strong)}.gos-auth-form .sub{color:var(--gos-text-2);font-size:var(--gos-text-md)}
-.gos-auth-form .oauth{display:grid;gap:10px}.gos-auth-foot{display:flex;gap:16px;justify-content:center;font-size:var(--gos-text-xs);color:var(--gos-text-3)}
+.gos-auth-form .oauth{display:grid;gap:10px}.gos-auth-foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:var(--gos-text-xs);color:var(--gos-text-3)}
 .gos-auth .mod-chip{display:inline-flex;gap:8px;align-items:center;font-size:var(--gos-text-sm);font-weight:600;color:var(--gos-text-2)}
 .gos-auth-status{display:grid;justify-items:start;gap:14px}.gos-auth-status .bigicon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gos-surface);border:1px solid var(--gos-line);box-shadow:var(--gos-shadow-sm);color:var(--gos-connect-ink)}
 .gos-checklist{list-style:none;padding:0;display:grid;gap:10px;counter-reset:c}.gos-checklist li{display:flex;gap:10px;color:var(--gos-text-2);counter-increment:c}.gos-checklist li::before{content:counter(c);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--gos-bg-sunken);color:var(--gos-text-2)}

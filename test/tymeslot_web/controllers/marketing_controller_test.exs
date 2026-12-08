@@ -16,4 +16,14 @@ defmodule TymeslotWeb.MarketingControllerTest do
     assert body =~ ~s(fetchpriority="high")
     refute body =~ ~s(fetchpriority="high" data-gos-reveal)
   end
+
+  test "the public page footer links all four legal pages", %{conn: conn} do
+    body = conn |> get(~p"/bookdesk24") |> html_response(200)
+
+    for page <- ~w(terms privacy dpa notice) do
+      assert body =~ ~s(href="https://scalepoint-ventures.com/growthos/legal/#{page}")
+    end
+
+    refute body =~ "/legal/imprint"
+  end
 end
