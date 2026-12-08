@@ -28,6 +28,9 @@
             <a class="btn btn-primary" href={~p"/auth/signup"}>
               {dgettext("auth", "Create an Account")}
             </a>
+            <a :if={@demo_path} class="btn" href={@demo_path}>
+              {dgettext("booking", "See a booking page")}
+            </a>
           </div>
           <p class="micro">{dgettext("auth", "14-day trial, no card")}</p>
         </div>

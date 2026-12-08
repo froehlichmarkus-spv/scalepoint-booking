@@ -5,11 +5,13 @@ defmodule TymeslotWeb.MarketingController do
   """
   use TymeslotWeb, :controller
 
+  alias Tymeslot.Demo.Showcase
+
   @spec show(Plug.Conn.t(), map()) :: Plug.Conn.t()
   def show(conn, _params) do
     conn
     |> put_layout(false)
     |> put_root_layout(false)
-    |> render(:show)
+    |> render(:show, demo_path: Showcase.path())
   end
 end

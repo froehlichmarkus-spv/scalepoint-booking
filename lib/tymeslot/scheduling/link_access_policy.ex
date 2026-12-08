@@ -8,6 +8,7 @@ defmodule Tymeslot.Scheduling.LinkAccessPolicy do
   use Gettext, backend: TymeslotWeb.Gettext
 
   alias Tymeslot.Demo
+  alias Tymeslot.Demo.Showcase
   alias Tymeslot.Integrations.Calendar.BookingEligibility
   alias Tymeslot.Integrations.Calendar.Management
 
@@ -80,13 +81,17 @@ defmodule Tymeslot.Scheduling.LinkAccessPolicy do
   @doc """
   Checks if the organizer is ready for public scheduling access.
 
-  Demo profiles are always considered ready. Otherwise, at least one active
-  calendar integration must exist.
+  Demo profiles and the showcase profile (`Tymeslot.Demo.Showcase`) are always
+  considered ready. Otherwise, at least one active calendar integration must
+  exist.
   """
   @spec check_public_readiness(map() | nil) :: {:ok, :ready} | {:error, public_reason}
   def check_public_readiness(profile) do
     cond do
       Demo.demo_profile?(profile) ->
+        {:ok, :ready}
+
+      Showcase.profile?(profile) ->
         {:ok, :ready}
 
       is_nil(profile) or is_nil(Map.get(profile, :user_id)) ->
