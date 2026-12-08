@@ -3,11 +3,10 @@ name: Licensing
 # DCO only. The Tymeslot Contributor Licence Agreement check is not used on
 # this private fork. Signed-off-by keeps its public meaning from DCO 1.1.
 #
-# pull_request_target runs this file from the base branch in this repository's
-# context, so a first contribution is not held for approval. The job does not
-# check out the pull request head; it reads commit metadata from the API.
+# GitHub blocks pull_request_target on public repos by default. The job only
+# reads the API, so pull_request is enough.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions: {}
