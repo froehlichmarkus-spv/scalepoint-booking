@@ -115,18 +115,18 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
               </div>
           <% end %>
         </div>
-        <div class="gos-auth-foot">
-          <a
-            class="gos-tap"
-            href={Application.get_env(:tymeslot, :legal_terms_url) || "/growthos/legal/terms"}
-          >
+        <div class="gos-auth-foot" data-testid="auth-legal-links">
+          <a class="gos-tap" href={TymeslotWeb.LegalUrls.terms()}>
             {dgettext("auth", "Terms")}
           </a>
-          <a
-            class="gos-tap"
-            href={Application.get_env(:tymeslot, :legal_privacy_url) || "/growthos/legal/privacy"}
-          >
+          <a class="gos-tap" href={TymeslotWeb.LegalUrls.privacy()}>
             {dgettext("auth", "Privacy")}
+          </a>
+          <a class="gos-tap" href={TymeslotWeb.LegalUrls.dpa()}>
+            {dgettext("booking", "Data processing agreement")}
+          </a>
+          <a class="gos-tap" href={TymeslotWeb.LegalUrls.notice()}>
+            {dgettext("booking", "Legal notice")}
           </a>
         </div>
       </div>

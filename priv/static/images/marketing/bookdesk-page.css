@@ -26,6 +26,9 @@ body.gos{margin:0;background:#FBFAF7;color:#111E32;font-family:Geist,ui-sans-ser
 .on-dark{position:relative}
 .on-dark .aur{position:absolute;inset:0}
 .gos-band-inverse{margin:0}
+.site-legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:32px 0 48px;font-size:14px}
+.site-legal a{color:#3C4656;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.site-legal a:hover{color:#0B6E66}
 @media (max-width:860px){
   .wrap{width:min(1120px,calc(100% - 32px))}
   .mood{grid-template-columns:1fr;padding:48px 0}
