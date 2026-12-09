@@ -258,6 +258,18 @@ h1,
   list-style: none;
 }
 
+.sales-room-editor .gos-lead {
+  margin-bottom: var(--gos-space-6);
+}
+
+.sales-room-editor .label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: var(--gos-text-sm);
+  color: var(--gos-text-3);
+}
+
 .sales-room-editor__row {
   display: grid;
   grid-template-columns: 1.25rem minmax(0, 1fr) auto auto auto;
@@ -293,26 +305,12 @@ h1,
   color: var(--gos-text-strong);
 }
 
-.sales-room-editor__row .gos-btn {
-  white-space: nowrap;
-}
-
-.sales-room-editor__chevron {
-  display: none;
-}
-
-@media (max-width: 720px) {
-  .sales-room-editor__chevron {
-    display: block;
-  }
-
-  .sales-room-editor__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
+.sales-room-editor__row .gos-iconbtn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gos-line);
+  border-radius: var(--gos-radius-md);
+  background: var(--gos-surface);
 }
 
 .sales-room-editor__form,

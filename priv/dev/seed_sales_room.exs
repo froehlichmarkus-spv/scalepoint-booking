@@ -52,7 +52,7 @@ defmodule SeedSalesRoom do
         ProfileQueries.update_intro(profile, %{
           headline: "A working session for the next quarter.",
           bio:
-            "Northline Studio helps a leadership team decide the offer and the plan, then puts the first working session on the calendar."
+            "I help a leadership team decide the offer and the plan, then put the first working session on the calendar."
         })
 
       # Saving the room is a Pro action. Both accounts are Pro while the
@@ -109,11 +109,12 @@ defmodule SeedSalesRoom do
           MeetingTypes.create_meeting_type(%{
             user_id: user.id,
             name: "Working session",
+            description: "The first working session of the quarter.",
             duration_minutes: 45,
             is_active: true,
             locations: [
               %{
-                "kind" => "custom",
+                "kind" => "video",
                 "label" => "Video call",
                 "details" => "A working session",
                 "position" => 0
@@ -132,7 +133,7 @@ defmodule SeedSalesRoom do
           is_active: true
         })
         |> Ecto.Changeset.put_embed(:locations, [
-          %{kind: "custom", label: "Video call", details: "A working session", position: 0}
+          %{kind: "video", label: "Video call", details: "A working session", position: 0}
         ])
         |> Repo.update!()
 
@@ -158,7 +159,7 @@ defmodule SeedSalesRoom do
       Blocks.put_text(Blocks.defaults(), "hero", %{
         "headline" => "A quarter you can actually run.",
         "subline" =>
-          "We sit with a leadership team, decide the offer and the 90-day plan, and leave with the first working session already booked."
+          "I sit with a leadership team, decide the offer and the 90-day plan, and leave with the first working session already booked."
       })
 
     {:ok, blocks} =

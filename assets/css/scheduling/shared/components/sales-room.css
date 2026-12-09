@@ -486,9 +486,46 @@
   margin-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
 }
 
-@media (max-width: 59.99rem) {
-  .sales-room__hero-visual img {
-    aspect-ratio: 2 / 1;
+/* The layered cards are a picture of the English calendar. Other languages
+   keep the photo and the demo label; their own calendar is the live one. */
+html:not([lang="en"]) .sales-room__float {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .sales-room__stage {
+    aspect-ratio: auto;
+    display: grid;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .sales-room__photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    order: 1;
+  }
+
+  .sales-room__cap,
+  .sales-room__float--times {
+    display: none;
+  }
+
+  .sales-room__demo {
+    position: static;
+    order: 2;
+  }
+
+  .sales-room__float--calendar {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    order: 3;
   }
 }
 

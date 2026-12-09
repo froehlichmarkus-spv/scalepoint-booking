@@ -100,7 +100,8 @@
   --gos-primary-ink: #ffffff;
   --gos-text: #111e32;
   --gos-text-strong: #0d1828;
-  --gos-muted: #5a687c;
+  --gos-text-3: #5b6372;
+  --gos-muted: var(--gos-text-3);
   --gos-bg: #fafaf8;
   --gos-surface: #ffffff;
   --gos-line: #e7e5e0;

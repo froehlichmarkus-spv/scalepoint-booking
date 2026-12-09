@@ -82,19 +82,12 @@ body.gos #dashboard-root.gos-shell {
   flex-direction: column;
 }
 
+/* The chrome image is already the logo and the module name. The wordmark,
+   byline and suite line would stack a second brand on top of it. */
 body.gos #dashboard-top-nav .gos-wordmark,
 body.gos #dashboard-top-nav .gos-byline,
 body.gos #dashboard-top-nav .gos-suite-line {
-  font-family: var(--gos-font-sans);
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-  body.gos #dashboard-top-nav .gos-byline,
-  body.gos #dashboard-top-nav .gos-suite-line,
-  body.gos #dashboard-top-nav .gos-wordmark {
-    display: none;
-  }
+  display: none;
 }
 
 body.gos [data-dashboard-content] .dashboard-title {

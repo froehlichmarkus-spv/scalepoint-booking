@@ -14,8 +14,11 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
   alias Tymeslot.SalesRooms
   alias Tymeslot.SalesRooms.Blocks
   alias Tymeslot.SalesRooms.Storage
+  alias TymeslotWeb.Components.UI.StatusSwitch
   alias TymeslotWeb.Helpers.UploadHandler
   alias TymeslotWeb.Live.Shared.Flash
+
+  import StatusSwitch, only: [status_switch: 1]
 
   @impl Phoenix.LiveComponent
   def update(assigns, socket) do
@@ -389,52 +392,50 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
               >
                 {type_label(item["type"])}
               </button>
-              <button
-                type="button"
-                id={"sales-room-up-#{item["id"]}"}
-                class="gos-btn gos-btn--secondary gos-btn--sm"
-                phx-click="move"
-                phx-value-id={item["id"]}
-                phx-value-dir="up"
-                phx-target={@myself}
+              <.tooltip text={dgettext("dashboard_booking_pages", "Move up")}>
+                <button
+                  type="button"
+                  id={"sales-room-up-#{item["id"]}"}
+                  class="gos-iconbtn"
+                  phx-click="move"
+                  phx-value-id={item["id"]}
+                  phx-value-dir="up"
+                  phx-target={@myself}
+                  disabled={not @allowed}
+                  aria-label={dgettext("dashboard_booking_pages", "Move up")}
+                >
+                  <.icon name="hero-chevron-up-mini" class="gos-icon" />
+                </button>
+              </.tooltip>
+              <.tooltip text={dgettext("dashboard_booking_pages", "Move down")}>
+                <button
+                  type="button"
+                  id={"sales-room-down-#{item["id"]}"}
+                  class="gos-iconbtn"
+                  phx-click="move"
+                  phx-value-id={item["id"]}
+                  phx-value-dir="down"
+                  phx-target={@myself}
+                  disabled={not @allowed}
+                  aria-label={dgettext("dashboard_booking_pages", "Move down")}
+                >
+                  <.icon name="hero-chevron-down-mini" class="gos-icon" />
+                </button>
+              </.tooltip>
+              <.status_switch
+                id={"sales-room-shown-#{item["id"]}"}
+                checked={item["enabled"]}
+                size={:small}
+                on_change="toggle"
+                target={@myself}
                 disabled={not @allowed}
-                aria-label={dgettext("dashboard_booking_pages", "Move up")}
-              >
-                <.icon name="hero-chevron-up" class="gos-icon sales-room-editor__chevron" />
-                <span class="sales-room-editor__label">{dgettext("dashboard_booking_pages", "Move up")}</span>
-              </button>
-              <button
-                type="button"
-                id={"sales-room-down-#{item["id"]}"}
-                class="gos-btn gos-btn--secondary gos-btn--sm"
-                phx-click="move"
+                aria_label={
+                  if item["enabled"],
+                    do: dgettext("dashboard_booking_pages", "Shown"),
+                    else: dgettext("dashboard_booking_pages", "Hidden")
+                }
                 phx-value-id={item["id"]}
-                phx-value-dir="down"
-                phx-target={@myself}
-                disabled={not @allowed}
-                aria-label={dgettext("dashboard_booking_pages", "Move down")}
-              >
-                <.icon name="hero-chevron-down" class="gos-icon sales-room-editor__chevron" />
-                <span class="sales-room-editor__label">{dgettext(
-                  "dashboard_booking_pages",
-                  "Move down"
-                )}</span>
-              </button>
-              <button
-                type="button"
-                class={[
-                  "gos-btn gos-btn--sm",
-                  if(item["enabled"], do: "gos-btn--primary", else: "gos-btn--secondary")
-                ]}
-                phx-click="toggle"
-                phx-value-id={item["id"]}
-                phx-target={@myself}
-                disabled={not @allowed}
-              >
-                {if item["enabled"],
-                  do: dgettext("dashboard_booking_pages", "Shown"),
-                  else: dgettext("dashboard_booking_pages", "Hidden")}
-              </button>
+              />
             </li>
           </ol>
 

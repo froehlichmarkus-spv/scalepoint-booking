@@ -454,14 +454,56 @@
 
 .folio-page[data-layout]:not(:has(.sales-room)) {
   min-height: 100dvh;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto auto;
-}
-
-.folio-page[data-layout]:not(:has(.sales-room)) .content-area {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: var(--space-lg);
+  padding-block: var(--space-xl);
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .content-area {
+  flex: 0 1 auto;
+}
+
+.folio-page[data-layout] .folio-section__title {
+  font-size: var(--theme-font-size-lg);
+}
+
+.folio-page[data-layout] .profile-intro__headline {
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+.folio-page[data-layout] .folio-offer .folio-meetings {
+  border: 0;
+}
+
+.folio-page[data-layout] .folio-offer .folio-meeting,
+.folio-page[data-layout] .folio-offer .folio-meeting:hover,
+.folio-page[data-layout] .folio-offer .folio-meeting[aria-current="true"],
+.folio-page[data-layout] .folio-offer .folio-meeting--chosen {
+  padding: var(--space-sm) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@container scheduling (width < 30rem) {
+  .folio-page[data-layout] .folio-masthead--full .folio-identity,
+  .folio-page[data-layout] .folio-masthead--full .folio-identity__text {
+    justify-items: start;
+    align-items: start;
+    text-align: start;
+  }
+}
+
+@media (min-width: 980px) {
+  .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous,
+  .folio-page[data-layout]:not(:has(.sales-room)) .folio-language {
+    max-width: 52rem;
+  }
 }
 
 .folio-page[data-layout] .legal-links {
