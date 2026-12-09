@@ -109,7 +109,8 @@ defmodule TymeslotWeb.Live.Scheduling.ShowcaseBookingTest do
     _drained = :sys.get_state(view.pid)
 
     html = render(view)
-    assert html =~ "Demo:"
+    refute html =~ "you would receive a confirmation email"
+    refute html =~ "Video call (Video call)"
     assert html =~ "This was a demo booking. Nothing was sent."
     assert html =~ "With your own BookDesk24 page, your guest gets a confirmation email here."
     assert html =~ "Create your booking page"

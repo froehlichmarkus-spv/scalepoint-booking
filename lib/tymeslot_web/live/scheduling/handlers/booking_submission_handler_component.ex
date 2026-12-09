@@ -39,6 +39,7 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
   alias Tymeslot.Bookings.Errors
   alias Tymeslot.CustomFields
   alias Tymeslot.Demo
+  alias Tymeslot.Demo.Showcase
   alias Tymeslot.Infrastructure.Logging.LogFormat
   alias Tymeslot.MeetingPayments
   alias Tymeslot.Meetings
@@ -170,8 +171,10 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
     {:ok, socket}
   end
 
+  # The showcase page says on the confirmation itself that nothing was sent;
+  # the flash ("you would receive a confirmation email") would contradict it.
   defp put_demo_flash(socket) do
-    if Demo.demo_mode?(socket) do
+    if Demo.demo_mode?(socket) and not Showcase.profile?(socket.assigns[:organizer_profile]) do
       Flash.put_flash(socket, :info, demo_success_message(socket.assigns[:is_rescheduling]))
     else
       socket
