@@ -54,6 +54,13 @@ defmodule TymeslotWeb.Themes.Folio.Components.Masthead do
         />
       </div>
       <div :if={@organizer_profile} class="folio-identity">
+        <span
+          :if={is_nil(Avatars.uploaded_avatar_path(@organizer_profile))}
+          class="folio-initials"
+          aria-hidden="true"
+        >
+          {Avatars.Fallback.initials(@organizer_profile)}
+        </span>
         <img
           class={[
             "folio-portrait",

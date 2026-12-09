@@ -127,9 +127,13 @@ defmodule SeedSalesRoom do
         keeper
         |> Ecto.Changeset.change(%{
           name: "Working session",
+          description: "The first working session of the quarter.",
           duration_minutes: 45,
           is_active: true
         })
+        |> Ecto.Changeset.put_embed(:locations, [
+          %{kind: "custom", label: "Video call", details: "A working session", position: 0}
+        ])
         |> Repo.update!()
 
         Enum.each(List.delete(types, keeper), fn extra ->
@@ -196,7 +200,7 @@ defmodule SeedSalesRoom do
       Blocks.set_hero_image(
         blocks,
         store!(profile, pictures.hero),
-        "Abstract composition in teal, ink and warm paper"
+        "A person at a sunlit desk before a call. Generated illustration, not a customer."
       )
 
     blocks =
@@ -213,7 +217,7 @@ defmodule SeedSalesRoom do
     copy =
       Path.join(
         System.tmp_dir!(),
-        "sales-room-#{profile.id}-#{System.unique_integer([:positive])}.png"
+        "sales-room-#{profile.id}-#{System.unique_integer([:positive])}#{Path.extname(file)}"
       )
 
     File.cp!(file, copy)
@@ -252,7 +256,7 @@ defmodule SeedSalesRoom do
     if output != "", do: IO.puts(output)
 
     %{
-      hero: Path.join(dir, "hero.png"),
+      hero: Path.expand("../static/images/marketing/booking-hero.jpg", __DIR__),
       gallery: [
         {Path.join(dir, "quarter.png"), "A quarter mapped as four moves"},
         {Path.join(dir, "offer.png"), "The offer, reduced to one page"},

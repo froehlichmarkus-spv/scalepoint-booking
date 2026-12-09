@@ -1060,3 +1060,8 @@ msgstr "Che cosa è incluso"
 #, elixir-autogen, elixir-format
 msgid "Worked with"
 msgstr "Con chi abbiamo lavorato"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Demo data"
+msgstr "Dati dimostrativi"

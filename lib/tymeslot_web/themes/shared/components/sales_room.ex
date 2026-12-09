@@ -25,9 +25,14 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
     ~H"""
     <div id="sales-room" class="sales-room__story">
-      <%= for block <- @room.blocks do %>
+      <%= for block <- @room.blocks, block["type"] == "hero" do %>
         {block_markup(block, @room.id, %{host: @host, cta: @cta})}
       <% end %>
+      <div class="sales-room__rest">
+        <%= for block <- @room.blocks, block["type"] != "hero" do %>
+          {block_markup(block, @room.id, %{host: @host, cta: @cta})}
+        <% end %>
+      </div>
     </div>
     """
   end
@@ -50,16 +55,42 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
     ~H"""
     <header class="sales-room__hero">
-      <figure :if={image?(@block["image"])} class="sales-room__hero-visual">
-        <img src={src(@block["image"]["path"])} alt={@block["image"]["alt"]} />
-      </figure>
-      <div :if={@host} class="sales-room__host">
-        <span class="sales-room__initials" aria-hidden="true">{@host.initials}</span>
-        <p class="sales-room__host-name">{@host.name}</p>
+      <div class="aur aur-booking" aria-hidden="true">
+        <i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i>
       </div>
-      <h1 class="sales-room__title">{@block["headline"]}</h1>
-      <p :if={@block["subline"] != ""} class="sales-room__subline">{@block["subline"]}</p>
-      <a :if={@cta} class="sales-room__cta" href="#sales-room-book">{@cta}</a>
+      <div class="sales-room__hero-grid">
+        <div class="sales-room__copy">
+          <div :if={@host} class="sales-room__host">
+            <span class="sales-room__initials" aria-hidden="true">{@host.initials}</span>
+            <p class="sales-room__host-name">{@host.name}</p>
+          </div>
+          <h1 class="sales-room__title">{@block["headline"]}</h1>
+          <p :if={@block["subline"] != ""} class="sales-room__subline">{@block["subline"]}</p>
+          <a :if={@cta} class="sales-room__cta" href="#sales-room-book">{@cta}</a>
+        </div>
+        <figure class="sales-room__stage">
+          <div class="sales-room__photo">
+            <img
+              :if={image?(@block["image"])}
+              src={src(@block["image"]["path"])}
+              alt={@block["image"]["alt"]}
+            />
+            <img
+              :if={!image?(@block["image"])}
+              src="/images/marketing/booking-hero.jpg"
+              alt={dgettext("booking", "Demo data")}
+            />
+            <p class="sales-room__cap">{dgettext("booking", "Demo data")}</p>
+          </div>
+          <article class="sales-room__float sales-room__float--calendar">
+            <img src="/images/sales-room/calendar.png" alt="" />
+          </article>
+          <article class="sales-room__float sales-room__float--times">
+            <img src="/images/sales-room/times.png" alt="" />
+          </article>
+          <p class="sales-room__demo">{dgettext("booking", "Demo data")}</p>
+        </figure>
+      </div>
     </header>
     """
   end

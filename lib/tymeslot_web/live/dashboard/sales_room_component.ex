@@ -374,10 +374,14 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
               :for={item <- @room.blocks}
               id={"sales-room-block-#{item["id"]}"}
               data-block-id={item["id"]}
+              class="sales-room-editor__row"
             >
+              <span class="sales-room-editor__grip" aria-hidden="true">
+                <.icon name="hero-bars-3" class="gos-icon" />
+              </span>
               <button
                 type="button"
-                class="gos-btn gos-btn--ghost"
+                class="sales-room-editor__name"
                 phx-click="select"
                 phx-value-id={item["id"]}
                 phx-target={@myself}
@@ -388,30 +392,40 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
               <button
                 type="button"
                 id={"sales-room-up-#{item["id"]}"}
-                class="gos-btn gos-btn--secondary"
+                class="gos-btn gos-btn--secondary gos-btn--sm"
                 phx-click="move"
                 phx-value-id={item["id"]}
                 phx-value-dir="up"
                 phx-target={@myself}
                 disabled={not @allowed}
+                aria-label={dgettext("dashboard_booking_pages", "Move up")}
               >
-                {dgettext("dashboard_booking_pages", "Move up")}
+                <.icon name="hero-chevron-up" class="gos-icon sales-room-editor__chevron" />
+                <span class="sales-room-editor__label">{dgettext("dashboard_booking_pages", "Move up")}</span>
               </button>
               <button
                 type="button"
                 id={"sales-room-down-#{item["id"]}"}
-                class="gos-btn gos-btn--secondary"
+                class="gos-btn gos-btn--secondary gos-btn--sm"
                 phx-click="move"
                 phx-value-id={item["id"]}
                 phx-value-dir="down"
                 phx-target={@myself}
                 disabled={not @allowed}
+                aria-label={dgettext("dashboard_booking_pages", "Move down")}
               >
-                {dgettext("dashboard_booking_pages", "Move down")}
+                <.icon name="hero-chevron-down" class="gos-icon sales-room-editor__chevron" />
+                <span class="sales-room-editor__label">{dgettext(
+                  "dashboard_booking_pages",
+                  "Move down"
+                )}</span>
               </button>
               <button
                 type="button"
-                class="gos-btn gos-btn--secondary"
+                class={[
+                  "gos-btn gos-btn--sm",
+                  if(item["enabled"], do: "gos-btn--primary", else: "gos-btn--secondary")
+                ]}
                 phx-click="toggle"
                 phx-value-id={item["id"]}
                 phx-target={@myself}

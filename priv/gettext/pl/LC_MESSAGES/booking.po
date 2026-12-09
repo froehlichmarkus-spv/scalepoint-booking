@@ -1064,3 +1064,8 @@ msgstr "Co jest w zestawie"
 #, elixir-autogen, elixir-format
 msgid "Worked with"
 msgstr "Współpraca z"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Demo data"
+msgstr "Dane demonstracyjne"

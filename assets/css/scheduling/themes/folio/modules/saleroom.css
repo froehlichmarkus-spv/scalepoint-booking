@@ -25,10 +25,23 @@
 }
 
 .folio-page[data-layout] {
-  background: var(--room-canvas);
-  color: var(--room-text);
+  background: var(--gos-bg, var(--room-canvas));
+  color: var(--gos-text, var(--room-text));
   min-height: 100vh;
-  font-family: var(--room-body), "Geist", system-ui, sans-serif;
+  font-family: var(--gos-font-sans, var(--room-body)), "Geist", system-ui, sans-serif;
+  --theme-primary: var(--gos-primary);
+  --theme-primary-hover: var(--gos-primary-hover);
+  --theme-on-primary: var(--gos-primary-ink);
+  --theme-primary-solid: var(--gos-primary);
+  --theme-primary-solid-hover: var(--gos-primary-hover);
+  --theme-accent: var(--gos-booking-fill);
+  --theme-text: var(--gos-text);
+  --theme-text-secondary: var(--gos-muted);
+  --theme-canvas: var(--gos-bg);
+  --theme-surface: var(--gos-surface);
+  --theme-font-family: var(--gos-font-sans);
+  --theme-font-heading: var(--gos-font-sans);
+  --radius-control: var(--gos-radius-md);
 }
 
 .folio-page[data-layout] .folio-cover {
@@ -80,17 +93,28 @@
 }
 
 .folio-page[data-layout="sales_room"] .folio-portrait--initials {
-  width: var(--space-2xl);
-  height: var(--space-2xl);
-  max-height: none;
-  aspect-ratio: 1;
-  margin: 0;
-  border-radius: var(--radius-full);
-  object-fit: cover;
-  box-shadow: none;
+  position: absolute;
+  width: var(--space-3xs);
+  height: var(--space-3xs);
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) {
+.folio-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-radius: var(--radius-full);
+  background-color: var(--gos-booking-fill, var(--theme-accent));
+  color: var(--gos-booking-glyph, var(--theme-text));
+  font-family: var(--gos-font-sans, var(--theme-font-family));
+  font-size: var(--theme-font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-md);
@@ -98,25 +122,26 @@
   align-items: center;
 }
 
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-portrait--initials {
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-initials {
   grid-column: 1;
   grid-row: 1;
 }
 
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__text {
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__text {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
 
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__bio,
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__after {
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__bio,
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__after {
   grid-column: 1 / -1;
 }
 
-.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-portrait--initials) .folio-identity__name {
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__name {
+  font-family: var(--gos-font-sans, var(--theme-font-family));
   font-size: var(--theme-font-size-2xl);
-  font-weight: 620;
+  font-weight: var(--font-weight-semibold);
   overflow-wrap: normal;
 }
 
@@ -282,6 +307,10 @@
     grid-column: 2;
     min-width: 0;
   }
+
+  .folio-page[data-layout]:not(:has(.sales-room)) .folio-masthead {
+    grid-row: 1;
+  }
 }
 
 .folio-page[data-layout] .journey--continuous > :not(.folio-masthead) {
@@ -417,6 +446,30 @@
   padding-bottom: calc(var(--space-2xl) + var(--space-lg));
 }
 
+.folio-page[data-layout] .folio-language {
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .content-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .folio-page[data-layout] .legal-links {
-  max-width: calc(100% - 2 * var(--space-md));
+  width: auto;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 0 var(--space-md) var(--space-lg);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }

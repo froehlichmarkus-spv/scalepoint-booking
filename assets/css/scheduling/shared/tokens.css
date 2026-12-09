@@ -92,6 +92,33 @@
    rule win although this file is imported after it. */
 :where(:root) {
   --theme-font-heading: var(--theme-font-family);
+  /* Design-system roles the public booking page can read. The dashboard
+     stylesheet sets the same names on :root, which outranks this
+     :where() rule, so the dashboard keeps its own values. */
+  --gos-primary: #111e32;
+  --gos-primary-hover: #09101b;
+  --gos-primary-ink: #ffffff;
+  --gos-text: #111e32;
+  --gos-text-strong: #0d1828;
+  --gos-muted: #5a687c;
+  --gos-bg: #fafaf8;
+  --gos-surface: #ffffff;
+  --gos-line: #e7e5e0;
+  --gos-booking-fill: #f2a40e;
+  --gos-booking-glyph: #3a2500;
+  --gos-booking-ink: #835000;
+  --gos-booking-tile-from: #ffcb4d;
+  --gos-aurora-teal: #2ec4b6;
+  --gos-aurora-violet: #8b5cf6;
+  --gos-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --gos-radius-md: 10px;
+  --gos-radius-lg: 14px;
+  --gos-radius-xl: 18px;
+  --gos-radius-2xl: 24px;
+  --gos-shadow-xs: 0 1px 2px rgb(40 36 30 / 0.05);
+  --gos-shadow-sm: 0 1px 2px rgb(40 36 30 / 0.05), 0 6px 18px -12px rgb(40 36 30 / 0.14);
+  --gos-shadow-md: 0 2px 4px rgb(40 36 30 / 0.05), 0 12px 28px -12px rgb(17 30 50 / 0.22);
+  --gos-shadow-lg: 0 2px 6px rgb(40 36 30 / 0.06), 0 18px 40px -14px rgb(17 30 50 / 0.28);
 
   /* Defaults (kind 5 above), each the value Quill and Rhythm both had. */
   --border-width-thin: 1px;
