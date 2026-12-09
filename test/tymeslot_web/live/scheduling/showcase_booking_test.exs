@@ -118,6 +118,7 @@ defmodule TymeslotWeb.Live.Scheduling.ShowcaseBookingTest do
     refute html =~ "Confirmation sent to"
     refute html =~ "Check your email"
     refute html =~ "Check your confirmation email"
+    refute html =~ "move or cancel the appointment from the confirmation email"
     assert Repo.aggregate(MeetingSchema, :count) == 0
     assert Repo.aggregate(Job, :count) == jobs_before
     assert_no_email_sent()

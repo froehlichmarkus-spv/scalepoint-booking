@@ -96,7 +96,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Wrapper do
           owner_preview={@owner_preview}
           {Map.take(assigns, [:demo_mode])}
         />
-        <p class="room-trust">
+        <p :if={@brand.showcase != true} class="room-trust">
           {dgettext(
             "booking",
             "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
