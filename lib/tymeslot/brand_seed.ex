@@ -153,7 +153,14 @@ defmodule Tymeslot.BrandSeed do
   defp maybe_avatar(_profile, _brand), do: :ok
 
   defp theme(profile, brand) do
-    scheme = if brand.layout == "sales_room", do: "ink", else: "ivory"
+    # The showcase page is the product's own demo, so it takes the cool
+    # "harbour" scheme that sits with the BookDesk24 marketing page.
+    scheme =
+      cond do
+        brand.layout == "sales_room" -> "ink"
+        brand.showcase == true -> "harbour"
+        true -> "ivory"
+      end
 
     ThemeCustomizations.upsert_theme_customization(profile.id, "4", %{
       "color_scheme" => scheme,
