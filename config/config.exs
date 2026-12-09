@@ -103,8 +103,10 @@ config :tymeslot,
   # branding is shown for the organiser. nil leaves the footer off.
   ics_branding_url: nil,
 
-  # Demo provider - no-op by default (can be provided by external layers)
-  demo_provider: Tymeslot.Demo.NoOp,
+  # Demo provider. The showcase provider changes nothing unless an enabled
+  # brand is marked `"showcase": true`; every other page gets the no-op
+  # behaviour (`Tymeslot.Demo.NoOp`). External layers may replace it.
+  demo_provider: Tymeslot.Demo.Showcase,
 
   # Subscription manager - nil by default (can be provided by external layers)
   subscription_manager: nil,

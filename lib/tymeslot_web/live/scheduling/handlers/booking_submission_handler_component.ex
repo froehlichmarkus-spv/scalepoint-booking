@@ -39,6 +39,7 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
   alias Tymeslot.Bookings.Errors
   alias Tymeslot.CustomFields
   alias Tymeslot.Demo
+  alias Tymeslot.Demo.Showcase
   alias Tymeslot.Infrastructure.Logging.LogFormat
   alias Tymeslot.MeetingPayments
   alias Tymeslot.Meetings
@@ -147,9 +148,8 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
   # Handles successful booking creation: records the meeting on the socket
   # for the confirmation step. A real booking puts no flash: the
   # confirmation step is the feedback, and a toast would cover its heading
-  # on phones and in embeds. A demo booking keeps one, because the
-  # confirmation step says a confirmation email was sent and a demo sends
-  # none.
+  # on phones and in embeds. A demo booking keeps one: the confirmation
+  # says nothing was sent, and the toast says the same.
   @spec handle_booking_success(Phoenix.LiveView.Socket.t(), map(), map(), module()) ::
           {:ok, Phoenix.LiveView.Socket.t()}
   defp handle_booking_success(socket, meeting, validated_data, orchestrator) do
@@ -171,8 +171,10 @@ defmodule TymeslotWeb.Live.Scheduling.Handlers.BookingSubmissionHandlerComponent
     {:ok, socket}
   end
 
+  # The showcase page says on the confirmation itself that nothing was sent;
+  # the flash ("you would receive a confirmation email") would contradict it.
   defp put_demo_flash(socket) do
-    if Demo.demo_mode?(socket) do
+    if Demo.demo_mode?(socket) and not Showcase.profile?(socket.assigns[:organizer_profile]) do
       Flash.put_flash(socket, :info, demo_success_message(socket.assigns[:is_rescheduling]))
     else
       socket

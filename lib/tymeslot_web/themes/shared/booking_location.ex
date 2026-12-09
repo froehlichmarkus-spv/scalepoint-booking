@@ -494,7 +494,7 @@ defmodule TymeslotWeb.Themes.Shared.BookingLocation do
 
     case video_choice_required?(assigns) &&
            Enum.find(video_choices(assigns), &(&1.id == assigns[:selected_video_id])) do
-      %{name: name} -> "#{display} (#{name})"
+      %{name: name} when name != display -> "#{display} (#{name})"
       _none -> display
     end
   end

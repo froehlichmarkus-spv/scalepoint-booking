@@ -23,6 +23,7 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Components.ConfirmationComponent d
   alias TymeslotWeb.Themes.Shared.BookingText
   alias TymeslotWeb.Themes.Shared.Components.ApprovalNotice
   alias TymeslotWeb.Themes.Shared.Components.CustomAnswers
+  alias TymeslotWeb.Themes.Shared.Components.DemoConfirmation
   alias TymeslotWeb.Themes.Shared.Components.GroupSession
   alias TymeslotWeb.Themes.Shared.Components.LocationField
   alias TymeslotWeb.Themes.Shared.Components.VerificationNotice
@@ -48,6 +49,7 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Components.ConfirmationComponent d
         pending: ConfirmationText.pending?(assigns),
         badge_icon: ConfirmationText.badge_icon(assigns),
         follow_ups: ConfirmationText.follow_ups?(assigns),
+        demo: DemoConfirmation.demo?(assigns),
         location: BookingLocation.chosen_display(assigns),
         series_count: series_count,
         # The calendar file holds one session: a series offers none.
@@ -132,10 +134,11 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Components.ConfirmationComponent d
         />
       </div>
 
-      <p class="paper-confirmation__sent">
+      <p :if={!@demo} class="paper-confirmation__sent">
         <.icon name="hero-envelope" class="paper-confirmation__sent-icon" />
         <span>{dgettext("booking_confirmation", "Sent to")} <strong>{@email}</strong></span>
       </p>
+      <DemoConfirmation.note :if={@demo} />
 
       <CustomAnswers.custom_answers
         snapshot={@custom_fields_snapshot}
@@ -167,7 +170,7 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Components.ConfirmationComponent d
         </button>
       </div>
 
-      <p :if={@follow_ups} class="paper-confirmation__help">
+      <p :if={@follow_ups && !@demo} class="paper-confirmation__help">
         {if @held,
           do:
             dgettext(

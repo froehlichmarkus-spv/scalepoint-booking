@@ -993,6 +993,11 @@ msgstr "Öffne deine Buchungsseite."
 
 #: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #, elixir-autogen, elixir-format
+msgid "See a booking page"
+msgstr "Buchungsseite ansehen"
+
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
+#, elixir-autogen, elixir-format
 msgid "The day ends when the calendar does."
 msgstr "Der Tag endet, wenn der Kalender es sagt."
 

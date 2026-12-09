@@ -22,6 +22,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.ConfirmationComponent d
   alias TymeslotWeb.Themes.Shared.BookingText
   alias TymeslotWeb.Themes.Shared.Components.ApprovalNotice
   alias TymeslotWeb.Themes.Shared.Components.CustomAnswers
+  alias TymeslotWeb.Themes.Shared.Components.DemoConfirmation
   alias TymeslotWeb.Themes.Shared.Components.GroupSession
   alias TymeslotWeb.Themes.Shared.Components.LocationField
   alias TymeslotWeb.Themes.Shared.Components.VerificationNotice
@@ -45,6 +46,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.ConfirmationComponent d
         badge_pending: ConfirmationText.pending?(assigns),
         badge_icon: ConfirmationText.badge_icon(assigns),
         follow_ups: ConfirmationText.follow_ups?(assigns),
+        demo: DemoConfirmation.demo?(assigns),
         next_day_end: LocalizationHelpers.booking_next_day_end(assigns),
         series_count: SeriesSummary.booked_count(assigns)
       )
@@ -149,9 +151,10 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.ConfirmationComponent d
               <dd>{Enum.join(@guest_emails, ", ")}</dd>
             </div>
           </dl>
-          <p class="folio-muted">
+          <p :if={!@demo} class="folio-muted">
             {dgettext("booking_confirmation", "Sent to")} <strong>{@email}</strong>
           </p>
+          <DemoConfirmation.note :if={@demo} />
         </section>
 
         <CustomAnswers.custom_answers
@@ -184,7 +187,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.ConfirmationComponent d
           </button>
         </div>
 
-        <p :if={@follow_ups} class="folio-muted folio-confirmation__help">
+        <p :if={@follow_ups && !@demo} class="folio-muted folio-confirmation__help">
           {if @pending,
             do:
               dgettext(

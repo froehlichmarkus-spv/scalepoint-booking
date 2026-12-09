@@ -110,9 +110,13 @@ defmodule Tymeslot.MeetingTypes.LocationOption do
 
   The label alone when there is nothing to add to it, otherwise the label
   with its details in parentheses, so "Our office (12 High Street)" reads
-  as one place rather than two fields concatenated.
+  as one place rather than two fields concatenated. Details that repeat the
+  label add nothing and are left out ("Video call", not "Video call (Video
+  call)").
   """
   @spec display(t() | map()) :: String.t()
+  def display(%{label: label, details: label}), do: label
+
   def display(%{label: label, details: details})
       when is_binary(details) and details != "" do
     "#{label} (#{details})"

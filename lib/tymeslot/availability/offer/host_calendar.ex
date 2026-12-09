@@ -44,6 +44,9 @@ defmodule Tymeslot.Availability.Offer.HostCalendar do
   the rule already applied; an override and a calendar's settings both call
   `Tymeslot.Availability.changed/1`, which drops it.
 
+  The showcase profile (`Tymeslot.Demo.Showcase`) has no calendar: every read
+  of it answers no events, and its free times are the weekly hours alone.
+
   A read refused because the host's calendars could not all be read is
   counted for `Tymeslot.Integrations.HealthCheck.Alerting` as a guest offered
   nothing, unless the request is the organiser's own view of their offer
@@ -52,13 +55,18 @@ defmodule Tymeslot.Availability.Offer.HostCalendar do
 
   alias Tymeslot.Availability.Bookability
   alias Tymeslot.Availability.Reach
+  alias Tymeslot.Demo.Showcase
   alias Tymeslot.Infrastructure.AvailabilityCache
   alias Tymeslot.Integrations.Calendar.Events, as: CalendarEvents
   alias Tymeslot.Integrations.HealthCheck.Alerting
 
   @doc "The host's events across the booking window, through the cache."
   @spec booking_window(map(), Date.t()) :: {:ok, list()} | {:error, any()}
-  def booking_window(%{profile: %{user_id: user_id}} = request, date) do
+  def booking_window(%{profile: profile} = request, date) do
+    if Showcase.profile?(profile), do: {:ok, []}, else: cached_window(request, date)
+  end
+
+  defp cached_window(%{profile: %{user_id: user_id}} = request, date) do
     AvailabilityCache.get_or_compute_events(
       AvailabilityCache.booking_window_events_key(user_id),
       fn ->
@@ -78,20 +86,24 @@ defmodule Tymeslot.Availability.Offer.HostCalendar do
           {:ok, list()} | {:error, any()}
   def for_range(request, dates, source \\ :fresh)
 
-  def for_range(%{window_until: %Date{}} = request, dates, _source),
+  def for_range(%{profile: profile} = request, dates, source) do
+    if Showcase.profile?(profile), do: {:ok, []}, else: read_range(request, dates, source)
+  end
+
+  defp read_range(%{window_until: %Date{}} = request, dates, _source),
     do: beyond_window(request, dates)
 
-  def for_range(%{cached_calendar: true} = request, {first_date, _last_date}, _source),
+  defp read_range(%{cached_calendar: true} = request, {first_date, _last_date}, _source),
     do: booking_window(request, first_date)
 
-  def for_range(request, {first_date, _last_date}, :cached),
+  defp read_range(request, {first_date, _last_date}, :cached),
     do: booking_window(request, first_date)
 
-  def for_range(
-        %{profile: %{user_id: user_id}} = request,
-        {first_date, _last_date} = dates,
-        :fresh
-      ) do
+  defp read_range(
+         %{profile: %{user_id: user_id}} = request,
+         {first_date, _last_date} = dates,
+         :fresh
+       ) do
     with {:ok, events} <- fresh(request, first_date) do
       {:ok, Bookability.apply_to_dates(events, user_id, dates)}
     end
@@ -103,8 +115,12 @@ defmodule Tymeslot.Availability.Offer.HostCalendar do
   reaching past the window, the range itself read fresh.
   """
   @spec for_window(map(), {Date.t(), Date.t()}) :: {:ok, list()} | {:error, any()}
-  def for_window(%{window_until: %Date{}} = request, dates), do: beyond_window(request, dates)
-  def for_window(request, {first_date, _last_date}), do: booking_window(request, first_date)
+  def for_window(%{profile: profile} = request, dates) do
+    if Showcase.profile?(profile), do: {:ok, []}, else: read_window(request, dates)
+  end
+
+  defp read_window(%{window_until: %Date{}} = request, dates), do: beyond_window(request, dates)
+  defp read_window(request, {first_date, _last_date}), do: booking_window(request, first_date)
 
   @doc """
   The context map the calendar fetch reads. Its contract names this one key

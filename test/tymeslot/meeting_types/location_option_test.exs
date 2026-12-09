@@ -222,6 +222,7 @@ defmodule Tymeslot.MeetingTypes.LocationOptionTest do
     test "is the label alone when there is nothing to add to it" do
       assert LocationOption.display(%LocationOption{label: "Zoom"}) == "Zoom"
       assert LocationOption.display(%LocationOption{label: "Zoom", details: ""}) == "Zoom"
+      assert LocationOption.display(%LocationOption{label: "Zoom", details: "Zoom"}) == "Zoom"
     end
 
     test "reads as one place when details are present" do

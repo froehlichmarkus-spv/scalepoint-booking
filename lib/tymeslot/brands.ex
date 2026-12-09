@@ -61,7 +61,8 @@ defmodule Tymeslot.Brands do
     :availability,
     :events,
     :notify_email,
-    :webhook_url_env
+    :webhook_url_env,
+    showcase: false
   ]
 
   @doc "Enabled brands currently in effect, files overlaid by the database and env."
@@ -339,6 +340,7 @@ defmodule Tymeslot.Brands do
     href = public_url(brand)
 
     cond do
+      brand.showcase == true -> "/bookdesk24"
       is_nil(href) -> "#"
       brand.house_brand -> href
       leak?(href) -> "#"

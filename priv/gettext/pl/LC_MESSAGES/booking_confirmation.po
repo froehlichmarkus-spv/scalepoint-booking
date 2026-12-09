@@ -251,3 +251,18 @@ msgstr "Nie możemy ponownie wysłać e-maila. Jeśli nie dotarł, sprawdź fold
 #, elixir-autogen, elixir-format
 msgid "We have sent a link to %{email}. Click it by %{deadline} to confirm your booking. Until then the time is held for you."
 msgstr "Wysłaliśmy link na adres %{email}. Kliknij go do %{deadline}, aby potwierdzić rezerwację. Do tego czasu trzymamy dla ciebie ten termin."
+
+#: lib/tymeslot_web/themes/shared/components/demo_confirmation.ex
+#, elixir-autogen, elixir-format
+msgid "Create your booking page"
+msgstr "Create your booking page"
+
+#: lib/tymeslot_web/themes/shared/components/demo_confirmation.ex
+#, elixir-autogen, elixir-format
+msgid "This was a demo booking. Nothing was sent."
+msgstr "This was a demo booking. Nothing was sent."
+
+#: lib/tymeslot_web/themes/shared/components/demo_confirmation.ex
+#, elixir-autogen, elixir-format
+msgid "With your own BookDesk24 page, your guest gets a confirmation email here."
+msgstr "With your own BookDesk24 page, your guest gets a confirmation email here."

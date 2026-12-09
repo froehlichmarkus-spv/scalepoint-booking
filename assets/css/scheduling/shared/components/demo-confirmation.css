@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Demo confirmation
+
+   Replaces "sent to <email>" and "check your email" on a demo booking
+   (TymeslotWeb.Themes.Shared.Components.DemoConfirmation). One notice and
+   one link, on every theme, from the theme's own roles so it follows the
+   palette: --ink-1 for the sentence, --theme-primary-solid and
+   --theme-on-primary for the link.
+   ========================================================================== */
+
+.demo-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  color: var(--ink-1);
+  font-size: var(--theme-font-size-sm);
+  line-height: var(--theme-line-height-snug);
+}
+
+.demo-confirmation__text {
+  margin: 0;
+}
+
+.demo-confirmation__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--min-touch-target);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  background: var(--theme-primary-solid);
+  color: var(--theme-on-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--theme-line-height-snug);
+  text-decoration: none;
+}
+
+.demo-confirmation__cta:hover {
+  background: var(--theme-primary-solid-hover);
+  color: var(--theme-on-primary);
+}
+
+.demo-confirmation__cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
