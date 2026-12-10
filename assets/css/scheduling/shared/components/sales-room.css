@@ -163,7 +163,7 @@
 .sales-room__float .folio-calendar {
   width: 100%;
   padding: var(--space-xs) var(--space-sm);
-  background: var(--gos-surface, var(--theme-surface));
+  background: var(--gos-surface);
   box-shadow: var(--gos-shadow-md, var(--shadow-geometry-md));
 }
 
