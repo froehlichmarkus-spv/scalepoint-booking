@@ -532,6 +532,14 @@
 .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous > :not(.folio-masthead) {
   box-shadow: none;
   border: var(--border-width-thin) solid var(--gos-line, var(--line-1));
+  margin-top: 24px;
+}
+
+@media (max-width: 979px) {
+  .folio-page[data-layout]:not(:has(.sales-room)) .folio-masthead {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 .folio-pick {
