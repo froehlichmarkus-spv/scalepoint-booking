@@ -477,8 +477,16 @@
   font-size: var(--theme-font-size-lg);
 }
 
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-section {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
 .folio-page[data-layout]:not(:has(.sales-room)) .folio-section__title {
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .folio-page[data-layout]:not(:has(.sales-room)) .profile-intro__headline {
