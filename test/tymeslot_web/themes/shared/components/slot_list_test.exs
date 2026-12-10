@@ -6,7 +6,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.SlotListTest do
   hour it belongs to, so both are pinned here once for every theme.
 
   Slot values use the "9:00 AM" shape the availability layer produces; the
-  buttons render them through the visitor's clock ("09:00 AM" in English).
+  buttons render them through the visitor's clock ("9:00 AM" in English).
   """
   use ExUnit.Case, async: true
 
@@ -131,7 +131,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.SlotListTest do
 
     test "renders every slot on the visitor's clock", %{doc: doc} do
       assert times(doc) == ["9:00 AM", "9:30 AM", "2:00 PM"]
-      assert text(doc, "[data-testid=time-slot][data-time='2:00 PM']") == "02:00 PM"
+      assert text(doc, "[data-testid=time-slot][data-time='2:00 PM']") == "2:00 PM"
 
       assert Floki.attribute(doc, "[data-testid=time-slot][data-time='9:00 AM']", "phx-click") ==
                ["select_time"]

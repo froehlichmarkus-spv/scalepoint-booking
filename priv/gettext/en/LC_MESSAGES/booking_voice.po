@@ -270,7 +270,7 @@ msgid "Your request to %{organizer} has been sent."
 msgstr ""
 
 #: lib/tymeslot_web/themes/folio/voice.ex
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgctxt "folio"
 msgid "Available times"
 msgstr ""
