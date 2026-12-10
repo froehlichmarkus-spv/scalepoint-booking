@@ -107,15 +107,15 @@
 .sales-room__stage {
   position: relative;
   margin: 0 0 var(--space-xl);
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 4 / 5;
 }
 
 .sales-room__photo {
   position: absolute;
-  left: 8%;
+  left: 0;
   top: 0;
-  width: 92%;
-  height: 78%;
+  width: 100%;
+  height: 100%;
   margin: 0;
   overflow: hidden;
   border-radius: var(--gos-radius-xl, var(--radius-card));
@@ -184,16 +184,16 @@
 
 .sales-room__float--calendar {
   z-index: 1;
-  left: 0;
-  top: 16%;
-  width: 56%;
+  left: 4%;
+  top: 4%;
+  width: 62%;
 }
 
 .sales-room__float--times {
   z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: 48%;
+  right: 4%;
+  bottom: 4%;
+  width: 56%;
 }
 
 .sales-room__demo-times {
@@ -223,15 +223,6 @@
   cursor: default;
 }
 
-@media (min-width: 1440px) {
-  .sales-room__float--calendar {
-    min-width: 300px;
-  }
-
-  .sales-room__float--times {
-    min-width: 320px;
-  }
-}
 
 .sales-room__demo {
   position: absolute;
