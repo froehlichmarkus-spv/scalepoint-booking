@@ -40,9 +40,17 @@ def save(image, path):
     image.convert("RGB").save(path, "PNG")
 
 
+def fit_title(draw, title):
+    size = TITLE
+    limit = WIDTH - 2 * MARGIN
+    while size > 46 and draw.textlength(title, font=font(size)) > limit:
+        size -= 2
+    return font(size)
+
+
 def quarter(path, title):
     image, draw = base(PAPER)
-    draw.text((MARGIN, 48), title, font=font(TITLE), fill=INK)
+    draw.text((MARGIN, 48), title, font=fit_title(draw, title), fill=INK)
     phases = [("01", 220), ("02", 320), ("03", 420), ("04", 280)]
     bar = 120
     gap = (WIDTH - 2 * MARGIN - 4 * bar) // 3
@@ -77,24 +85,36 @@ def offer(path, title, lines):
     image, draw = base(SAND)
     inset = 36
     draw.rounded_rectangle((inset, inset, WIDTH - inset, HEIGHT - inset), radius=36, fill=PAPER)
-    draw.text((inset + 48, inset + 36), title, font=font(TITLE), fill=INK)
-    body = font(LABEL)
-    limit = WIDTH - inset * 2 - 150
-    rows = [wrapped(draw, line, body, limit) for line in lines]
-    first = 220
-    last = HEIGHT - inset - 88
-    step = (last - first) / max(len(rows) - 1, 1)
-    for index, parts in enumerate(rows):
-        y = int(first + index * step)
-        draw.ellipse((inset + 56, y, inset + 108, y + 52), fill=TEAL)
+    draw.text((inset + 48, inset + 28), title, font=fit_title(draw, title), fill=INK)
+    # As large as the week picture's lettering, and still inside the card.
+    body_size = 64
+    rows = []
+    while body_size >= LABEL:
+        body = font(body_size)
+        limit = WIDTH - inset * 2 - 170
+        rows = [wrapped(draw, line, body, limit) for line in lines]
+        y = 188
+        for parts in rows:
+            y += len(parts) * (body_size + 8) + 36
+        if y <= HEIGHT - inset:
+            break
+        body_size -= 2
+    body = font(body_size)
+    content = sum(len(parts) * (body_size + 8) for parts in rows)
+    spare = max(0, (HEIGHT - inset - 20) - 188 - content)
+    gap = spare / max(len(rows), 1)
+    y = 188
+    for parts in rows:
+        draw.ellipse((inset + 48, y + 6, inset + 100, y + 58), fill=TEAL)
         for part_index, part in enumerate(parts):
-            draw.text((inset + 136, y + 4 + part_index * (LABEL + 8)), part, font=body, fill=INK)
+            draw.text((inset + 120, y + part_index * (body_size + 8)), part, font=body, fill=INK)
+        y += len(parts) * (body_size + 8) + gap
     save(image, path)
 
 
 def week(path, title, days):
     image, draw = base(PAPER)
-    draw.text((MARGIN, 48), title, font=font(TITLE), fill=INK)
+    draw.text((MARGIN, 48), title, font=fit_title(draw, title), fill=INK)
     count = len(days)
     bar = 120
     gap = (WIDTH - 2 * MARGIN - count * bar) // (count - 1)
