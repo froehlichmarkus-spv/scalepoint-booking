@@ -481,6 +481,11 @@
   border-bottom: var(--border-width-thin) solid var(--gos-line, var(--line-1));
 }
 
+.sales-room__book #when-step,
+.sales-room__book #when-step::before {
+  border-top: 0;
+}
+
 .sales-room__book .journey--continuous:has(#when-step) #offer-step .folio-section__title {
   position: absolute;
   overflow: hidden;
@@ -521,6 +526,12 @@
     left: auto;
     top: auto;
     width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .sales-room__float--calendar {
+    display: none;
   }
 }
 

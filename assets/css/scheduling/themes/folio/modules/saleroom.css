@@ -413,10 +413,20 @@
   font-size: var(--theme-font-size-xl);
 }
 
+.folio-page[data-layout] .room-trust,
+.folio-page[data-layout] .legal-links {
+  box-sizing: border-box;
+  width: min(100%, calc(var(--space-2xl) * 24));
+  max-width: calc(var(--space-2xl) * 24);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  text-align: start;
+  justify-content: flex-start;
+}
+
 .folio-page[data-layout] .room-trust {
-  max-width: var(--folio-column);
-  margin: var(--space-md) auto 0;
-  padding: 0 var(--folio-gutter);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
   color: var(--gos-text-2);
   font-size: var(--theme-font-size-sm);
   overflow-wrap: anywhere;
@@ -593,10 +603,10 @@
 }
 
 .folio-page[data-layout] .legal-links {
-  width: auto;
-  max-width: 1140px;
-  margin-inline: auto;
-  padding: 0 var(--space-md) var(--space-lg);
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  padding-top: 0;
+  padding-bottom: 0;
   border: 0;
   background: transparent;
   box-shadow: none;

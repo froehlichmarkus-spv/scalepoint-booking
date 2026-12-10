@@ -104,9 +104,6 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Wrapper do
           )}
         </p>
         <LegalLinks.footer links={@legal_links} />
-        <p :if={Brands.powered_by(@brand) && @should_show_branding != true} class="room-powered">
-          {Brands.powered_by(@brand)}
-        </p>
       </div>
     </ThemeShell.theme_shell>
     """

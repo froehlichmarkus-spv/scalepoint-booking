@@ -27,8 +27,6 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
   """
 
   use Phoenix.Component
-  use Gettext, backend: TymeslotWeb.Gettext
-
   alias TymeslotWeb.Themes.Shared.Components.{
     AwaitingPayment,
     DemoThemeSwitcher,
@@ -97,9 +95,6 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
                 />
               </JourneyComponents.frame>
             </div>
-            <a class="sales-room__book-tab" href="#sales-room-book">
-              {dgettext("booking", "Choose a time")}
-            </a>
           </div>
         <% true -> %>
           <JourneyComponents.frame navigator={@page_navigator}>
