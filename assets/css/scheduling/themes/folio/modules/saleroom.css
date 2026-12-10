@@ -439,9 +439,9 @@
 .folio-page .gos-powered-by {
   position: fixed;
   z-index: 40;
-  left: 50%;
+  left: calc((100% - min(100%, calc(var(--space-2xl) * 24))) / 2 + var(--space-lg)) !important;
   bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  transform: none !important;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
