@@ -399,7 +399,7 @@ msgstr "Vereinbare einen Termin mit %{name}. Wähle eine passende Zeit."
 #: lib/tymeslot_web/components/layouts.ex
 #, elixir-autogen, elixir-format
 msgid "Pick a time that works for you and book a meeting in seconds."
-msgstr "Wähle eine passende Zeit und vereinbarst in Sekunden einen Termin."
+msgstr "Wähle eine passende Zeit und vereinbare in Sekunden einen Termin."
 
 #: lib/tymeslot_web/live/scheduling/handlers/booking_submission_handler_component.ex
 #, elixir-autogen, elixir-format
@@ -1010,11 +1010,6 @@ msgstr "Der Gast wählt eine freie Zeit. Du bekommst die Buchung, und der Videol
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr "Du bist gebucht"
-
-#: lib/tymeslot_web/themes/shared/scheduling_page.ex
-#, elixir-autogen, elixir-format
-msgid "Choose a time"
-msgstr "Termin wählen"
 
 #: lib/tymeslot_web/themes/shared/components/sales_room.ex
 #, elixir-autogen, elixir-format

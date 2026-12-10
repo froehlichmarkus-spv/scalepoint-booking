@@ -1015,11 +1015,6 @@ msgstr "The guest picks a free time. You get the booking, and the video link is 
 msgid "You're booked"
 msgstr "You're booked"
 
-#: lib/tymeslot_web/themes/shared/scheduling_page.ex
-#, elixir-autogen, elixir-format
-msgid "Choose a time"
-msgstr "Wybierz termin"
-
 #: lib/tymeslot_web/themes/shared/components/sales_room.ex
 #, elixir-autogen, elixir-format
 msgid "Download"

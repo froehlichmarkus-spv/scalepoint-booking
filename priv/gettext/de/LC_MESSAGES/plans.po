@@ -104,7 +104,7 @@ msgstr "Zahlungen, Webhooks, Erinnerungen"
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
 msgid "Plan & billing"
-msgstr "Tarif und Abrechnung"
+msgstr "Tarif & Abrechnung"
 
 #: lib/tymeslot_web/branding/powered_by.ex
 #, elixir-autogen, elixir-format

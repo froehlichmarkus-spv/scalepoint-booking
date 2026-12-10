@@ -248,7 +248,7 @@ msgstr "Wählen Sie zuerst eine Datei."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Closing button"
-msgstr "Abschluss-Schaltfläche"
+msgstr "Button am Ende"
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
@@ -353,7 +353,7 @@ msgstr "Gespeichert."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Show a short story beside the calendar. A Free page keeps the calendar and the badge."
-msgstr "Zeig neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und das Kennzeichen."
+msgstr "Zeig neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und den Hinweis „Bereitgestellt von BookDesk24“."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
@@ -368,7 +368,7 @@ msgstr "Unterzeile"
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Testimonials"
-msgstr "Stimmen"
+msgstr "Kundenstimmen"
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format

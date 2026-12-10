@@ -79,7 +79,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
             class="dashboard-nav-link flex-1 min-w-0 bg-linear-to-br from-turquoise-600 to-cyan-600 text-white hover:text-white hover:translate-x-0 shadow-lg shadow-turquoise-500/30 hover:shadow-xl hover:shadow-turquoise-500/40 hover:from-turquoise-700 hover:to-cyan-700 group"
           >
             <.icon name="hero-arrow-top-right-on-square" class="w-5 h-5 shrink-0 text-white" />
-            <span class="dashboard-nav-label text-white min-w-0 leading-tight wrap-break-word">{dgettext(
+            <span class="dashboard-nav-label text-white min-w-0 leading-tight whitespace-nowrap">{dgettext(
               "dashboard_common",
               "View Page"
             )}</span>
@@ -92,7 +92,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
             class="flex-1 min-w-0 flex items-center space-x-3 px-4 py-4 text-sm font-bold rounded-token-2xl bg-tymeslot-100 text-tymeslot-400 cursor-not-allowed opacity-60 border-2 border-tymeslot-200"
           >
             <.icon name="hero-arrow-top-right-on-square" class="w-5 h-5 shrink-0" />
-            <span class="dashboard-nav-label min-w-0 leading-tight wrap-break-word">{dgettext(
+            <span class="dashboard-nav-label min-w-0 leading-tight whitespace-nowrap">{dgettext(
               "dashboard_common",
               "View Page"
             )}</span>
