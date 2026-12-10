@@ -252,16 +252,48 @@ defmodule Tymeslot.SalesRooms.Blocks do
   end
 
   defp keep_i18n(texts) do
-    texts
-    |> Map.take(["headline", "subline", "label", "points", "items"])
-    |> Enum.reject(fn
-      {_key, value} when is_binary(value) -> String.trim(value) == ""
-      {"points", value} -> not is_list(value)
-      {"items", value} -> not is_list(value)
-      _other -> true
-    end)
-    |> Map.new()
+    kept =
+      texts
+      |> Map.take(["headline", "subline", "label", "points", "items"])
+      |> Enum.reject(fn
+        {_key, value} when is_binary(value) -> String.trim(value) == ""
+        {"points", value} -> not is_list(value)
+        {"items", value} -> not is_list(value)
+        _other -> true
+      end)
+      |> Map.new()
+
+    case keep_image_copies(texts["images"]) do
+      [] -> kept
+      images -> Map.put(kept, "images", images)
+    end
   end
+
+  defp keep_image_copies(images) when is_list(images) do
+    images
+    |> Enum.map(fn
+      %{"alt" => alt} = image when is_binary(alt) ->
+        alt = String.trim(alt)
+
+        if alt == "" do
+          nil
+        else
+          copy = %{"alt" => clip(alt, "alt")}
+
+          if is_binary(image["path"]) and image["path"] != "" do
+            Map.put(copy, "path", image["path"])
+          else
+            copy
+          end
+        end
+
+      _other ->
+        nil
+    end)
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp keep_image_copies(_images), do: []
 
   defp copy_hero_image(%{"type" => "hero"} = block, raw) do
     Map.put(block, "image", image_from(raw["image"]))

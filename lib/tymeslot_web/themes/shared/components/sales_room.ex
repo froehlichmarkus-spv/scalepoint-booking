@@ -240,17 +240,44 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
     case get_in(block, ["i18n", locale]) do
       %{} = texts ->
-        Enum.reduce(texts, block, fn
-          {"points", points}, acc when is_list(points) -> Map.put(acc, "points", points)
-          {"items", items}, acc when is_list(items) -> Map.put(acc, "items", items)
-          {key, value}, acc when is_binary(value) and value != "" -> Map.put(acc, key, value)
-          _other, acc -> acc
-        end)
+        block
+        |> put_localised_fields(texts)
+        |> put_localised_images(texts["images"])
 
       _missing ->
         block
     end
   end
+
+  defp put_localised_fields(block, texts) do
+    Enum.reduce(texts, block, fn
+      {"points", points}, acc when is_list(points) -> Map.put(acc, "points", points)
+      {"items", items}, acc when is_list(items) -> Map.put(acc, "items", items)
+      {key, value}, acc when is_binary(value) and value != "" -> Map.put(acc, key, value)
+      _other, acc -> acc
+    end)
+  end
+
+  defp put_localised_images(block, images) when is_list(images) do
+    Map.update(block, "images", [], fn current ->
+      current
+      |> Enum.with_index()
+      |> Enum.map(fn {image, index} -> overlay_image(image, Enum.at(images, index)) end)
+    end)
+  end
+
+  defp put_localised_images(block, _images), do: block
+
+  defp overlay_image(image, %{"alt" => alt} = copy) when is_binary(alt) and alt != "" do
+    image = Map.put(image, "alt", alt)
+
+    case copy["path"] do
+      path when is_binary(path) and path != "" -> Map.put(image, "path", path)
+      _other -> image
+    end
+  end
+
+  defp overlay_image(image, _copy), do: image
 
   defp card_src(name) do
     locale = if Gettext.get_locale(WebGettext) == "de", do: "de", else: "en"

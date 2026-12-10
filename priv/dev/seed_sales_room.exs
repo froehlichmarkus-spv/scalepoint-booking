@@ -269,13 +269,24 @@ defmodule SeedSalesRoom do
         "A person at a sunlit desk before a call. Generated illustration, not a customer."
       )
 
-    blocks =
-      Enum.reduce(pictures.gallery, blocks, fn {file, caption}, acc ->
-        {:ok, acc} = Blocks.add_image(acc, "gallery", store!(profile, file), caption)
-        acc
+    {blocks, german_gallery} =
+      Enum.reduce(pictures.gallery, {blocks, []}, fn picture, {acc, copies} ->
+        {:ok, acc} =
+          Blocks.add_image(acc, "gallery", store!(profile, picture.en), picture.caption)
+
+        copy = %{"alt" => picture.caption_de, "path" => store!(profile, picture.de)}
+        {acc, copies ++ [copy]}
       end)
 
-    blocks = Enum.map(blocks, &put_german/1)
+    blocks =
+      Enum.map(blocks, fn
+        %{"id" => "gallery"} = block ->
+          Map.put(block, "i18n", %{"de" => %{"images" => german_gallery}})
+
+        block ->
+          put_german(block)
+      end)
+
     {:ok, _room} = SalesRooms.save(profile, blocks)
   end
 
@@ -367,7 +378,7 @@ defmodule SeedSalesRoom do
   end
 
   defp draw_picture do
-    dir = Path.join(System.tmp_dir!(), "sales-room-pictures")
+    dir = Path.expand("../static/images/sales-room", __DIR__)
     script = Path.expand("sales_room_pictures.py", __DIR__)
     {output, 0} = System.cmd("python3", [script, dir])
     if output != "", do: IO.puts(output)
@@ -375,9 +386,24 @@ defmodule SeedSalesRoom do
     %{
       hero: Path.expand("../static/images/marketing/booking-hero.jpg", __DIR__),
       gallery: [
-        {Path.join(dir, "quarter.png"), "A quarter mapped as four moves"},
-        {Path.join(dir, "offer.png"), "The offer, reduced to one page"},
-        {Path.join(dir, "week.png"), "How a week is split across the work"}
+        %{
+          en: Path.join(dir, "en/quarter.png"),
+          de: Path.join(dir, "de/quarter.png"),
+          caption: "A quarter mapped as four moves",
+          caption_de: "Ein Quartal in vier Schritten"
+        },
+        %{
+          en: Path.join(dir, "en/offer.png"),
+          de: Path.join(dir, "de/offer.png"),
+          caption: "The offer, reduced to one page",
+          caption_de: "Das Angebot, auf eine Seite gebracht"
+        },
+        %{
+          en: Path.join(dir, "en/week.png"),
+          de: Path.join(dir, "de/week.png"),
+          caption: "How a week is split across the work",
+          caption_de: "Wie sich eine Woche auf die Arbeit verteilt"
+        }
       ]
     }
   end

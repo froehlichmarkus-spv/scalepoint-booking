@@ -191,7 +191,8 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--theme-surface, var(--gos-surface));
   border-radius: var(--gos-radius-lg, var(--radius-card));
   box-shadow: var(--gos-shadow-md, var(--shadow-geometry-md));
 }
@@ -533,7 +534,7 @@
   }
 
   .sales-room__gallery li:first-child img {
-    aspect-ratio: 16 / 8;
+    aspect-ratio: 16 / 10;
   }
 }
 
