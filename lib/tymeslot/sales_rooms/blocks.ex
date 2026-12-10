@@ -234,7 +234,8 @@ defmodule Tymeslot.SalesRooms.Blocks do
     case raw["i18n"] do
       %{} = locales ->
         kept =
-          Map.new(locales, fn
+          locales
+          |> Map.new(fn
             {locale, %{} = texts} when is_binary(locale) ->
               {locale, keep_i18n(texts)}
 
