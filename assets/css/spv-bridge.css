@@ -273,12 +273,17 @@ h1,
   resize: vertical;
 }
 
-.sales-room-editor__switch {
+body.gos .sales-room-editor__switch {
   position: relative;
   flex: none;
   align-self: center;
+  box-sizing: border-box;
   width: 44px;
   height: 24px;
+  min-width: 44px;
+  max-width: 44px;
+  min-height: 24px;
+  max-height: 24px;
   padding: 0;
   border: 0;
   border-radius: 999px;
