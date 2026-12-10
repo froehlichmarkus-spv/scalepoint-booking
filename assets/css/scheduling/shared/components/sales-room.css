@@ -162,6 +162,9 @@
 
 .sales-room__float .folio-calendar {
   width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--gos-surface, var(--theme-surface));
+  box-shadow: var(--gos-shadow-md, var(--shadow-geometry-md));
 }
 
 .sales-room__float .folio-calendar__weekday,
@@ -182,15 +185,15 @@
 .sales-room__float--calendar {
   z-index: 1;
   left: 0;
-  top: 18%;
-  width: 54%;
+  top: 16%;
+  width: 56%;
 }
 
 .sales-room__float--times {
   z-index: 2;
   right: 0;
-  bottom: 4%;
-  width: 46%;
+  bottom: 0;
+  width: 48%;
 }
 
 .sales-room__demo-times {
@@ -214,6 +217,9 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
+  min-height: 0;
+  padding: var(--space-2xs) var(--space-3xs);
+  white-space: nowrap;
   cursor: default;
 }
 
@@ -223,7 +229,7 @@
   }
 
   .sales-room__float--times {
-    min-width: 280px;
+    min-width: 320px;
   }
 }
 
