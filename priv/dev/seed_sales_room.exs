@@ -58,6 +58,13 @@ defmodule SeedSalesRoom do
 
       profile = translate_profile(profile)
 
+      {:ok, _profile} =
+        Profiles.update_booking_languages(profile, %{
+          content_locale: "en",
+          translation_locales: ["de"],
+          offer_all_locales: true
+        })
+
       # Saving the room is a Pro action. Both accounts are Pro while the
       # content is written; the free host is then downgraded and the blocks stay.
       set_plan(user, :pro)
