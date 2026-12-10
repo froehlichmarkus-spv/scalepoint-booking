@@ -10,6 +10,8 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
   alias Tymeslot.Profiles
   alias Tymeslot.Profiles.Avatars.Fallback
   alias TymeslotWeb.Gettext, as: WebGettext
+  alias TymeslotWeb.Helpers.LocaleFormat
+  alias TymeslotWeb.Themes.Shared.LocalizationHelpers
 
   import TymeslotWeb.Components.CoreComponents.Icons, only: [icon: 1]
 
@@ -53,7 +55,15 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
   end
 
   defp block_markup(%{"type" => "hero"} = block, _room_id, meta) do
-    assigns = %{block: block, host: meta.host, cta: meta.cta}
+    assigns = %{
+      block: block,
+      host: meta.host,
+      cta: meta.cta,
+      month: demo_month(),
+      weekdays: LocalizationHelpers.weekday_headings(:monday),
+      days: demo_days(),
+      times: demo_times()
+    }
 
     ~H"""
     <header class="sales-room__hero">
@@ -84,11 +94,43 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
             />
             <p class="sales-room__cap">{dgettext("booking", "Demo data")}</p>
           </div>
-          <article class="sales-room__float sales-room__float--calendar">
-            <img src={card_src("calendar")} alt="" />
+          <article class="sales-room__float sales-room__float--calendar" aria-hidden="true">
+            <div class="folio-calendar">
+              <div class="folio-calendar__header">
+                <span class="folio-calendar__nav">
+                  <.icon name="hero-chevron-left-mini" class="folio-calendar__nav-icon" />
+                </span>
+                <p class="folio-calendar__month">{@month}</p>
+                <span class="folio-calendar__nav">
+                  <.icon name="hero-chevron-right-mini" class="folio-calendar__nav-icon" />
+                </span>
+              </div>
+              <div class="folio-calendar__weekdays">
+                <span :for={day <- @weekdays} class="folio-calendar__weekday">{day}</span>
+              </div>
+              <div class="folio-calendar__grid">
+                <span :for={day <- @days} class={day.class}>
+                  <span class="calendar-day__number">{day.number}</span>
+                </span>
+              </div>
+            </div>
           </article>
-          <article class="sales-room__float sales-room__float--times">
-            <img src={card_src("times")} alt="" />
+          <article class="sales-room__float sales-room__float--times" aria-hidden="true">
+            <div class="folio-calendar sales-room__demo-times">
+              <p class="slot-list__heading">{@times.heading}</p>
+              <div class="slot-list__period">
+                <p class="slot-list__period-label">{@times.morning}</p>
+                <div class="sales-room__demo-grid">
+                  <span :for={time <- @times.morning_times} class="slot-list__slot">{time}</span>
+                </div>
+              </div>
+              <div class="slot-list__period">
+                <p class="slot-list__period-label">{@times.afternoon}</p>
+                <div class="sales-room__demo-grid">
+                  <span :for={time <- @times.afternoon_times} class="slot-list__slot">{time}</span>
+                </div>
+              </div>
+            </div>
           </article>
         </figure>
       </div>
@@ -279,9 +321,52 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
   defp overlay_image(image, _copy), do: image
 
-  defp card_src(name) do
-    locale = if Gettext.get_locale(WebGettext) == "de", do: "de", else: "en"
-    "/images/sales-room/#{locale}/#{name}.png"
+  # A still of the live December calendar: Monday first, today marked, the
+  # next day chosen. It is drawn, not photographed, so the type stays the
+  # page's own size.
+  defp demo_month do
+    locale = Gettext.get_locale(WebGettext)
+    "#{LocaleFormat.format_standalone_month_name(12, locale)} 2026"
+  end
+
+  defp demo_days do
+    start = Date.beginning_of_week(~D[2026-12-01], :monday)
+    finish = Date.end_of_week(~D[2026-12-31], :monday)
+
+    Enum.map(Date.range(start, finish), fn date ->
+      current = date.month == 12
+
+      %{
+        number: date.day,
+        class: [
+          "calendar-day",
+          current && date.day > 10 && "calendar-day--available",
+          date == ~D[2026-12-11] && "calendar-day--selected",
+          not current && "calendar-day--other-month",
+          date == ~D[2026-12-10] && "calendar-day--today"
+        ]
+      }
+    end)
+  end
+
+  defp demo_times do
+    german = Gettext.get_locale(WebGettext) == "de"
+
+    %{
+      heading: dpgettext("booking_voice", "folio", "Available times"),
+      morning: dgettext("datetime", "Morning"),
+      afternoon: dgettext("datetime", "Afternoon"),
+      morning_times:
+        if(german,
+          do: ["08:00", "08:45", "09:30", "10:15"],
+          else: ["8:00 AM", "8:45 AM", "9:30 AM", "10:15 AM"]
+        ),
+      afternoon_times:
+        if(german,
+          do: ["11:00", "11:45", "12:30", "13:15"],
+          else: ["11:00 AM", "11:45 AM", "12:30 PM", "1:15 PM"]
+        )
+    }
   end
 
   defp cta_label(blocks) do
