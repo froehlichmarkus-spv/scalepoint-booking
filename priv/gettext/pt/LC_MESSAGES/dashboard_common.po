@@ -457,4 +457,4 @@ msgstr "Sala de vendas"
 #: lib/tymeslot_web/components/dashboard_sidebar.ex
 #, elixir-autogen, elixir-format
 msgid "Plan & billing"
-msgstr ""
+msgstr "Plano e cobrança"
