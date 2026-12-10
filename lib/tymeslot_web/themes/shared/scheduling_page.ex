@@ -27,6 +27,7 @@ defmodule TymeslotWeb.Themes.Shared.SchedulingPage do
   """
 
   use Phoenix.Component
+
   alias TymeslotWeb.Themes.Shared.Components.{
     AwaitingPayment,
     DemoThemeSwitcher,
