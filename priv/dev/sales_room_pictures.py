@@ -14,9 +14,11 @@ TEAL = (62, 138, 128, 255)
 SAND = (246, 241, 232, 255)
 PAPER = (255, 252, 247, 255)
 
-WIDTH = 1600
-HEIGHT = 1000
-MARGIN = 96
+WIDTH = 1200
+HEIGHT = 750
+MARGIN = 64
+TITLE = 80
+LABEL = 44
 
 
 def font(size):
@@ -40,42 +42,70 @@ def save(image, path):
 
 def quarter(path, title):
     image, draw = base(PAPER)
-    draw.text((MARGIN, MARGIN), title, font=font(48), fill=INK)
-    phases = [("01", 280), ("02", 420), ("03", 560), ("04", 360)]
-    gap = (WIDTH - 2 * MARGIN - 4 * 160) // 3
+    draw.text((MARGIN, 48), title, font=font(TITLE), fill=INK)
+    phases = [("01", 220), ("02", 320), ("03", 420), ("04", 280)]
+    bar = 120
+    gap = (WIDTH - 2 * MARGIN - 4 * bar) // 3
+    floor = HEIGHT - 96
     for index, (name, height) in enumerate(phases):
-        x = MARGIN + index * (160 + gap)
-        top = 820 - height
+        x = MARGIN + index * (bar + gap)
+        top = floor - height
         colour = TEAL if index % 2 == 0 else INK
-        draw.rounded_rectangle((x, top, x + 160, 820), radius=80, fill=colour)
-        draw.text((x + 48, 848), name, font=font(32), fill=INK)
+        draw.rounded_rectangle((x, top, x + bar, floor), radius=60, fill=colour)
+        draw.text((x + 28, floor + 16), name, font=font(LABEL), fill=INK)
     save(image, path)
+
+
+def wrapped(draw, text, body, limit):
+    words = text.split()
+    lines = []
+    current = ""
+    for word in words:
+        trial = word if current == "" else f"{current} {word}"
+        if draw.textlength(trial, font=body) <= limit:
+            current = trial
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines or [text]
 
 
 def offer(path, title, lines):
     image, draw = base(SAND)
-    draw.rounded_rectangle((MARGIN, MARGIN, WIDTH - MARGIN, HEIGHT - MARGIN), radius=40, fill=PAPER)
-    draw.text((MARGIN + 64, MARGIN + 56), title, font=font(48), fill=INK)
-    for index, line in enumerate(lines):
-        y = 360 + index * 140
-        draw.ellipse((MARGIN + 72, y, MARGIN + 128, y + 56), fill=TEAL)
-        draw.text((MARGIN + 168, y + 8), line, font=font(32), fill=INK)
+    inset = 36
+    draw.rounded_rectangle((inset, inset, WIDTH - inset, HEIGHT - inset), radius=36, fill=PAPER)
+    draw.text((inset + 48, inset + 36), title, font=font(TITLE), fill=INK)
+    body = font(LABEL)
+    limit = WIDTH - inset * 2 - 150
+    rows = [wrapped(draw, line, body, limit) for line in lines]
+    first = 220
+    last = HEIGHT - inset - 88
+    step = (last - first) / max(len(rows) - 1, 1)
+    for index, parts in enumerate(rows):
+        y = int(first + index * step)
+        draw.ellipse((inset + 56, y, inset + 108, y + 52), fill=TEAL)
+        for part_index, part in enumerate(parts):
+            draw.text((inset + 136, y + 4 + part_index * (LABEL + 8)), part, font=body, fill=INK)
     save(image, path)
 
 
 def week(path, title, days):
     image, draw = base(PAPER)
-    draw.text((MARGIN, MARGIN), title, font=font(48), fill=INK)
+    draw.text((MARGIN, 48), title, font=font(TITLE), fill=INK)
     count = len(days)
-    bar = 140
+    bar = 120
     gap = (WIDTH - 2 * MARGIN - count * bar) // (count - 1)
+    floor = HEIGHT - 96
     for index, (name, share) in enumerate(days):
         x = MARGIN + index * (bar + gap)
-        height = int(460 * share)
-        top = 800 - height
+        height = int(380 * share)
+        top = floor - height
         colour = TEAL if index % 2 == 0 else INK
-        draw.rounded_rectangle((x, top, x + bar, 800), radius=70, fill=colour)
-        draw.text((x + 36, 836), name, font=font(32), fill=INK)
+        draw.rounded_rectangle((x, top, x + bar, floor), radius=60, fill=colour)
+        draw.text((x + 28, floor + 16), name, font=font(LABEL), fill=INK)
     save(image, path)
 
 
