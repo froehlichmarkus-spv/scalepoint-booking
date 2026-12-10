@@ -482,7 +482,7 @@
   max-width: none;
   margin-inline: 0;
   box-sizing: border-box;
-  gap: 12px;
+  gap: var(--space-sm);
 }
 
 .folio-page[data-layout]:not(:has(.sales-room)) .folio-section__title {
@@ -532,7 +532,7 @@
 .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous > :not(.folio-masthead) {
   box-shadow: none;
   border: var(--border-width-thin) solid var(--gos-line, var(--line-1));
-  margin-top: 24px;
+  margin-top: var(--space-lg);
 }
 
 @media (max-width: 979px) {
@@ -588,7 +588,7 @@
 
 @media (max-width: 640px) {
   .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous > :not(.folio-masthead) {
-    margin-top: 24px;
+    margin-top: var(--space-lg);
   }
 }
 
