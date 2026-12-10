@@ -366,6 +366,8 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
   # {backend, domain} to localise through is configurable (:dashboard_extension_gettext)
   # and defaults to Core's shared nav domain. An unknown label falls back to the
   # English text unchanged.
+  defp extension_label("Plan & billing"), do: dgettext("dashboard_common", "Plan & billing")
+
   defp extension_label(label) do
     {backend, domain} =
       Application.get_env(

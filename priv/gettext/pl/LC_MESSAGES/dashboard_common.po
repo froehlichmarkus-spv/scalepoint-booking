@@ -450,3 +450,8 @@ msgstr "Rozwiń menu"
 #, elixir-autogen, elixir-format
 msgid "Sales room"
 msgstr "Pokój sprzedaży"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#, elixir-autogen, elixir-format
+msgid "Plan & billing"
+msgstr ""

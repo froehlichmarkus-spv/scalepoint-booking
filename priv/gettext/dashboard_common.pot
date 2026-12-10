@@ -453,3 +453,8 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Sales room"
 msgstr ""
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#, elixir-autogen, elixir-format
+msgid "Plan & billing"
+msgstr ""

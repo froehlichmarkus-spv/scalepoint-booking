@@ -454,3 +454,8 @@ msgstr "Rozbalit menu"
 #, elixir-autogen, elixir-format
 msgid "Sales room"
 msgstr "Prodejní místnost"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#, elixir-autogen, elixir-format
+msgid "Plan & billing"
+msgstr ""
