@@ -291,7 +291,7 @@ body.gos .sales-room-editor__switch {
   cursor: pointer;
 }
 
-.sales-room-editor__switch[aria-checked="true"] {
+body.gos .sales-room-editor__switch[aria-checked="true"] {
   background: #14b8a6;
 }
 
