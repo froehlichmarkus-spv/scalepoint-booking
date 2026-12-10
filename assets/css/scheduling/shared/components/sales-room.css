@@ -140,6 +140,7 @@
 
 .sales-room__cap {
   position: absolute;
+  z-index: 4;
   top: var(--space-sm);
   left: var(--space-sm);
   padding: var(--space-3xs) var(--space-xs);
@@ -166,15 +167,17 @@
 }
 
 .sales-room__float--calendar {
+  z-index: 1;
   left: 0;
-  top: 8%;
+  top: 22%;
   width: 54%;
 }
 
 .sales-room__float--times {
+  z-index: 2;
   right: 0;
-  bottom: 8%;
-  width: 48%;
+  bottom: 6%;
+  width: 46%;
 }
 
 .sales-room__demo {
@@ -472,6 +475,11 @@
   border-radius: 0;
 }
 
+.sales-room__book #offer-step {
+  padding-bottom: 16px;
+  border-bottom: var(--border-width-thin) solid var(--gos-line, var(--line-1));
+}
+
 .sales-room__book .journey--continuous:has(#when-step) #offer-step .folio-section__title {
   position: absolute;
   overflow: hidden;
@@ -484,12 +492,6 @@
   width: 100%;
   margin-top: var(--space-lg);
   margin-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
-}
-
-/* The layered cards are a picture of the English calendar. Other languages
-   keep the photo and the demo label; their own calendar is the live one. */
-html:not([lang="en"]) .sales-room__float {
-  display: none;
 }
 
 @media (max-width: 40rem) {
@@ -507,17 +509,10 @@ html:not([lang="en"]) .sales-room__float {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
-    order: 1;
   }
 
-  .sales-room__cap,
   .sales-room__float--times {
     display: none;
-  }
-
-  .sales-room__demo {
-    position: static;
-    order: 2;
   }
 
   .sales-room__float--calendar {
@@ -525,7 +520,6 @@ html:not([lang="en"]) .sales-room__float {
     left: auto;
     top: auto;
     width: 100%;
-    order: 3;
   }
 }
 

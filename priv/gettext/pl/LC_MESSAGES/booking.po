@@ -1069,3 +1069,8 @@ msgstr "Współpraca z"
 #, elixir-autogen, elixir-format
 msgid "Demo data"
 msgstr "Dane demonstracyjne"
+
+#: lib/tymeslot_web/themes/folio/scheduling/components/offer_moment.ex
+#, elixir-autogen, elixir-format
+msgid "Pick a time"
+msgstr "Wybierz godzinę"

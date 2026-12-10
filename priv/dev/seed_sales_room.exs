@@ -7,6 +7,7 @@ Mix.Task.run("app.start")
 
 defmodule SeedSalesRoom do
   alias Tymeslot.Auth
+  alias Tymeslot.ContentTranslations
   alias Tymeslot.Availability.AvailabilityActions
   alias Tymeslot.Availability.AvailabilityScheduleQueries
   alias Tymeslot.Integrations.Calendar.Management
@@ -54,6 +55,8 @@ defmodule SeedSalesRoom do
           bio:
             "I help a leadership team decide the offer and the plan, then put the first working session on the calendar."
         })
+
+      profile = translate_profile(profile)
 
       # Saving the room is a Pro action. Both accounts are Pro while the
       # content is written; the free host is then downgraded and the blocks stay.
@@ -140,7 +143,62 @@ defmodule SeedSalesRoom do
         Enum.each(List.delete(types, keeper), fn extra ->
           extra |> Ecto.Changeset.change(%{is_active: false}) |> Repo.update!()
         end)
+
+        translate_meeting(keeper.id)
     end
+  end
+
+  defp translate_profile(profile) do
+    profile = Repo.get!(ProfileSchema, profile.id)
+
+    translations =
+      profile
+      |> ContentTranslations.put(
+        "de",
+        "headline",
+        "Eine Arbeitssitzung für das nächste Quartal."
+      )
+
+    profile = %{profile | translations: translations}
+
+    translations =
+      ContentTranslations.put(
+        profile,
+        "de",
+        "bio",
+        "Ich helfe einem Führungsteam, das Angebot und den Plan zu entscheiden, und setze dann die erste Arbeitssitzung in den Kalender."
+      )
+
+    profile
+    |> Ecto.Changeset.change(%{translations: translations})
+    |> Repo.update!()
+  end
+
+  defp translate_meeting(id) do
+    alias Tymeslot.MeetingTypes.MeetingTypeSchema
+
+    type = Repo.get!(MeetingTypeSchema, id)
+    [location | _] = type.locations
+
+    translations = ContentTranslations.put(type, "de", "name", "Arbeitssitzung")
+    type = %{type | translations: translations}
+
+    translations =
+      ContentTranslations.put(
+        type,
+        "de",
+        "description",
+        "Die erste Arbeitssitzung des Quartals."
+      )
+
+    type = %{type | translations: translations}
+
+    translations =
+      ContentTranslations.put(type, "de", "locations/#{location.id}/label", "Videoanruf")
+
+    type
+    |> Ecto.Changeset.change(%{translations: translations})
+    |> Repo.update!()
   end
 
   defp ensure_calendar(user, email) do
@@ -210,8 +268,59 @@ defmodule SeedSalesRoom do
         acc
       end)
 
+    blocks = Enum.map(blocks, &put_german/1)
     {:ok, _room} = SalesRooms.save(profile, blocks)
   end
+
+  defp put_german(%{"id" => "hero"} = block) do
+    Map.put(block, "i18n", %{
+      "de" => %{
+        "headline" => "Ein Quartal, das du wirklich führen kannst.",
+        "subline" =>
+          "Ich setze mich mit einem Führungsteam zusammen, kläre das Angebot und den 90-Tage-Plan, und die erste Arbeitssitzung steht schon im Kalender."
+      }
+    })
+  end
+
+  defp put_german(%{"id" => "offer"} = block) do
+    Map.put(block, "i18n", %{
+      "de" => %{
+        "points" => [
+          "Das Angebot, auf einer Seite",
+          "Ein 90-Tage-Plan, und jemand ist für jeden Schritt verantwortlich",
+          "Das wöchentliche Treffen, das den Plan ehrlich hält"
+        ]
+      }
+    })
+  end
+
+  defp put_german(%{"id" => "cta"} = block) do
+    Map.put(block, "i18n", %{"de" => %{"label" => "Arbeitssitzung buchen"}})
+  end
+
+  defp put_german(%{"id" => "faq"} = block) do
+    Map.put(block, "i18n", %{
+      "de" => %{
+        "items" => [
+          %{
+            "question" => "Für wen ist die Arbeitssitzung?",
+            "answer" =>
+              "Für eine Gründerin oder ein kleines Führungsteam, das das nächste Quartal entscheiden will, nicht noch ein Deck."
+          },
+          %{
+            "question" => "Was nehmen wir mit?",
+            "answer" => "Das Angebot, den Plan und die Termine, die schon im Kalender stehen."
+          },
+          %{
+            "question" => "Was soll ich mitbringen?",
+            "answer" => "Das aktuelle Angebot und die Zahlen vom letzten Quartal. Sonst nichts."
+          }
+        ]
+      }
+    })
+  end
+
+  defp put_german(block), do: block
 
   defp store!(profile, file) do
     # Storing strips the file in place, so each upload gets its own copy.

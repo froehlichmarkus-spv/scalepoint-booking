@@ -313,7 +313,7 @@ msgstr "PDF-Dateien bis 20 MB."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Paste a YouTube, Vimeo or Loom link."
-msgstr "Fügen Sie einen YouTube-, Vimeo- oder Loom-Link ein."
+msgstr "Füg einen YouTube-, Vimeo- oder Loom-Link ein."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
@@ -353,7 +353,7 @@ msgstr "Gespeichert."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Show a short story beside the calendar. A Free page keeps the calendar and the badge."
-msgstr "Zeigen Sie neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und das Abzeichen."
+msgstr "Zeig neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und das Kennzeichen."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format

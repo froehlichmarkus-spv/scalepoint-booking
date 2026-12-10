@@ -262,6 +262,48 @@ h1,
   margin-bottom: var(--gos-space-6);
 }
 
+.sales-room-editor .gos-h3 {
+  margin-bottom: 12px;
+}
+
+.sales-room-editor__subline textarea {
+  field-sizing: content;
+  min-height: 4.5em;
+  max-height: 7.5em;
+  resize: vertical;
+}
+
+.sales-room-editor__switch {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e5e7eb;
+  cursor: pointer;
+}
+
+.sales-room-editor__switch[aria-checked="true"] {
+  background: #14b8a6;
+}
+
+.sales-room-editor__switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.sales-room-editor__switch[aria-checked="true"] span {
+  left: 23px;
+}
+
 .sales-room-editor .label {
   text-transform: none;
   letter-spacing: 0;

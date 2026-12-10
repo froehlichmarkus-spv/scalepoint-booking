@@ -225,6 +225,41 @@ defmodule Tymeslot.SalesRooms.Blocks do
     |> copy_text(raw)
     |> copy_lists(raw)
     |> copy_hero_image(raw)
+    |> copy_i18n(raw)
+  end
+
+  # Optional visitor-language copy. The editor keeps the original; the public
+  # page reads `i18n` for the visitor's language when a host has written it.
+  defp copy_i18n(block, raw) do
+    case raw["i18n"] do
+      %{} = locales ->
+        kept =
+          Map.new(locales, fn
+            {locale, %{} = texts} when is_binary(locale) ->
+              {locale, keep_i18n(texts)}
+
+            {locale, _other} ->
+              {locale, %{}}
+          end)
+          |> Map.reject(fn {_locale, texts} -> texts == %{} end)
+
+        if kept == %{}, do: block, else: Map.put(block, "i18n", kept)
+
+      _missing ->
+        block
+    end
+  end
+
+  defp keep_i18n(texts) do
+    texts
+    |> Map.take(["headline", "subline", "label", "points", "items"])
+    |> Enum.reject(fn
+      {_key, value} when is_binary(value) -> String.trim(value) == ""
+      {"points", value} -> not is_list(value)
+      {"items", value} -> not is_list(value)
+      _other -> true
+    end)
+    |> Map.new()
   end
 
   defp copy_hero_image(%{"type" => "hero"} = block, raw) do

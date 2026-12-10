@@ -268,3 +268,9 @@ msgstr "Deine Anfrage wurde gesendet."
 msgctxt "paper"
 msgid "Your request to %{organizer} has been sent."
 msgstr "Deine Anfrage an %{organizer} wurde gesendet."
+
+#: lib/tymeslot_web/themes/folio/voice.ex
+#, elixir-autogen, elixir-format
+msgctxt "folio"
+msgid "Available times"
+msgstr "Verfügbare Zeiten"

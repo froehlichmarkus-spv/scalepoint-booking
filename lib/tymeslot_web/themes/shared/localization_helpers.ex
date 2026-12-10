@@ -473,6 +473,20 @@ defmodule TymeslotWeb.Themes.Shared.LocalizationHelpers do
   end
 
   @doc """
+  A slot on the booking page. A 12-hour clock drops the leading zero
+  (`8:00 AM`), which is how a visitor reads a time. A 24-hour clock stays
+  padded (`08:00`).
+  """
+  @spec format_slot_time(Calendar.time()) :: String.t()
+  def format_slot_time(time) do
+    label = format_time_by_locale(time)
+
+    if String.contains?(label, "M"),
+      do: String.replace(label, ~r/^0(?=\d)/, ""),
+      else: label
+  end
+
+  @doc """
   Labels a slot key ("5:30 PM") on the visitor's clock.
 
   The key is the slot's identity: the URL `time` param, slot matching and the

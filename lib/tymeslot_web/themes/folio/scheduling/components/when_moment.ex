@@ -258,6 +258,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.WhenMoment do
         target={@myself}
         heading_tag="h3"
         period_tag="h4"
+        theme_key={:folio}
         auto_scroll={false}
       />
     </section>

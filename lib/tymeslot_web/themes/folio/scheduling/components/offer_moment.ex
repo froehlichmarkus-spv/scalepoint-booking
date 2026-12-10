@@ -102,6 +102,16 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.OfferMoment do
             </li>
           </ul>
       <% end %>
+      <button
+        :if={@moment_state != :done and @meeting_types != []}
+        type="button"
+        class="folio-pick"
+        phx-click="select_duration"
+        phx-value-duration={MeetingTypes.effective_slug(hd(@meeting_types))}
+        phx-target={@myself}
+      >
+        {dgettext("booking", "Pick a time")}
+      </button>
     </section>
     """
   end

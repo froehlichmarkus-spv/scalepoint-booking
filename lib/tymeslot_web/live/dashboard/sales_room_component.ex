@@ -14,11 +14,8 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
   alias Tymeslot.SalesRooms
   alias Tymeslot.SalesRooms.Blocks
   alias Tymeslot.SalesRooms.Storage
-  alias TymeslotWeb.Components.UI.StatusSwitch
   alias TymeslotWeb.Helpers.UploadHandler
   alias TymeslotWeb.Live.Shared.Flash
-
-  import StatusSwitch, only: [status_switch: 1]
 
   @impl Phoenix.LiveComponent
   def update(assigns, socket) do
@@ -137,11 +134,13 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
       disabled={not @allowed}
     />
     <.input
-      type="text"
+      type="textarea"
       name="block[subline]"
       value={@block["subline"]}
       label={dgettext("dashboard_booking_pages", "Supporting line")}
       maxlength="280"
+      rows={3}
+      class="sales-room-editor__subline"
       disabled={not @allowed}
     />
     """
@@ -422,20 +421,24 @@ defmodule TymeslotWeb.Dashboard.SalesRoomComponent do
                   <.icon name="hero-chevron-down-mini" class="gos-icon" />
                 </button>
               </.tooltip>
-              <.status_switch
+              <button
+                type="button"
                 id={"sales-room-shown-#{item["id"]}"}
-                checked={item["enabled"]}
-                size={:small}
-                on_change="toggle"
-                target={@myself}
+                class="sales-room-editor__switch"
+                role="switch"
+                aria-checked={to_string(item["enabled"] == true)}
+                phx-click="toggle"
+                phx-value-id={item["id"]}
+                phx-target={@myself}
                 disabled={not @allowed}
-                aria_label={
+                aria-label={
                   if item["enabled"],
                     do: dgettext("dashboard_booking_pages", "Shown"),
                     else: dgettext("dashboard_booking_pages", "Hidden")
                 }
-                phx-value-id={item["id"]}
-              />
+              >
+                <span></span>
+              </button>
             </li>
           </ol>
 

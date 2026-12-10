@@ -1072,3 +1072,8 @@ msgstr "Spolupráce s"
 #, elixir-autogen, elixir-format
 msgid "Demo data"
 msgstr "Ukázková data"
+
+#: lib/tymeslot_web/themes/folio/scheduling/components/offer_moment.ex
+#, elixir-autogen, elixir-format
+msgid "Pick a time"
+msgstr "Vybrat čas"

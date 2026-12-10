@@ -268,3 +268,9 @@ msgstr "Ваш запит надіслано."
 msgctxt "paper"
 msgid "Your request to %{organizer} has been sent."
 msgstr "Ваш запит до %{organizer} надіслано."
+
+#: lib/tymeslot_web/themes/folio/voice.ex
+#, elixir-autogen, elixir-format
+msgctxt "folio"
+msgid "Available times"
+msgstr "Доступний час"

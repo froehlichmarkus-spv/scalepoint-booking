@@ -268,7 +268,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.SlotList do
       onclick="var root=this.closest('#slots-container'); if(root){root.querySelectorAll('.slot-list__slot--selected').forEach(function(el){el.classList.remove('slot-list__slot--selected')})} this.classList.add('slot-list__slot--selected')"
     >
       <span class="slot-list__time">
-        {LocalizationHelpers.format_time_by_locale(CalendarHelpers.parse_slot_time(@slot.time))}
+        {LocalizationHelpers.format_slot_time(CalendarHelpers.parse_slot_time(@slot.time))}
       </span>
       <SeatBadge.seat_badge display={@seat_display} />
     </button>

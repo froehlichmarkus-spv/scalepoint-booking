@@ -9,6 +9,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
   alias Tymeslot.Profiles
   alias Tymeslot.Profiles.Avatars.Fallback
+  alias TymeslotWeb.Gettext, as: WebGettext
 
   import TymeslotWeb.Components.CoreComponents.Icons, only: [icon: 1]
 
@@ -17,11 +18,12 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
 
   @spec story(map()) :: Phoenix.LiveView.Rendered.t()
   def story(assigns) do
+    blocks = Enum.map(assigns.room.blocks, &localise/1)
+
     assigns =
-      assign(assigns,
-        host: host(assigns.profile),
-        cta: cta_label(assigns.room.blocks)
-      )
+      assigns
+      |> assign(:room, %{assigns.room | blocks: blocks})
+      |> assign(host: host(assigns.profile), cta: cta_label(blocks))
 
     ~H"""
     <div id="sales-room" class="sales-room__story">
@@ -83,12 +85,11 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
             <p class="sales-room__cap">{dgettext("booking", "Demo data")}</p>
           </div>
           <article class="sales-room__float sales-room__float--calendar">
-            <img src="/images/sales-room/calendar.png" alt="" />
+            <img src={card_src("calendar")} alt="" />
           </article>
           <article class="sales-room__float sales-room__float--times">
-            <img src="/images/sales-room/times.png" alt="" />
+            <img src={card_src("times")} alt="" />
           </article>
-          <p class="sales-room__demo">{dgettext("booking", "Demo data")}</p>
         </figure>
       </div>
     </header>
@@ -232,6 +233,28 @@ defmodule TymeslotWeb.Themes.Shared.Components.SalesRoom do
     if is_binary(name) and String.trim(name) != "" do
       %{name: name, initials: Fallback.initials(profile)}
     end
+  end
+
+  defp localise(block) do
+    locale = Gettext.get_locale(WebGettext)
+
+    case get_in(block, ["i18n", locale]) do
+      %{} = texts ->
+        Enum.reduce(texts, block, fn
+          {"points", points}, acc when is_list(points) -> Map.put(acc, "points", points)
+          {"items", items}, acc when is_list(items) -> Map.put(acc, "items", items)
+          {key, value}, acc when is_binary(value) and value != "" -> Map.put(acc, key, value)
+          _other, acc -> acc
+        end)
+
+      _missing ->
+        block
+    end
+  end
+
+  defp card_src(name) do
+    locale = if Gettext.get_locale(WebGettext) == "de", do: "de", else: "en"
+    "/images/sales-room/#{locale}/#{name}.png"
   end
 
   defp cta_label(blocks) do

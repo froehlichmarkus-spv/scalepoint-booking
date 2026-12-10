@@ -32,6 +32,9 @@ defmodule TymeslotWeb.Themes.Folio.Voice do
   def text(:submit_request, _bindings),
     do: dpgettext("booking_voice", "folio", "Request this time")
 
+  def text(:slot_heading, _bindings),
+    do: dpgettext("booking_voice", "folio", "Available times")
+
   def text(:slot_taken, _bindings),
     do:
       dpgettext(
