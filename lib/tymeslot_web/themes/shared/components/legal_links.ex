@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.LegalLinks do
         class="legal-links__link"
         data-testid="source-offer"
       >
-        {dgettext("booking", "Quellcode (AGPLv3)")}
+        {dgettext("booking", "Source code (AGPLv3)")}
       </a>
     </footer>
     """

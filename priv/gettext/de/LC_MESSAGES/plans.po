@@ -105,7 +105,7 @@ msgstr "Zahlungen, Webhooks, Erinnerungen"
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
 msgid "Plan & billing"
-msgstr "Tarif und Abrechnung"
+msgstr "Tarif & Abrechnung"
 
 #: lib/tymeslot_web/branding/powered_by.ex
 #, elixir-autogen, elixir-format
@@ -258,3 +258,8 @@ msgstr "Pro endet am %{date}. Du behältst alle Pro-Funktionen bis dahin."
 #, elixir-autogen, elixir-format
 msgid "Resume subscription"
 msgstr "Abonnement fortsetzen"
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Story beside the calendar"
+msgstr "Geschichte neben dem Kalender"

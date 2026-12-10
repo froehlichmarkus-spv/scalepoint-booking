@@ -446,3 +446,15 @@ msgstr "Replier le menu"
 #, elixir-autogen, elixir-format
 msgid "Expand menu"
 msgstr "Déplier le menu"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#: lib/tymeslot_web/helpers/page_titles.ex
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Sales room"
+msgstr "Espace de vente"
+
+#: lib/tymeslot_web/components/dashboard_sidebar.ex
+#, elixir-autogen, elixir-format
+msgid "Plan & billing"
+msgstr "Offre et facturation"

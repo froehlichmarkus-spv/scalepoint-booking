@@ -31,6 +31,8 @@ defmodule TymeslotWeb.Themes.Folio.VoiceTest do
 
     assert Voice.line(FolioVoice, :slot_taken, %{}, &shared/0) ==
              "Someone took that time a moment ago. Here are the nearest ones."
+
+    assert Voice.line(FolioVoice, :slot_heading, %{}, &shared/0) == "Available times"
   end
 
   test "gives no instruction label" do
@@ -38,7 +40,7 @@ defmodule TymeslotWeb.Themes.Folio.VoiceTest do
   end
 
   test "keeps the shared wording for the lines it leaves alone" do
-    worded = [:heading, :instruction, :submit, :submit_request, :slot_taken]
+    worded = [:heading, :instruction, :submit, :submit_request, :slot_heading, :slot_taken]
 
     for key <- Voice.keys() -- worded do
       bindings = Map.new(Voice.bindings(key), &{&1, "Mia Laurent"})

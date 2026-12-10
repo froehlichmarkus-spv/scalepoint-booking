@@ -96,6 +96,7 @@ msgstr "1 año"
 msgid "90 days in advance"
 msgstr "90 días"
 
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
 #: lib/tymeslot_web/themes/shared/localization_helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Afternoon"
@@ -156,6 +157,7 @@ msgstr "lun"
 msgid "Monday"
 msgstr "lunes"
 
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
 #: lib/tymeslot_web/themes/shared/localization_helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Morning"

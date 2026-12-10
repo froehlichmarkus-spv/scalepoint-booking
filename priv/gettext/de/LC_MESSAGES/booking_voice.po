@@ -129,7 +129,7 @@ msgstr "Jemand hat diese Zeit gerade gebucht. Hier sind die nächsten freien Zei
 #, elixir-autogen, elixir-format
 msgctxt "folio"
 msgid "Ways to work with me"
-msgstr "So kannst mit mir arbeiten"
+msgstr "So kannst du mit mir arbeiten"
 
 #: lib/tymeslot_web/themes/folio/scheduling/components/you_moment.ex
 #, elixir-autogen, elixir-format
@@ -268,3 +268,10 @@ msgstr "Deine Anfrage wurde gesendet."
 msgctxt "paper"
 msgid "Your request to %{organizer} has been sent."
 msgstr "Deine Anfrage an %{organizer} wurde gesendet."
+
+#: lib/tymeslot_web/themes/folio/voice.ex
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgctxt "folio"
+msgid "Available times"
+msgstr "Verfügbare Zeiten"

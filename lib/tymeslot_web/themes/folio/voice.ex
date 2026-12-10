@@ -7,8 +7,9 @@ defmodule TymeslotWeb.Themes.Folio.Voice do
 
   It words the heading above the meeting types ("Ways to work with me"),
   drops the instruction label (an empty line, which Folio does not render),
-  names the two submits and says gently that a time was taken. Every other
-  shared line keeps the shared wording, and the organiser's own wording
+  names the two submits, heads the times with "Available times", and says
+  gently that a time was taken. Every other shared line keeps the shared
+  wording, and the organiser's own wording
   still wins over all of it. Folio's own lines (its moments' headings, an
   empty month, the confirmation) are in its components, in the same
   `booking_voice` context.
@@ -31,6 +32,9 @@ defmodule TymeslotWeb.Themes.Folio.Voice do
 
   def text(:submit_request, _bindings),
     do: dpgettext("booking_voice", "folio", "Request this time")
+
+  def text(:slot_heading, _bindings),
+    do: dpgettext("booking_voice", "folio", "Available times")
 
   def text(:slot_taken, _bindings),
     do:

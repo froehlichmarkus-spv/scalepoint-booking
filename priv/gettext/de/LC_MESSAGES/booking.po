@@ -399,7 +399,7 @@ msgstr "Vereinbare einen Termin mit %{name}. Wähle eine passende Zeit."
 #: lib/tymeslot_web/components/layouts.ex
 #, elixir-autogen, elixir-format
 msgid "Pick a time that works for you and book a meeting in seconds."
-msgstr "Wähle eine passende Zeit und vereinbarst in Sekunden einen Termin."
+msgstr "Wähle eine passende Zeit und vereinbare in Sekunden einen Termin."
 
 #: lib/tymeslot_web/live/scheduling/handlers/booking_submission_handler_component.ex
 #, elixir-autogen, elixir-format
@@ -921,11 +921,6 @@ msgstr "Nutzungsbedingungen"
 msgid "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
 msgstr "Du kannst den Termin über die Bestätigungsmail verschieben oder absagen. Die Zeiten folgen deiner Zeitzone."
 
-#: lib/tymeslot_web/themes/shared/components/legal_links.ex
-#, elixir-autogen, elixir-format
-msgid "Quellcode (AGPLv3)"
-msgstr "Quellcode (AGPLv3)"
-
 #: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "A consultant in golden-hour light, before a call. Illustrative image, generated for ScalePoint. Not a customer."
@@ -1015,3 +1010,58 @@ msgstr "Der Gast wählt eine freie Zeit. Du bekommst die Buchung, und der Videol
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr "Du bist gebucht"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Download"
+msgstr "Herunterladen"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Video"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "A look at the work"
+msgstr "Ein Blick auf die Arbeit"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "Dokumente"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "In their words"
+msgstr "In ihren Worten"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Questions"
+msgstr "Fragen"
+
+#: lib/tymeslot_web/themes/shared/components/legal_links.ex
+#, elixir-autogen, elixir-format
+msgid "Source code (AGPLv3)"
+msgstr "Quellcode (AGPLv3)"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "What is included"
+msgstr "Das ist enthalten"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Worked with"
+msgstr "Zusammengearbeitet mit"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Demo data"
+msgstr "Beispieldaten"
+
+#: lib/tymeslot_web/themes/folio/scheduling/components/offer_moment.ex
+#, elixir-autogen, elixir-format
+msgid "Pick a time"
+msgstr "Termin wählen"

@@ -74,6 +74,30 @@ body.gos #dashboard-root {
   background: var(--gos-bg-sunken);
 }
 
+/* The shell token is a two-column grid for a sidebar-first shell. This
+   dashboard stacks the bar above the menu, so the grid would squeeze the
+   wordmark and the account into the sidebar column. */
+body.gos #dashboard-root.gos-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The chrome image is already the logo and the module name. The wordmark,
+   byline and suite line would stack a second brand on top of it. */
+body.gos #dashboard-top-nav .gos-wordmark,
+body.gos #dashboard-top-nav .gos-byline,
+body.gos #dashboard-top-nav .gos-suite-line {
+  display: none;
+}
+
+body.gos [data-dashboard-content] .dashboard-title {
+  font-family: var(--gos-font-sans);
+  font-size: var(--gos-page-title-size);
+  font-weight: var(--gos-page-title-weight);
+  letter-spacing: var(--gos-page-title-tracking);
+  line-height: var(--gos-page-title-leading);
+}
+
 body.gos #dashboard-top-nav {
   background: color-mix(in srgb, var(--gos-surface) 88%, transparent);
   backdrop-filter: blur(12px);

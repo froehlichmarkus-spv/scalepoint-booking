@@ -102,6 +102,8 @@ defmodule Tymeslot.Profiles.Avatars.Fallback do
 
   # Predefined gradients that work well for avatars.
   @gradients [
+    # Booking-module amber. Initials use this one colour everywhere.
+    %{start: "#f2a40e", end: "#c27c00"},
     # Purple-blue
     %{start: "#667eea", end: "#764ba2"},
     # Pink-red
@@ -155,12 +157,8 @@ defmodule Tymeslot.Profiles.Avatars.Fallback do
   end
 
   @spec get_consistent_color(map()) :: %{start: String.t(), end: String.t(), ink: String.t()}
-  defp get_consistent_color(profile) do
-    # Use profile ID to generate consistent colors
-    profile_id = Map.get(profile, :id, 0)
-    hash = :erlang.phash2(profile_id, 1000)
-    gradient = Enum.at(@gradients, rem(hash, length(@gradients)))
-
+  defp get_consistent_color(_profile) do
+    gradient = hd(@gradients)
     Map.put(gradient, :ink, ink(gradient))
   end
 

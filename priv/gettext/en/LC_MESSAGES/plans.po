@@ -258,3 +258,8 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Resume subscription"
 msgstr ""
+
+#: lib/tymeslot_web/live/dashboard/plan_component.ex
+#, elixir-autogen, elixir-format
+msgid "Story beside the calendar"
+msgstr ""

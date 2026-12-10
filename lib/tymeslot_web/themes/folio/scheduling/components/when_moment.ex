@@ -109,7 +109,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.WhenMoment do
               <.timezone_flag
                 timezone={@user_timezone}
                 class="folio-timezone__flag"
-                fallback_icon="🌐"
+                fallback_icon="hero-globe-alt"
               />
               <span class="folio-timezone__name">{Timezones.time_label(@user_timezone)}</span>
             </span>
@@ -258,6 +258,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.WhenMoment do
         target={@myself}
         heading_tag="h3"
         period_tag="h4"
+        theme_key={:folio}
         auto_scroll={false}
       />
     </section>

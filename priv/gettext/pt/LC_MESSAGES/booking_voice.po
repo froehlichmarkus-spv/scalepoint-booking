@@ -268,3 +268,10 @@ msgstr "Seu pedido foi enviado."
 msgctxt "paper"
 msgid "Your request to %{organizer} has been sent."
 msgstr "Seu pedido foi enviado para %{organizer}."
+
+#: lib/tymeslot_web/themes/folio/voice.ex
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgctxt "folio"
+msgid "Available times"
+msgstr "Horários disponíveis"

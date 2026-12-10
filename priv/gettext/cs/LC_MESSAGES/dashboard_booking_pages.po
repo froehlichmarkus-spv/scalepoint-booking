@@ -114,6 +114,7 @@ msgstr "Otevřít"
 msgid "Page name"
 msgstr "Název stránky"
 
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #: lib/tymeslot_web/live/dashboard/theme_settings/page_settings_component.ex
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -204,3 +205,208 @@ msgstr "Hlavní stránka je součástí každého tarifu. Další rezervační s
 #, elixir-autogen, elixir-format
 msgid "For you only: it labels the page in your dashboard."
 msgstr "Jen pro vás: označuje stránku na vaší nástěnce."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add a logo"
+msgstr "Přidat logo"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add brochure"
+msgstr "Přidat brožuru"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add image"
+msgstr "Přidat obrázek"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Answer"
+msgstr "Odpověď"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Brochure"
+msgstr "Brožura"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Brochure name"
+msgstr "Název brožury"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Button label"
+msgstr "Text tlačítka"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Choose a file first."
+msgstr "Nejprve vyberte soubor."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Closing button"
+msgstr "Závěrečné tlačítko"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Describe the file before adding it."
+msgstr "Než soubor přidáte, popište ho."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Description"
+msgstr "Popis"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Gallery"
+msgstr "Galerie"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Headline"
+msgstr "Nadpis"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Hero"
+msgstr "Úvod"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Hidden"
+msgstr "Skryto"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Logos"
+msgstr "Loga"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Move down"
+msgstr "Posunout dolů"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Move up"
+msgstr "Posunout nahoru"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr "Jméno"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Offer"
+msgstr "Nabídka"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "PDF files up to 20 MB."
+msgstr "Soubory PDF do 20 MB."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Paste a YouTube, Vimeo or Loom link."
+msgstr "Vložte odkaz na YouTube, Vimeo nebo Loom."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Points, one per line"
+msgstr "Body, jeden na řádek"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro is required to publish changes."
+msgstr "Ke zveřejnění změn je potřeba Pro."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Question"
+msgstr "Otázka"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Questions"
+msgstr "Otázky"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Quote"
+msgstr "Citát"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Odebrat"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Saved."
+msgstr "Uloženo."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Show a short story beside the calendar. A Free page keeps the calendar and the badge."
+msgstr "Ukažte vedle kalendáře krátký příběh. Stránka Free si ponechá kalendář a odznak."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Shown"
+msgstr "Zobrazeno"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Supporting line"
+msgstr "Doplňující řádek"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Testimonials"
+msgstr "Reference"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That file is not a PDF we can use."
+msgstr "Tento soubor není PDF, které můžeme použít."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That file is not an image we can use."
+msgstr "Tento soubor není obrázek, který můžeme použít."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That video link is not supported."
+msgstr "Tento odkaz na video není podporován."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "The button scrolls to the calendar."
+msgstr "Tlačítko posune stránku ke kalendáři."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "The file is too large."
+msgstr "Soubor je příliš velký."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "These blocks stay on your account. Pro publishes them beside the calendar."
+msgstr "Tyto bloky zůstanou ve vašem účtu. Pro je zveřejní vedle kalendáře."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Video"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Video link"
+msgstr "Odkaz na video"

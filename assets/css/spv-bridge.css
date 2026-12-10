@@ -230,3 +230,157 @@ h1,
   z-index: 1;
   pointer-events: auto;
 }
+
+.sales-room-editor {
+  display: grid;
+  gap: 16px;
+  max-width: 72rem;
+  padding: 24px 16px 48px;
+}
+
+.sales-room-editor__layout {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 60rem) {
+  .sales-room-editor__layout {
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+.sales-room-editor__order {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sales-room-editor .gos-lead {
+  margin-bottom: var(--gos-space-6);
+}
+
+.sales-room-editor .gos-h3 {
+  margin-bottom: 12px;
+}
+
+.sales-room-editor__subline textarea {
+  field-sizing: content;
+  min-height: 4.5em;
+  max-height: 7.5em;
+  resize: vertical;
+}
+
+body.gos .sales-room-editor__switch {
+  position: relative;
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 24px;
+  min-width: 44px;
+  max-width: 44px;
+  min-height: 24px;
+  max-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e5e7eb;
+  cursor: pointer;
+}
+
+body.gos .sales-room-editor__switch[aria-checked="true"] {
+  background: #14b8a6;
+}
+
+.sales-room-editor__switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.sales-room-editor__switch[aria-checked="true"] span {
+  left: 23px;
+}
+
+.sales-room-editor .label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: var(--gos-text-sm);
+  color: var(--gos-text-3);
+}
+
+.sales-room-editor__row {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--gos-line);
+}
+
+.sales-room-editor__grip {
+  display: grid;
+  place-items: center;
+  color: var(--gos-text-3);
+}
+
+.sales-room-editor__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gos-text);
+  cursor: pointer;
+}
+
+.sales-room-editor__name[aria-current="true"] {
+  color: var(--gos-text-strong);
+}
+
+.sales-room-editor__row .gos-iconbtn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gos-line);
+  border-radius: var(--gos-radius-md);
+  background: var(--gos-surface);
+}
+
+.sales-room-editor__form,
+.sales-room-editor__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sales-room-editor__form,
+.sales-room-editor form {
+  display: grid;
+  gap: 12px;
+}
+
+.sales-room-editor__pair {
+  display: grid;
+  gap: 8px;
+}
+
+.sales-room-editor__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

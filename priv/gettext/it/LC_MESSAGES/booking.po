@@ -921,11 +921,6 @@ msgstr "Terms"
 msgid "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
 msgstr "You can move or cancel the appointment from the confirmation email. Times follow your timezone."
 
-#: lib/tymeslot_web/themes/shared/components/legal_links.ex
-#, elixir-autogen, elixir-format
-msgid "Quellcode (AGPLv3)"
-msgstr "Quellcode (AGPLv3)"
-
 #: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "A consultant in golden-hour light, before a call. Illustrative image, generated for ScalePoint. Not a customer."
@@ -1015,3 +1010,58 @@ msgstr "The guest picks a free time. You get the booking, and the video link is 
 #, elixir-autogen, elixir-format
 msgid "You're booked"
 msgstr "You're booked"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Download"
+msgstr "Scarica"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Video"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "A look at the work"
+msgstr "Uno sguardo al lavoro"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "Documenti"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "In their words"
+msgstr "Con le loro parole"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Questions"
+msgstr "Domande"
+
+#: lib/tymeslot_web/themes/shared/components/legal_links.ex
+#, elixir-autogen, elixir-format
+msgid "Source code (AGPLv3)"
+msgstr "Codice sorgente (AGPLv3)"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "What is included"
+msgstr "Che cosa è incluso"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Worked with"
+msgstr "Con chi abbiamo lavorato"
+
+#: lib/tymeslot_web/themes/shared/components/sales_room.ex
+#, elixir-autogen, elixir-format
+msgid "Demo data"
+msgstr "Dati dimostrativi"
+
+#: lib/tymeslot_web/themes/folio/scheduling/components/offer_moment.ex
+#, elixir-autogen, elixir-format
+msgid "Pick a time"
+msgstr "Scegli un orario"

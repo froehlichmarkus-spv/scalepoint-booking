@@ -114,6 +114,7 @@ msgstr "Відкрити"
 msgid "Page name"
 msgstr "Назва сторінки"
 
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #: lib/tymeslot_web/live/dashboard/theme_settings/page_settings_component.ex
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -204,3 +205,208 @@ msgstr "Ваша головна сторінка входить до кожно�
 #, elixir-autogen, elixir-format
 msgid "For you only: it labels the page in your dashboard."
 msgstr "Лише для вас: так сторінку підписано на вашій панелі керування."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add a logo"
+msgstr "Додати логотип"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add brochure"
+msgstr "Додати брошуру"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add image"
+msgstr "Додати зображення"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Answer"
+msgstr "Відповідь"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Brochure"
+msgstr "Брошура"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Brochure name"
+msgstr "Назва брошури"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Button label"
+msgstr "Підпис кнопки"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Choose a file first."
+msgstr "Спочатку виберіть файл."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Closing button"
+msgstr "Завершальна кнопка"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Describe the file before adding it."
+msgstr "Опишіть файл, перш ніж його додати."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Description"
+msgstr "Опис"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Gallery"
+msgstr "Галерея"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Headline"
+msgstr "Заголовок"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Hero"
+msgstr "Вступ"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Hidden"
+msgstr "Приховано"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Logos"
+msgstr "Логотипи"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Move down"
+msgstr "Перемістити вниз"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Move up"
+msgstr "Перемістити вгору"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr "Ім'я"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Offer"
+msgstr "Пропозиція"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "PDF files up to 20 MB."
+msgstr "Файли PDF до 20 МБ."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Paste a YouTube, Vimeo or Loom link."
+msgstr "Вставте посилання на YouTube, Vimeo або Loom."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Points, one per line"
+msgstr "Пункти, по одному в рядку"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pro is required to publish changes."
+msgstr "Щоб опублікувати зміни, потрібен Pro."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Question"
+msgstr "Питання"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Questions"
+msgstr "Питання"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Quote"
+msgstr "Цитата"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Вилучити"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Saved."
+msgstr "Збережено."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Show a short story beside the calendar. A Free page keeps the calendar and the badge."
+msgstr "Покажіть коротку історію поруч із календарем. Сторінка Free лишає календар і значок."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Shown"
+msgstr "Показано"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Supporting line"
+msgstr "Підзаголовок"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Testimonials"
+msgstr "Відгуки"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That file is not a PDF we can use."
+msgstr "Цей файл не є PDF, який ми можемо використати."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That file is not an image we can use."
+msgstr "Цей файл не є зображенням, яке ми можемо використати."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "That video link is not supported."
+msgstr "Це відеопосилання не підтримується."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "The button scrolls to the calendar."
+msgstr "Кнопка прокручує до календаря."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "The file is too large."
+msgstr "Файл завеликий."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "These blocks stay on your account. Pro publishes them beside the calendar."
+msgstr "Ці блоки лишаються в обліковому записі. Pro публікує їх поруч із календарем."
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Video"
+msgstr "Відео"
+
+#: lib/tymeslot_web/live/dashboard/sales_room_component.ex
+#, elixir-autogen, elixir-format
+msgid "Video link"
+msgstr "Посилання на відео"

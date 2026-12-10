@@ -25,10 +25,23 @@
 }
 
 .folio-page[data-layout] {
-  background: var(--room-canvas);
-  color: var(--room-text);
+  background: var(--gos-bg, var(--room-canvas));
+  color: var(--gos-text, var(--room-text));
   min-height: 100vh;
-  font-family: var(--room-body), "Geist", system-ui, sans-serif;
+  font-family: var(--gos-font-sans, var(--room-body)), "Geist", system-ui, sans-serif;
+  --theme-primary: var(--gos-primary);
+  --theme-primary-hover: var(--gos-primary-hover);
+  --theme-on-primary: var(--gos-primary-ink);
+  --theme-primary-solid: var(--gos-primary);
+  --theme-primary-solid-hover: var(--gos-primary-hover);
+  --theme-accent: var(--gos-booking-fill);
+  --theme-text: var(--gos-text);
+  --theme-text-secondary: var(--gos-muted);
+  --theme-canvas: var(--gos-bg);
+  --theme-surface: var(--gos-surface);
+  --theme-font-family: var(--gos-font-sans);
+  --theme-font-heading: var(--gos-font-sans);
+  --radius-control: var(--gos-radius-md);
 }
 
 .folio-page[data-layout] .folio-cover {
@@ -38,6 +51,11 @@
 .folio-page[data-copy="1"] .profile-intro__headline,
 .folio-page[data-copy="1"] .folio-identity__bio {
   display: none;
+}
+
+.folio-page[data-copy="1"] .folio-identity:not(:has(.room)) .profile-intro__headline,
+.folio-page[data-copy="1"] .folio-identity:not(:has(.room)) .folio-identity__bio {
+  display: block;
 }
 
 .folio-page[data-layout] .folio-masthead {
@@ -72,6 +90,59 @@
   object-fit: cover;
   object-position: 50% 18%;
   box-shadow: var(--folio-room-portrait-shadow);
+}
+
+.folio-page[data-layout="sales_room"] .folio-portrait--initials {
+  position: absolute;
+  width: var(--space-3xs);
+  height: var(--space-3xs);
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.folio-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-radius: var(--radius-full);
+  background-color: var(--gos-booking-fill, var(--theme-accent));
+  color: var(--gos-booking-glyph, var(--theme-text));
+  font-family: var(--gos-font-sans, var(--theme-font-family));
+  font-size: var(--theme-font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  row-gap: var(--space-sm);
+  align-items: center;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-initials {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__text {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__bio,
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__after {
+  grid-column: 1 / -1;
+}
+
+.folio-page[data-layout="sales_room"] .folio-identity:has(.folio-initials) .folio-identity__name {
+  font-family: var(--gos-font-sans, var(--theme-font-family));
+  font-size: var(--theme-font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: normal;
 }
 
 .folio-page[data-layout] .folio-identity__name {
@@ -236,6 +307,20 @@
     grid-column: 2;
     min-width: 0;
   }
+
+  .folio-page[data-layout]:not(:has(.sales-room)) .folio-masthead {
+    grid-row: auto;
+  }
+
+  .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 40rem;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 .folio-page[data-layout] .journey--continuous > :not(.folio-masthead) {
@@ -328,10 +413,201 @@
   font-size: var(--theme-font-size-xl);
 }
 
+.folio-page[data-layout] .room-trust,
+.folio-page[data-layout] .legal-links {
+  box-sizing: border-box;
+  width: min(100%, calc(var(--space-2xl) * 24));
+  max-width: calc(var(--space-2xl) * 24);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  text-align: start;
+  justify-content: flex-start;
+}
+
 .folio-page[data-layout] .room-trust {
-  max-width: var(--folio-column);
-  margin: var(--space-md) auto 0;
-  padding: 0 var(--folio-gutter);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
   color: var(--gos-text-2);
   font-size: var(--theme-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.folio-page:has(.gos-powered-by) .room-powered {
+  display: none;
+}
+
+.folio-page .gos-powered-by {
+  position: fixed;
+  z-index: 40;
+  left: calc((100% - min(100%, calc(var(--space-2xl) * 24))) / 2 + var(--space-lg)) !important;
+  bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+  transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--line-1);
+  border-radius: var(--radius-full);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: var(--shadow-geometry-sm) color-mix(in srgb, var(--theme-text) 18%, transparent);
+  font-size: var(--theme-font-size-xs);
+  line-height: var(--theme-line-height-snug);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.folio-page .gos-powered-by strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.folio-page:has(.gos-powered-by),
+.folio-page[data-branded="on"] {
+  padding-bottom: calc(var(--space-2xl) + var(--space-lg));
+}
+
+.folio-page[data-layout] .folio-language {
+  width: 100%;
+  max-width: 1140px;
+  box-sizing: border-box;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .content-area {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-language {
+  max-width: none;
+}
+
+.folio-page[data-layout] .folio-section__title {
+  font-size: var(--theme-font-size-lg);
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-section {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  box-sizing: border-box;
+  gap: var(--space-sm);
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-section__title {
+  margin-bottom: 0;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .profile-intro__headline {
+  font-style: normal;
+  font-weight: 400;
+  text-align: start;
+  color: var(--gos-text-3);
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .profile-intro__bio,
+.folio-page[data-layout]:not(:has(.sales-room)) .profile-intro__paragraph {
+  color: var(--gos-text-3);
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-identity:has(.folio-initials) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  row-gap: var(--space-xs);
+  align-items: center;
+  text-align: start;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-initials {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-identity__text {
+  display: contents;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-identity__name {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .profile-intro__headline,
+.folio-page[data-layout]:not(:has(.sales-room)) .folio-identity__bio {
+  grid-column: 1 / -1;
+}
+
+.folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous > :not(.folio-masthead) {
+  box-shadow: none;
+  border: var(--border-width-thin) solid var(--gos-line, var(--line-1));
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 979px) {
+  .folio-page[data-layout]:not(:has(.sales-room)) .folio-masthead {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.folio-pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--min-touch-target);
+  margin-top: var(--space-md);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--gos-radius-md, var(--radius-control));
+  background-color: var(--gos-primary, var(--theme-text));
+  color: var(--gos-primary-ink, var(--theme-canvas));
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.sales-room__book .folio-pick {
+  display: none;
+}
+
+.folio-page[data-layout] .folio-offer .folio-meetings {
+  border: 0;
+}
+
+.folio-page[data-layout] .folio-offer .folio-meeting,
+.folio-page[data-layout] .folio-offer .folio-meeting:hover,
+.folio-page[data-layout] .folio-offer .folio-meeting[aria-current="true"],
+.folio-page[data-layout] .folio-offer .folio-meeting--chosen {
+  padding: var(--space-sm) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@container scheduling (width < 30rem) {
+  .folio-page[data-layout] .folio-masthead--full .folio-identity,
+  .folio-page[data-layout] .folio-masthead--full .folio-identity__text {
+    justify-items: start;
+    align-items: start;
+    text-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .folio-page[data-layout]:not(:has(.sales-room)) .journey--continuous > :not(.folio-masthead) {
+    margin-top: var(--space-lg);
+  }
+}
+
+.folio-page[data-layout] .legal-links {
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }

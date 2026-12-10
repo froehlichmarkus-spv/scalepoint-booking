@@ -124,6 +124,7 @@ defmodule TymeslotWeb.DashboardRoutesTest do
       {"/dashboard/availability", "Availability"},
       {"/dashboard/polls", "Polls"},
       {"/dashboard/pages", "Booking pages"},
+      {"/dashboard/sales-room", "Sales room"},
       {"/dashboard/pages/customize/1", "Booking pages"},
       {"/dashboard/integrations", "Integrations"},
       {"/dashboard/integrations?tab=video", "Integrations"},
