@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Powered by badge
+
+   The Free plan's "Powered by" link (TymeslotWeb.Branding.PoweredBy). The
+   dashboard styles it in spv-bridge.css, which a booking page does not
+   load, so on a booking page it showed as bare text at the left edge. Here
+   it is a small centred pill above the legal links, from the theme's own
+   chrome roles so it follows the palette.
+   ========================================================================== */
+
+.gos-powered-by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  width: fit-content;
+  margin: var(--space-md) auto var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--line-1);
+  border-radius: var(--radius-full);
+  background: var(--chrome-surface);
+  color: var(--chrome-ink);
+  font-size: var(--theme-font-size-xs);
+  line-height: var(--theme-line-height-snug);
+  text-decoration: none;
+}
+
+.gos-powered-by strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+a.gos-powered-by:hover {
+  background: var(--chrome-surface-hover);
+  border-color: var(--chrome-line-hover);
+}
