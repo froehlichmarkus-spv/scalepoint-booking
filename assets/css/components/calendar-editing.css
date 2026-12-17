@@ -356,7 +356,7 @@ button.cal-qc-chip:hover,
   max-width: min(32rem, calc(100vw - 32px));
   padding: 10px 8px 10px 16px;
   border-radius: var(--radius-lg);
-  background: var(--color-tymeslot-900);
+  background: var(--color-bookdesk-900);
   box-shadow: var(--shadow-lg);
   color: var(--gos-warm-0);
   font-size: var(--font-size-sm);
@@ -373,7 +373,7 @@ button.cal-qc-chip:hover,
   flex-shrink: 0;
   padding: 4px;
   border-radius: var(--radius-md);
-  color: var(--color-tymeslot-300);
+  color: var(--color-bookdesk-300);
 }
 
 .cal-notice-close:hover {

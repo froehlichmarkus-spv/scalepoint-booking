@@ -71,17 +71,54 @@ defmodule Tymeslot.Emails.RecipientLocale do
   def organizer_locale(_details), do: Locales.admin_default_locale()
 
   @doc """
-  The locale for the attendee's copy of a booking email: the meeting's or the
-  payload's `attendee_locale`, or, when that is missing or no longer
-  supported, the booking pages' fallback (`Locales.booking_default_locale/0`),
-  as a visitor whose language is unknown gets on the booking page.
+  The locale for the attendee's copy of a booking email, and for the pages
+  of a booking that was already made.
+
+  The booker's stored language (`attendee_locale`, written when the booking
+  was created) wins. When that is missing or no longer supported, the host's
+  language is next (`organizer_locale`, or the host's `users.locale` when
+  only `organizer_user_id` is known). Anything else is English.
   """
   @spec attendee_locale(map()) :: String.t()
-  def attendee_locale(%{attendee_locale: locale}) when is_binary(locale) do
-    if Locales.acceptable?(locale), do: locale, else: Locales.booking_default_locale()
+  def attendee_locale(details) when is_map(details) do
+    case usable_locale(locale_value(details, :attendee_locale)) do
+      locale when is_binary(locale) -> locale
+      nil -> host_or_english(details)
+    end
   end
 
-  def attendee_locale(_details), do: Locales.booking_default_locale()
+  def attendee_locale(_details), do: "en"
+
+  defp host_or_english(details) do
+    host = locale_value(details, :organizer_locale) || host_locale(details)
+
+    case usable_locale(host) do
+      locale when is_binary(locale) -> locale
+      nil -> "en"
+    end
+  end
+
+  defp usable_locale(locale) when is_binary(locale) do
+    if Locales.acceptable?(locale), do: locale, else: nil
+  end
+
+  defp usable_locale(_locale), do: nil
+
+  defp locale_value(map, key) do
+    case Map.get(map, key) do
+      locale when is_binary(locale) and locale != "" -> locale
+      _missing -> nil
+    end
+  end
+
+  defp host_locale(%{organizer_user_id: id}) when is_integer(id) or is_binary(id) do
+    case Auth.get_user(id) do
+      {:ok, user} -> locale_value(user, :locale)
+      {:error, :not_found} -> nil
+    end
+  end
+
+  defp host_locale(_details), do: nil
 
   @doc "The locale to render for the user identified by `user_id`."
   @spec locale_for_user_id(term()) :: String.t()

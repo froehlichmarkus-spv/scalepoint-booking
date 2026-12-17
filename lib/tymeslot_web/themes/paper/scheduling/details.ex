@@ -102,7 +102,7 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Details do
           assigns[:focus_details] &&
             JS.add_class("paper-card--booking", to: "#schedule-step")
             |> JS.focus(to: "#paper-book-heading")
-            |> JS.dispatch("tymeslot:reveal",
+            |> JS.dispatch("bookdesk:reveal",
               to: "#paper-book-heading",
               detail: %{until: "#schedule-step :is(.paper-question__input, [name='booking[name]'])"}
             )

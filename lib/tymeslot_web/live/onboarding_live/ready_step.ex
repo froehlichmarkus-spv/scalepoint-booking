@@ -196,7 +196,7 @@ defmodule TymeslotWeb.OnboardingLive.ReadyStep do
         </div>
       </.info_box>
 
-      <p :if={@page_live} class="onboarding-try-booking text-token-sm text-tymeslot-600">
+      <p :if={@page_live} class="onboarding-try-booking text-token-sm text-bookdesk-600">
         <%!-- Opens the page full size, at any width: beside the column it
              is drawn small, and on a phone the stage card is a glimpse.
              From lg the note is read with the link but shown in the modal
@@ -302,7 +302,7 @@ defmodule TymeslotWeb.OnboardingLive.ReadyStep do
       </.glass_morphism_card>
 
       <div class="space-y-3">
-        <p class="text-token-sm font-medium text-tymeslot-600">
+        <p class="text-token-sm font-medium text-bookdesk-600">
           {dgettext("onboarding_wizard", "Or keep it for later")}
         </p>
         <div class="onboarding-keep-actions">
@@ -390,7 +390,7 @@ defmodule TymeslotWeb.OnboardingLive.ReadyStep do
             width="160"
             height="160"
           />
-          <p class="text-token-sm text-tymeslot-600">
+          <p class="text-token-sm text-bookdesk-600">
             {dgettext("onboarding_wizard", "Scan with your phone camera.")}
           </p>
         </div>
@@ -399,7 +399,7 @@ defmodule TymeslotWeb.OnboardingLive.ReadyStep do
       <p
         :if={@page_live}
         id="onboarding-what-next"
-        class="flex items-start gap-2 text-token-sm text-tymeslot-600"
+        class="flex items-start gap-2 text-token-sm text-bookdesk-600"
       >
         <.icon name="hero-bell-alert-mini" class="w-5 h-5 shrink-0 text-turquoise-600" />
         <span>
@@ -435,7 +435,7 @@ defmodule TymeslotWeb.OnboardingLive.ReadyStep do
         <p
           :if={@finish_locked}
           id="onboarding-finish-helper"
-          class="mt-2 text-center text-token-sm text-tymeslot-500"
+          class="mt-2 text-center text-token-sm text-bookdesk-500"
         >
           {dgettext("onboarding_wizard", "Send or keep your link first")}
         </p>

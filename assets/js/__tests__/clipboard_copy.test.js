@@ -1,6 +1,6 @@
 /**
  * The delegated copy button (docs code blocks): a click copies the text and
- * says so through the shared `tymeslot:clip-copy` toast, in the success and
+ * says so through the shared `bookdesk:clip-copy` toast, in the success and
  * the failure case alike, including a context with no clipboard at all.
  */
 
@@ -25,11 +25,11 @@ describe('clipboard copy button', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     toasts = [];
-    window.addEventListener('tymeslot:clip-copy', listener);
+    window.addEventListener('bookdesk:clip-copy', listener);
   });
 
   afterEach(() => {
-    window.removeEventListener('tymeslot:clip-copy', listener);
+    window.removeEventListener('bookdesk:clip-copy', listener);
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });

@@ -44,8 +44,8 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
     <.invite_form form={@invite_form} available?={@invitations_available?} />
 
     <.card padding={:none} class="overflow-hidden">
-      <table class="min-w-full divide-y divide-tymeslot-100">
-        <thead class="bg-tymeslot-50/60">
+      <table class="min-w-full divide-y divide-bookdesk-100">
+        <thead class="bg-bookdesk-50/60">
           <tr>
             <Shared.th>{dgettext("dashboard_admin_users", "Email")}</Shared.th>
             <Shared.th>{dgettext("dashboard_admin_users", "Display name")}</Shared.th>
@@ -54,24 +54,24 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
             <Shared.th class="text-right">{dgettext("dashboard_admin_users", "Actions")}</Shared.th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-tymeslot-50">
-          <tr :for={user <- @users} class="hover:bg-tymeslot-50/40 transition-colors">
-            <td class="px-6 py-4 text-sm font-medium text-tymeslot-900">
+        <tbody class="divide-y divide-bookdesk-50">
+          <tr :for={user <- @users} class="hover:bg-bookdesk-50/40 transition-colors">
+            <td class="px-6 py-4 text-sm font-medium text-bookdesk-900">
               {user.email}
               <span
                 :if={user.id == @current_user.id}
-                class="ml-2 text-xs font-bold text-tymeslot-500 uppercase tracking-wider"
+                class="ml-2 text-xs font-bold text-bookdesk-500 uppercase tracking-wider"
               >
                 {dgettext("dashboard_admin_users", "(you)")}
               </span>
             </td>
-            <td class="px-6 py-4 text-sm text-tymeslot-900">
+            <td class="px-6 py-4 text-sm text-bookdesk-900">
               <span :if={profile_full_name(user)}>{profile_full_name(user)}</span>
-              <span :if={!profile_full_name(user)} class="text-tymeslot-400">—</span>
+              <span :if={!profile_full_name(user)} class="text-bookdesk-400">—</span>
             </td>
-            <td class="px-6 py-4 text-sm text-tymeslot-700">
+            <td class="px-6 py-4 text-sm text-bookdesk-700">
               <span :if={profile_username(user)} class="font-mono">{profile_username(user)}</span>
-              <span :if={!profile_username(user)} class="text-tymeslot-400">—</span>
+              <span :if={!profile_username(user)} class="text-bookdesk-400">—</span>
             </td>
             <td class="px-6 py-4">
               <span
@@ -80,7 +80,7 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
               >
                 {dgettext("dashboard_admin_users", "Admin")}
               </span>
-              <span :if={!user.is_admin} class="text-sm text-tymeslot-500">{dgettext(
+              <span :if={!user.is_admin} class="text-sm text-bookdesk-500">{dgettext(
                 "dashboard_admin_users",
                 "User"
               )}</span>
@@ -134,10 +134,10 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
   defp invite_form(assigns) do
     ~H"""
     <.card class="mb-8" data-testid="invite-user-card">
-      <h2 class="text-token-lg font-black text-tymeslot-900">
+      <h2 class="text-token-lg font-black text-bookdesk-900">
         {dgettext("dashboard_admin_users", "Invite a user")}
       </h2>
-      <p class="mt-1 mb-4 text-token-sm text-tymeslot-600">
+      <p class="mt-1 mb-4 text-token-sm text-bookdesk-600">
         {dgettext(
           "dashboard_admin_users",
           "We'll create the account and email them a link to choose how they'll sign in. Public registration can stay closed."
@@ -208,8 +208,8 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
   defp stat_card(assigns) do
     ~H"""
     <.card>
-      <p class="text-xs font-black uppercase tracking-wider text-tymeslot-500 mb-2">{@label}</p>
-      <p class="text-4xl font-black text-tymeslot-900 tracking-tight">{@value}</p>
+      <p class="text-xs font-black uppercase tracking-wider text-bookdesk-500 mb-2">{@label}</p>
+      <p class="text-4xl font-black text-bookdesk-900 tracking-tight">{@value}</p>
     </.card>
     """
   end
@@ -241,7 +241,7 @@ defmodule TymeslotWeb.AdminLive.Components.Users do
       <.action_button variant={:danger_soft} size={:sm} disabled>
         {dgettext("dashboard_admin_users", "Demote")}
       </.action_button>
-      <span class="text-xs text-tymeslot-500 font-medium max-w-xs text-right">
+      <span class="text-xs text-bookdesk-500 font-medium max-w-xs text-right">
         {dgettext(
           "dashboard_admin_users",
           "No other admin can sign in. Make sure another admin can sign in before demoting yourself."

@@ -10,9 +10,9 @@
 @layer components {
   /* Input Fields - Modern Branding */
   .input {
-    @apply block w-full text-sm font-medium text-tymeslot-900 bg-tymeslot-50/50 border-2 border-tymeslot-100 rounded-token-2xl transition-all duration-300;
+    @apply block w-full text-sm font-medium text-bookdesk-900 bg-bookdesk-50/50 border-2 border-bookdesk-100 rounded-token-2xl transition-all duration-300;
     @apply focus:outline-hidden focus:border-turquoise-400 focus:bg-white focus:shadow-xl focus:shadow-turquoise-500/10;
-    @apply hover:border-tymeslot-200 hover:bg-tymeslot-50;
+    @apply hover:border-bookdesk-200 hover:bg-bookdesk-50;
     padding: 0.75rem 1rem;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -49,38 +49,38 @@
   }
 
   .input::placeholder {
-    @apply text-tymeslot-400 font-medium;
+    @apply text-bookdesk-400 font-medium;
   }
 
   /* Disabled: visible but inert. The hover and focus rules above match at the
      same specificity, so these have to come after them to win, and the explicit
      :disabled:hover keeps a greyed-out field from lighting up under the pointer. */
   .input:disabled {
-    @apply text-tymeslot-600 bg-tymeslot-100/60 border-tymeslot-100 shadow-none cursor-not-allowed;
+    @apply text-bookdesk-600 bg-bookdesk-100/60 border-bookdesk-100 shadow-none cursor-not-allowed;
   }
 
   .input:disabled:hover {
-    @apply border-tymeslot-100 bg-tymeslot-100/60;
+    @apply border-bookdesk-100 bg-bookdesk-100/60;
   }
 
   /* A disabled field's placeholder often shows the value that applies instead
-     (a default wording), so it stays readable: tymeslot-500 clears 4.5:1 on the
+     (a default wording), so it stays readable: bookdesk-500 clears 4.5:1 on the
      disabled fill. */
   .input:disabled::placeholder {
-    @apply text-tymeslot-500;
+    @apply text-bookdesk-500;
   }
 
   /* Read-only: a value shown for copying or reference. It keeps the focus ring,
      since it stays reachable by keyboard, but does not light up on hover. */
   .input[readonly] {
-    @apply text-tymeslot-600 cursor-default;
+    @apply text-bookdesk-600 cursor-default;
   }
 
   /* :not(:focus), because a bare .input[readonly] matches .input:focus in
      specificity and, coming later, would hide the focus border. */
   .input[readonly]:not(:focus),
   .input[readonly]:not(:focus):hover {
-    @apply border-tymeslot-100 bg-tymeslot-50;
+    @apply border-bookdesk-100 bg-bookdesk-50;
   }
 
   /* Input Variants */
@@ -91,7 +91,7 @@
 
   /* Label - Modern Typography */
   .label {
-    @apply block text-sm font-black text-tymeslot-800 uppercase tracking-wider mb-2;
+    @apply block text-sm font-black text-bookdesk-800 uppercase tracking-wider mb-2;
   }
 
   .form-error {
@@ -100,18 +100,18 @@
 
   /* Checkbox Styling */
   .checkbox {
-    @apply rounded border-2 border-tymeslot-200 text-turquoise-600 focus:ring-turquoise-500 transition-all;
+    @apply rounded border-2 border-bookdesk-200 text-turquoise-600 focus:ring-turquoise-500 transition-all;
   }
 
-  /* Radio Styling. The ring is tymeslot-500 so an unchecked radio clears the
+  /* Radio Styling. The ring is bookdesk-500 so an unchecked radio clears the
      3:1 contrast a control's boundary needs against a white surface. */
   .radio {
-    @apply border-tymeslot-500 text-turquoise-600 focus:ring-turquoise-500 transition-all;
+    @apply border-bookdesk-500 text-turquoise-600 focus:ring-turquoise-500 transition-all;
   }
 
   /* Textarea */
   .textarea {
-    @apply block w-full px-4 py-3 text-sm font-medium text-tymeslot-900 bg-tymeslot-50/50 border-2 border-tymeslot-100 rounded-token-2xl transition-all duration-300 min-h-[120px] resize-y;
+    @apply block w-full px-4 py-3 text-sm font-medium text-bookdesk-900 bg-bookdesk-50/50 border-2 border-bookdesk-100 rounded-token-2xl transition-all duration-300 min-h-[120px] resize-y;
     @apply focus:outline-hidden focus:border-turquoise-400 focus:bg-white focus:shadow-xl focus:shadow-turquoise-500/10;
   }
 
@@ -157,12 +157,12 @@
   }
 
   .date-time-picker-trigger {
-    @apply absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-token-md text-tymeslot-500 cursor-pointer transition-colors duration-200;
+    @apply absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-token-md text-bookdesk-500 cursor-pointer transition-colors duration-200;
   }
 
   .date-time-picker-trigger:hover,
   .date-time-picker-trigger:focus-visible {
-    @apply text-turquoise-600 bg-tymeslot-100;
+    @apply text-turquoise-600 bg-bookdesk-100;
   }
 
   .date-time-picker-trigger:disabled {
@@ -184,15 +184,15 @@
   }
 
   .date-picker-month {
-    @apply text-token-sm font-semibold text-tymeslot-800;
+    @apply text-token-sm font-semibold text-bookdesk-800;
   }
 
   .date-picker-nav {
-    @apply inline-flex items-center justify-center w-8 h-8 rounded-token-md text-tymeslot-500 cursor-pointer;
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-token-md text-bookdesk-500 cursor-pointer;
   }
 
   .date-picker-nav:hover {
-    @apply bg-tymeslot-100 text-tymeslot-800;
+    @apply bg-bookdesk-100 text-bookdesk-800;
   }
 
   .date-picker-grid {
@@ -201,15 +201,15 @@
   }
 
   .date-picker-grid th {
-    @apply text-center text-token-2xs font-medium text-tymeslot-400 uppercase pb-1;
+    @apply text-center text-token-2xs font-medium text-bookdesk-400 uppercase pb-1;
   }
 
   .date-picker-day {
-    @apply flex items-center justify-center w-9 h-9 rounded-token-md text-token-xs font-medium text-tymeslot-700 cursor-pointer;
+    @apply flex items-center justify-center w-9 h-9 rounded-token-md text-token-xs font-medium text-bookdesk-700 cursor-pointer;
   }
 
   .date-picker-day:hover {
-    @apply bg-tymeslot-100;
+    @apply bg-bookdesk-100;
   }
 
   .date-picker-day:focus-visible {
@@ -217,7 +217,7 @@
   }
 
   .date-picker-day--outside {
-    @apply text-tymeslot-300;
+    @apply text-bookdesk-300;
   }
 
   .date-picker-day[aria-current="date"] {

@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Flash do
 
   # Helper function for flash styling variants
   defp flash_variant(:info) do
-    "bg-white border-turquoise-100 text-tymeslot-900 shadow-turquoise-500/10"
+    "bg-white border-turquoise-100 text-bookdesk-900 shadow-turquoise-500/10"
   end
 
   defp flash_variant(:error) do
@@ -159,8 +159,8 @@ defmodule TymeslotWeb.Components.CoreComponents.Flash do
         close={false}
         autoshow={false}
         hook="ConnectionStatus"
-        phx-disconnected={JS.dispatch("tymeslot:lv-disconnected", to: "##{@id}-disconnected")}
-        phx-connected={JS.dispatch("tymeslot:lv-connected", to: "##{@id}-disconnected")}
+        phx-disconnected={JS.dispatch("bookdesk:lv-disconnected", to: "##{@id}-disconnected")}
+        phx-connected={JS.dispatch("bookdesk:lv-connected", to: "##{@id}-disconnected")}
         style="display: none;"
       >
         {dgettext("common", "Attempting to reconnect")}

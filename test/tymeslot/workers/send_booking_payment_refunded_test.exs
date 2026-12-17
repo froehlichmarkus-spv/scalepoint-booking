@@ -96,10 +96,9 @@ defmodule Tymeslot.Workers.SendBookingPaymentRefundedTest do
       end)
     end
 
-    # With the booking gone (or never linked) there is no booker language to
-    # read, so the notice is written in the booking pages' default, as every
-    # other booking email is, rather than in English.
-    test "writes in the booking pages' default language when the booking is gone" do
+    # With the booking gone there is no booker language and no host language
+    # on the payment, so the notice is English.
+    test "writes in English when the booking is gone and the host has no language" do
       with_config(:tymeslot, :booking_default_locale, "de")
       payment = insert_payment(%{meeting_id: nil})
 
@@ -109,7 +108,7 @@ defmodule Tymeslot.Workers.SendBookingPaymentRefundedTest do
                })
 
       assert_email_sent(fn email ->
-        assert email.subject == "Rückerstattung veranlasst – 50,00\u00A0€"
+        assert email.subject == "Refund Issued - €50.00"
       end)
     end
 

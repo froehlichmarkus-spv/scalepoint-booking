@@ -32,7 +32,7 @@
     <%= if assigns[:meta_description] do %>
       <meta name="description" content={@meta_description} />
     <% end %>
-    <.live_title suffix={" · " <> Tymeslot.Brands.suite_title()}>
+    <.live_title suffix={" · " <> title_suffix(assigns)}>
       {assigns[:page_title] || dgettext("common", "Schedule a Meeting")}
     </.live_title>
     <link rel="icon" href={Tymeslot.Brands.favicon()} />
@@ -96,5 +96,7 @@
     group at this level would render every flash a second time and still miss
     every flash raised while the page is live. --%>
     {@inner_content}
+    <script src={~p"/locale_detect.js"} defer>
+    </script>
   </body>
 </html>

@@ -58,15 +58,15 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.RescheduleRequestModal do
 
       <%= if @meeting do %>
         <div class="space-y-6">
-          <p class="text-tymeslot-600 font-medium text-lg leading-relaxed">
+          <p class="text-bookdesk-600 font-medium text-lg leading-relaxed">
             {question(@meeting)}
           </p>
 
-          <div class="bg-tymeslot-50 rounded-token-2xl p-6 border border-tymeslot-100 space-y-3">
-            <p class="text-token-xs font-black text-tymeslot-500 uppercase tracking-wider">
+          <div class="bg-bookdesk-50 rounded-token-2xl p-6 border border-bookdesk-100 space-y-3">
+            <p class="text-token-xs font-black text-bookdesk-500 uppercase tracking-wider">
               {dgettext("dashboard_bookings", "Current Meeting")}
             </p>
-            <div class="text-tymeslot-900 font-black text-lg space-y-2">
+            <div class="text-bookdesk-900 font-black text-lg space-y-2">
               <div class="flex items-center gap-3">
                 <Icons.icon name="hero-calendar" class="w-5 h-5 text-turquoise-600" />
                 <span>{Helpers.format_meeting_date(@meeting, @timezone)} • {Helpers.format_meeting_time(

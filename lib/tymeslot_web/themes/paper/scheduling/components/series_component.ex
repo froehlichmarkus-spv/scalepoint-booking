@@ -52,7 +52,7 @@ defmodule TymeslotWeb.Themes.Paper.Scheduling.Components.SeriesComponent do
           @series_focus &&
             JS.add_class("paper-card--booking", to: "#schedule-step")
             |> JS.focus(to: "#paper-series-heading")
-            |> JS.dispatch("tymeslot:reveal",
+            |> JS.dispatch("bookdesk:reveal",
               to: "#paper-series-heading",
               detail: %{until: "#schedule-step .series-list"}
             )

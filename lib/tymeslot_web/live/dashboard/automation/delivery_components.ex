@@ -15,12 +15,12 @@ defmodule TymeslotWeb.Dashboard.Automation.DeliveryComponents do
     ~H"""
     <%= if @stats do %>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-tymeslot-50 rounded-token-2xl p-4 border border-tymeslot-100">
-          <div class="text-token-xs font-black text-tymeslot-600 uppercase tracking-wider">
+        <div class="bg-bookdesk-50 rounded-token-2xl p-4 border border-bookdesk-100">
+          <div class="text-token-xs font-black text-bookdesk-600 uppercase tracking-wider">
             {dgettext("dashboard_automation", "Total")}
           </div>
-          <div class="text-token-3xl font-black text-tymeslot-900 mt-1">{@stats.total}</div>
-          <div class="text-token-xs text-tymeslot-500 font-medium mt-1">
+          <div class="text-token-3xl font-black text-bookdesk-900 mt-1">{@stats.total}</div>
+          <div class="text-token-xs text-bookdesk-500 font-medium mt-1">
             {dngettext(
               "dashboard_automation",
               "Last %{days} day",
@@ -68,7 +68,7 @@ defmodule TymeslotWeb.Dashboard.Automation.DeliveryComponents do
     <% else %>
       <div class="space-y-3">
         <%= for delivery <- @deliveries do %>
-          <div class="border-2 border-tymeslot-100 rounded-token-2xl p-4 hover:border-turquoise-100 hover:bg-turquoise-50/10 transition-colors">
+          <div class="border-2 border-bookdesk-100 rounded-token-2xl p-4 hover:border-turquoise-100 hover:bg-turquoise-50/10 transition-colors">
             <div class="flex items-start justify-between">
               <div class="flex-1">
                 <div class="flex flex-wrap items-center gap-3 mb-2">
@@ -80,13 +80,13 @@ defmodule TymeslotWeb.Dashboard.Automation.DeliveryComponents do
                       {delivery.response_status}
                     </.pill>
                   <% end %>
-                  <span class="text-token-xs text-tymeslot-500 font-medium">
+                  <span class="text-token-xs text-bookdesk-500 font-medium">
                     {dgettext("dashboard_automation", "Attempt %{count}",
                       count: delivery.attempt_count
                     )}
                   </span>
                 </div>
-                <div class="text-token-sm text-tymeslot-600 font-medium flex items-center gap-1.5">
+                <div class="text-token-sm text-bookdesk-600 font-medium flex items-center gap-1.5">
                   <.icon name="hero-clock" class="w-4 h-4" />
                   {AutomationHelpers.format_datetime(delivery.inserted_at, @time_format)}
                 </div>

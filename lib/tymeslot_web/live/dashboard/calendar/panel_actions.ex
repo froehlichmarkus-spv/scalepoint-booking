@@ -13,7 +13,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelActions do
   @spec edit_actions(map()) :: Phoenix.LiveView.Rendered.t()
   def edit_actions(assigns) do
     ~H"""
-    <div class="flex justify-between gap-2 border-t border-tymeslot-100 pt-3">
+    <div class="flex justify-between gap-2 border-t border-bookdesk-100 pt-3">
       <.action_button
         :if={@movable}
         id="calendar-panel-duplicate"

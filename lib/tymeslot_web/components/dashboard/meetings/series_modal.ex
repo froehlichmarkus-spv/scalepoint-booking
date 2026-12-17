@@ -87,7 +87,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.SeriesModal do
             {dgettext("dashboard_booking_series", "%{amount} paid",
               amount: format_amount(@overview.payment.amount_cents, @overview.payment.currency)
             )}
-            <span class="block text-tymeslot-500">
+            <span class="block text-bookdesk-500">
               {dgettext("dashboard_booking_series", "%{amount} refunded so far",
                 amount:
                   format_amount(
@@ -99,20 +99,20 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.SeriesModal do
           </Containers.detail_line>
         </div>
 
-        <ol class="divide-y-2 divide-tymeslot-50 rounded-token-2xl border-2 border-tymeslot-50">
+        <ol class="divide-y-2 divide-bookdesk-50 rounded-token-2xl border-2 border-bookdesk-50">
           <li
             :for={session <- @overview.sessions}
             id={"series-session-#{session.meeting.id}"}
             class="flex flex-col sm:flex-row sm:items-center gap-3 p-4"
           >
             <div class="flex-1 min-w-0">
-              <p class="text-token-xs font-bold uppercase tracking-wide text-tymeslot-400">
+              <p class="text-token-xs font-bold uppercase tracking-wide text-bookdesk-400">
                 {dgettext("dashboard_booking_series", "Session %{position} of %{count}",
                   position: session.position,
                   count: @overview.series.occurrences_count
                 )}
               </p>
-              <p class="font-semibold text-tymeslot-900">
+              <p class="font-semibold text-bookdesk-900">
                 {Helpers.format_meeting_date(session.meeting, @timezone)}
               </p>
               <p class="text-token-sm text-turquoise-600">
@@ -141,7 +141,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.SeriesModal do
           >
             {dgettext("dashboard_booking_series", "Close")}
           </Buttons.action_button>
-          <p :if={@overview.open_request} class="text-token-sm text-tymeslot-500">
+          <p :if={@overview.open_request} class="text-token-sm text-bookdesk-500">
             {dgettext(
               "dashboard_booking_series",
               "This series is waiting for your answer. Approve or decline it from its card."

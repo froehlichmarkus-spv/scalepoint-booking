@@ -49,7 +49,7 @@ export const ConnectionStatus = {
     this.el.classList.remove("opacity-100", "translate-x-0");
 
     this.getSuppressUntil = () => {
-      const v = window.__tymeslot_suppress_lv_disconnect_until;
+      const v = window.__bookdesk_suppress_lv_disconnect_until;
       return typeof v === "number" ? v : 0;
     };
 
@@ -110,8 +110,8 @@ export const ConnectionStatus = {
       this.hide();
     };
 
-    this.el.addEventListener("tymeslot:lv-disconnected", this.onDisconnected);
-    this.el.addEventListener("tymeslot:lv-connected", this.onConnected);
+    this.el.addEventListener("bookdesk:lv-disconnected", this.onDisconnected);
+    this.el.addEventListener("bookdesk:lv-connected", this.onConnected);
     document.addEventListener("visibilitychange", this.onVisibilityChange);
   },
 
@@ -120,8 +120,8 @@ export const ConnectionStatus = {
     clearTimeout(this.delayedShowTimer);
     clearTimeout(this.hideTimer);
     this.pendingShowOnVisible = false;
-    this.el.removeEventListener("tymeslot:lv-disconnected", this.onDisconnected);
-    this.el.removeEventListener("tymeslot:lv-connected", this.onConnected);
+    this.el.removeEventListener("bookdesk:lv-disconnected", this.onDisconnected);
+    this.el.removeEventListener("bookdesk:lv-connected", this.onConnected);
     document.removeEventListener("visibilitychange", this.onVisibilityChange);
   },
 
@@ -166,6 +166,21 @@ export const AutoScrollToSlots = {
     // hour toggle expanding/collapsing its minutes panel — which mutates the
     // subtree without the loaded date ever changing.
     this.lastSlotsSignature = this.slotsSignature();
+
+    // Optimistic selected state. The click still goes to LiveView; this only
+    // paints the chosen slot before the reply, without an inline handler
+    // (the page's CSP does not allow unsafe-inline).
+    this.onSlotClick = (event) => {
+      const button = event.target.closest(".slot-list__slot");
+      if (!button || !this.el.contains(button)) return;
+      this.el.querySelectorAll(".slot-list__slot--selected").forEach((el) => {
+        el.classList.remove("slot-list__slot--selected");
+        el.setAttribute("aria-pressed", "false");
+      });
+      button.classList.add("slot-list__slot--selected");
+      button.setAttribute("aria-pressed", "true");
+    };
+    this.el.addEventListener("click", this.onSlotClick);
 
     this.handleSlotsUpdate = () => {
       this.manageFocus();
@@ -247,6 +262,7 @@ export const AutoScrollToSlots = {
   },
 
   destroyed() {
+    if (this.onSlotClick) this.el.removeEventListener("click", this.onSlotClick);
     if (this.observer) {
       this.observer.disconnect();
     }
@@ -277,14 +293,23 @@ export const AutoFocus = {
 export const AuthAutoFocus = {
   mounted() {
     this.lastState = this.el.dataset.state;
+    this.syncTitle();
     this.focusTarget();
   },
   updated() {
     const state = this.el.dataset.state;
     if (state !== this.lastState) {
       this.lastState = state;
+      this.syncTitle();
       this.focusTarget();
     }
+  },
+  syncTitle() {
+    const suffix = this.el.dataset.titleSuffix || "";
+    const title = document.querySelector("title");
+    if (title) title.setAttribute("data-suffix", suffix);
+    const name = this.el.dataset.pageTitle || "";
+    if (name) document.title = name + suffix;
   },
   focusTarget() {
     this.el.querySelector('[autofocus]')?.focus();
@@ -365,7 +390,7 @@ export const CopyOnClick = {
   showFeedback(message) {
     // Dispatch a custom event that can be listened to for showing notifications
     // This allows for zero-roundtrip feedback
-    const event = new CustomEvent("tymeslot:clip-copy", {
+    const event = new CustomEvent("bookdesk:clip-copy", {
       detail: { message: message || this.el.dataset.copyFeedback || "Copied to clipboard!" }
     });
     window.dispatchEvent(event);

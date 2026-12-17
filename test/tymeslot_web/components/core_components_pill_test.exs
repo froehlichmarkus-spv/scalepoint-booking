@@ -62,7 +62,7 @@ defmodule TymeslotWeb.Components.CoreComponentsPillTest do
     end
 
     test "defaults to the neutral tone" do
-      assert pill_class(render_pill(%{})) =~ "bg-tymeslot-100 text-tymeslot-600"
+      assert pill_class(render_pill(%{})) =~ "bg-bookdesk-100 text-bookdesk-600"
     end
 
     for {tone, classes} <- [
@@ -76,7 +76,7 @@ defmodule TymeslotWeb.Components.CoreComponentsPillTest do
         class = pill_class(render_pill(%{tone: unquote(tone)}))
 
         assert class =~ unquote(classes)
-        refute class =~ "bg-tymeslot-100"
+        refute class =~ "bg-bookdesk-100"
       end
     end
 

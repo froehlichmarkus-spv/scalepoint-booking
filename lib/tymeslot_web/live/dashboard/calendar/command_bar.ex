@@ -54,7 +54,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.CommandBar do
           phx-submit="calendar:command_query"
           phx-target={@target}
         >
-          <.icon name="hero-magnifying-glass" class="h-5 w-5 shrink-0 text-tymeslot-500" />
+          <.icon name="hero-magnifying-glass" class="h-5 w-5 shrink-0 text-bookdesk-500" />
           <%!-- raw-input: the command bar's combobox, drawn bare inside its own search row and driven by the canvas hook --%>
           <input
             id="calendar-command-input"

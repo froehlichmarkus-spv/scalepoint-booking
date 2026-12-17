@@ -57,10 +57,10 @@ defmodule TymeslotWeb.AdminLive.Components.Layout do
               icon="hero-cog-6-tooth"
               title={dgettext("dashboard_admin", "Admin")}
             />
-            <p class="mt-2 text-base text-tymeslot-600 font-medium">
+            <p class="mt-2 text-base text-bookdesk-600 font-medium">
               {dgettext("dashboard_admin", "Manage this self-hosted Tymeslot install.")}
             </p>
-            <p id="admin-version" class="mt-1 mb-8 text-token-sm text-tymeslot-500 font-medium">
+            <p id="admin-version" class="mt-1 mb-8 text-token-sm text-bookdesk-500 font-medium">
               {dgettext("dashboard_admin", "Version %{version}", version: tymeslot_version())}
             </p>
 
@@ -69,7 +69,7 @@ defmodule TymeslotWeb.AdminLive.Components.Layout do
                  sideways hides tabs on exactly the narrow screens where
                  they are hardest to find. --%>
             <nav
-              class="mb-8 inline-flex flex-wrap p-1 bg-white border-2 border-tymeslot-100 rounded-token-2xl shadow-sm gap-1"
+              class="mb-8 inline-flex flex-wrap p-1 bg-white border-2 border-bookdesk-100 rounded-token-2xl shadow-sm gap-1"
               aria-label={dgettext("dashboard_admin", "Admin sections")}
             >
               <.tab_link
@@ -117,7 +117,7 @@ defmodule TymeslotWeb.AdminLive.Components.Layout do
         "px-4 py-2 rounded-token-xl text-sm font-bold transition-colors",
         if(@active,
           do: "bg-turquoise-700 text-white shadow-md shadow-turquoise-200/40",
-          else: "text-tymeslot-600 hover:bg-tymeslot-50 hover:text-tymeslot-900"
+          else: "text-bookdesk-600 hover:bg-bookdesk-50 hover:text-bookdesk-900"
         )
       ]}
     >

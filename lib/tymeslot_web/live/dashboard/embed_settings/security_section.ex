@@ -14,16 +14,16 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.SecuritySection do
   @spec security_section(map()) :: Phoenix.LiveView.Rendered.t()
   def security_section(assigns) do
     ~H"""
-    <div class="bg-white rounded-token-2xl border-2 border-tymeslot-200 p-8">
+    <div class="bg-white rounded-token-2xl border-2 border-bookdesk-200 p-8">
       <div class="flex items-start justify-between mb-6">
         <div class="flex-1">
           <div class="flex items-center space-x-3 mb-2">
             <.icon name="hero-lock-closed" class="w-6 h-6 text-amber-600" />
-            <h2 class="text-token-lg font-semibold text-tymeslot-900">
+            <h2 class="text-token-lg font-semibold text-bookdesk-900">
               {dgettext("dashboard_embed", "Security & Domain Control")}
             </h2>
           </div>
-          <p class="text-tymeslot-600">
+          <p class="text-bookdesk-600">
             {dgettext("dashboard_embed", "Control which websites can embed your booking page")}
           </p>
         </div>
@@ -119,12 +119,12 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.SecuritySection do
             placeholder="example.com"
             icon="hero-globe-alt"
           />
-          <p class="mt-2 text-token-xs text-tymeslot-600">
+          <p class="mt-2 text-token-xs text-bookdesk-600">
             {raw(
               dgettext(
                 "dashboard_embed",
                 "Enter a domain and press enter to add it. Don't include %{scheme} or paths.",
-                scheme: ~s(<code class="bg-tymeslot-100 px-1 py-0.5 rounded">https://</code>)
+                scheme: ~s(<code class="bg-bookdesk-100 px-1 py-0.5 rounded">https://</code>)
               )
             )}
           </p>
@@ -151,20 +151,20 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.SecuritySection do
           <% end %>
 
           <%!-- Current Status --%>
-          <div class="bg-tymeslot-50 rounded-token-lg p-4 border-2 border-tymeslot-200">
-            <p class="text-token-sm font-semibold text-tymeslot-700 mb-2">
+          <div class="bg-bookdesk-50 rounded-token-lg p-4 border-2 border-bookdesk-200">
+            <p class="text-token-sm font-semibold text-bookdesk-700 mb-2">
               {dgettext("dashboard_embed", "Current Status:")}
             </p>
             <div class="flex items-center space-x-2">
               <%= if @allowed_domains == [] or @allowed_domains == ["none"] do %>
                 <.icon name="hero-x-mark" class="w-5 h-5 text-red-600" />
-                <span class="text-token-sm text-tymeslot-700">
+                <span class="text-token-sm text-bookdesk-700">
                   <strong>{dgettext("dashboard_embed", "Disabled:")}</strong>
                   {dgettext("dashboard_embed", "Embedding is blocked everywhere (default)")}
                 </span>
               <% else %>
                 <.icon name="hero-lock-closed" class="w-5 h-5 text-amber-600" />
-                <span class="text-token-sm text-tymeslot-700">
+                <span class="text-token-sm text-bookdesk-700">
                   <strong>{dgettext("dashboard_embed", "Restricted:")}</strong>
                   {dgettext("dashboard_embed", "Only your whitelisted domains can embed")}
                 </span>

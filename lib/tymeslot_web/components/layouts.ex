@@ -14,6 +14,7 @@ defmodule TymeslotWeb.Layouts do
   use TymeslotWeb.Components.CoreComponents
 
   alias Phoenix.VerifiedRoutes
+  alias Tymeslot.Brands
   alias Tymeslot.Infrastructure.Logging.LogFormat
   alias Tymeslot.Profiles
   alias Tymeslot.Profiles.ProfileSchema
@@ -28,6 +29,26 @@ defmodule TymeslotWeb.Layouts do
   alias TymeslotWeb.Themes.Shared.FontPreload
 
   embed_templates "layouts/*"
+
+  @doc """
+  Document-title suffix. The login page is BookDesk24. Every other page in
+  this layout keeps the suite title.
+  """
+  @spec title_suffix(map()) :: String.t()
+  def title_suffix(assigns) do
+    if login_request?(assigns), do: "BookDesk24", else: Brands.suite_title()
+  end
+
+  defp login_request?(assigns) do
+    path =
+      cond do
+        assigns[:conn] -> assigns.conn.request_path
+        assigns[:uri] -> assigns.uri.path
+        true -> nil
+      end
+
+    path in ["/auth/login", "/login", "/signin", "/sign-in"]
+  end
 
   @doc """
   Gets the canonical URL for use in canonical and meta tags.
@@ -287,7 +308,7 @@ defmodule TymeslotWeb.Layouts do
 
   Events fired before the tracker arrives are buffered by the `window.analytics`
   facade (see `assets/js/analytics.js`) and flushed on the
-  `tymeslot:analytics-ready` event this loader dispatches, so the delay costs no
+  `bookdesk:analytics-ready` event this loader dispatches, so the delay costs no
   page views.
 
   Pass `nonce` (the request's `@csp_nonce`) so the inline loader satisfies CSP.
@@ -393,7 +414,7 @@ defmodule TymeslotWeb.Layouts do
           );
           script.setAttribute("data-before-send", "tymeslotAnalyticsBeforeSend");
           script.addEventListener("load", function () {
-            window.dispatchEvent(new Event("tymeslot:analytics-ready"));
+            window.dispatchEvent(new Event("bookdesk:analytics-ready"));
           });
           document.head.appendChild(script);
         }

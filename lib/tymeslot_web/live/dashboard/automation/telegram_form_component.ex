@@ -300,7 +300,7 @@ defmodule TymeslotWeb.Dashboard.Automation.TelegramFormComponent do
       </:action>
 
       <%= if @deep_link do %>
-        <div class="flex items-center justify-center gap-2 text-token-sm text-tymeslot-500">
+        <div class="flex items-center justify-center gap-2 text-token-sm text-bookdesk-500">
           <.icon
             name="hero-clock"
             class="w-4 h-4 animate-pulse text-turquoise-500"
@@ -311,25 +311,25 @@ defmodule TymeslotWeb.Dashboard.Automation.TelegramFormComponent do
           )}</span>
         </div>
 
-        <div class="mt-6 p-4 rounded-token-xl bg-tymeslot-50 border border-tymeslot-100 text-left max-w-md mx-auto">
-          <p class="text-token-xs font-black text-tymeslot-700 mb-2 uppercase tracking-wide">
+        <div class="mt-6 p-4 rounded-token-xl bg-bookdesk-50 border border-bookdesk-100 text-left max-w-md mx-auto">
+          <p class="text-token-xs font-black text-bookdesk-700 mb-2 uppercase tracking-wide">
             {dgettext(
               "dashboard_automation_chat",
               "Button didn't work? Already started the bot before?"
             )}
           </p>
-          <p class="text-token-xs text-tymeslot-600 mb-3">
+          <p class="text-token-xs text-bookdesk-600 mb-3">
             {dgettext(
               "dashboard_automation_chat",
               "Send this command directly in the Telegram bot chat:"
             )}
           </p>
-          <code class="block text-token-xs font-mono bg-white border border-tymeslot-200 rounded-token-lg px-3 py-2 break-all select-all text-tymeslot-800">
+          <code class="block text-token-xs font-mono bg-white border border-bookdesk-200 rounded-token-lg px-3 py-2 break-all select-all text-bookdesk-800">
             /start {String.split(@deep_link, "start=") |> List.last() |> String.trim_trailing("#")}
           </code>
         </div>
       <% else %>
-        <div class="text-tymeslot-500 font-medium">
+        <div class="text-bookdesk-500 font-medium">
           {dgettext("dashboard_automation_chat", "Setting up connection...")}
         </div>
       <% end %>

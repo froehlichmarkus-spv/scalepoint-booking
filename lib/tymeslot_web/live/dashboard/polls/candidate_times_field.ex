@@ -30,7 +30,7 @@ defmodule TymeslotWeb.Dashboard.Polls.CandidateTimesField do
         <label class="label mb-0">
           {dgettext("dashboard_polls", "Candidate times")}
         </label>
-        <span class="text-token-xs text-tymeslot-500">
+        <span class="text-token-xs text-bookdesk-500">
           <%!-- The noun counts the maximum ("1 of 40 times"), so the
                 plural follows it rather than the times added. --%>
           {dngettext(

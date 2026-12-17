@@ -352,8 +352,8 @@ defmodule TymeslotWeb.SeatControllerTest do
         |> get(~p"/seat/nope-not-a-token/cancel")
         |> html_response(404)
 
-      refute html =~ "This link is no longer valid"
-      assert html =~ ~s(lang="fr")
+      assert html =~ "This link is no longer valid"
+      assert html =~ ~s(lang="en")
     end
   end
 

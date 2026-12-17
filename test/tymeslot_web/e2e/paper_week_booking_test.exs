@@ -297,7 +297,7 @@ defmodule TymeslotWeb.E2E.PaperWeekBookingTest do
       };
       window.paperResize = resize;
       window.addEventListener("message", (event) => {
-        if (event.data && event.data.type === "tymeslot-resize") {
+        if (event.data && event.data.type === "bookdesk-resize") {
           resize.last = event.data.height;
           resize.check();
         }

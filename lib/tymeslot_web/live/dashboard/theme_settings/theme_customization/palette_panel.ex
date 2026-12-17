@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
               do:
                 "bg-turquoise-50 border-turquoise-300 text-turquoise-700 shadow-sm shadow-turquoise-500/10",
               else:
-                "bg-tymeslot-50 border-transparent text-tymeslot-600 hover:bg-tymeslot-100 hover:border-tymeslot-200"
+                "bg-bookdesk-50 border-transparent text-bookdesk-600 hover:bg-bookdesk-100 hover:border-bookdesk-200"
             )
           ]}
         >
@@ -85,7 +85,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
               "group/scheme relative flex flex-col items-center p-4 rounded-token-2xl border-2 transition-all duration-300",
               if(active_scheme_id == scheme_id,
                 do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-                else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+                else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
               )
             ]}
             phx-click="theme:set_option"
@@ -100,7 +100,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
               :if={not tone?(scheme, @group)}
               class={[
                 "flex items-center gap-2 mb-4 p-2 rounded-token-xl group-hover/scheme:scale-110 transition-transform",
-                if(backing, do: "ring-1 ring-tymeslot-100", else: "bg-tymeslot-50/50")
+                if(backing, do: "ring-1 ring-bookdesk-100", else: "bg-bookdesk-50/50")
               ]}
               {backing_style(backing)}
               data-testid="scheme-swatches"
@@ -116,7 +116,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
               "text-token-sm font-black uppercase tracking-widest transition-colors",
               if(active_scheme_id == scheme_id,
                 do: "text-turquoise-700",
-                else: "text-tymeslot-500 group-hover/scheme:text-tymeslot-600"
+                else: "text-bookdesk-500 group-hover/scheme:text-bookdesk-600"
               )
             ]}>
               {scheme_name(scheme)}
@@ -132,7 +132,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
       </div>
 
       <%= if not is_nil(@customization.settings["custom_palette_seed"]) and @palette_picker_open do %>
-        <div class="mt-6 animate-fade-in-up rounded-token-2xl border-2 border-tymeslot-50 bg-tymeslot-50/50 p-4">
+        <div class="mt-6 animate-fade-in-up rounded-token-2xl border-2 border-bookdesk-50 bg-bookdesk-50/50 p-4">
           <.colour_picker_widget
             id="custom-palette-picker"
             target={@myself}
@@ -153,7 +153,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.PalettePanel do
   defp tone_preview(assigns) do
     ~H"""
     <div
-      class="flex w-full h-20 mb-4 rounded-token-xl overflow-hidden ring-1 ring-tymeslot-100 group-hover/scheme:scale-105 transition-transform"
+      class="flex w-full h-20 mb-4 rounded-token-xl overflow-hidden ring-1 ring-bookdesk-100 group-hover/scheme:scale-105 transition-transform"
       data-testid="tone-preview"
       aria-hidden="true"
     >

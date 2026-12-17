@@ -279,11 +279,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelRepeat do
       <p
         :if={@repeat.summary}
         id="calendar-panel-repeat-summary"
-        class="text-token-xs text-tymeslot-500"
+        class="text-token-xs text-bookdesk-500"
       >
         {@repeat.summary}
       </p>
-      <p :if={not @repeat.writable} class="text-token-xs text-tymeslot-500">
+      <p :if={not @repeat.writable} class="text-token-xs text-bookdesk-500">
         {CalendarEditMessages.repeat_refusal(:not_supported)}
       </p>
       <button

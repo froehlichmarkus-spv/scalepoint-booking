@@ -239,7 +239,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.CalendarSurfaceBookingDialogsTest do
         application_fee_cents: 25,
         currency: "eur",
         status: "paid",
-        paid_at: ~U[2026-10-12 09:00:00Z],
+        paid_at: DateTime.add(DateTime.utc_now(:second), -2, :day),
         refunded_amount_cents: 0
       )
 

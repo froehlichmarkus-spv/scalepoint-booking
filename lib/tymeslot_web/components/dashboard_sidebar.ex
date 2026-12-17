@@ -62,11 +62,11 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
           <TymeslotWeb.Components.CoreComponents.Brand.logo mode={:full} img_class="h-12" />
           <button
             type="button"
-            class="dashboard-sidebar-close p-3 rounded-token-xl bg-tymeslot-50 border-2 border-tymeslot-100 hover:bg-red-50 hover:border-red-100 transition-all"
+            class="dashboard-sidebar-close p-3 rounded-token-xl bg-bookdesk-50 border-2 border-bookdesk-100 hover:bg-red-50 hover:border-red-100 transition-all"
             phx-click={dismiss_sidebar_js()}
             aria-label={dgettext("dashboard_common", "Close sidebar")}
           >
-            <.icon name="hero-x-mark" class="w-6 h-6 text-tymeslot-700" />
+            <.icon name="hero-x-mark" class="w-6 h-6 text-bookdesk-700" />
           </button>
         </div>
 
@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
             role="link"
             aria-disabled="true"
             aria-describedby="scheduling-link-disabled-reason"
-            class="shrink-0 flex items-center space-x-3 px-4 py-4 text-sm font-bold rounded-token-2xl bg-tymeslot-100 text-tymeslot-400 cursor-not-allowed opacity-60 border-2 border-tymeslot-200"
+            class="shrink-0 flex items-center space-x-3 px-4 py-4 text-sm font-bold rounded-token-2xl bg-bookdesk-100 text-bookdesk-400 cursor-not-allowed opacity-60 border-2 border-bookdesk-200"
           >
             <.icon name="hero-arrow-top-right-on-square" class="w-5 h-5 shrink-0" />
             <span class="dashboard-nav-label min-w-0 leading-tight whitespace-nowrap">{dgettext(
@@ -112,7 +112,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
               data-copy-feedback={
                 dgettext("dashboard_common", "Scheduling link copied to clipboard!")
               }
-              class="dashboard-nav-link shrink-0 border-2 border-tymeslot-100 hover:border-turquoise-400 hover:translate-x-0 shadow-sm hover:shadow-md group"
+              class="dashboard-nav-link shrink-0 border-2 border-bookdesk-100 hover:border-turquoise-400 hover:translate-x-0 shadow-sm hover:shadow-md group"
               aria-label={dgettext("dashboard_common", "Copy link to clipboard")}
             >
               <.icon name="hero-clipboard" class="w-5 h-5" />
@@ -127,7 +127,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
             type="button"
             aria-disabled="true"
             aria-describedby="scheduling-link-disabled-reason"
-            class="shrink-0 px-4 py-4 rounded-token-2xl bg-tymeslot-100 text-tymeslot-400 border-2 border-tymeslot-200 cursor-not-allowed opacity-60"
+            class="shrink-0 px-4 py-4 rounded-token-2xl bg-bookdesk-100 text-bookdesk-400 border-2 border-bookdesk-200 cursor-not-allowed opacity-60"
             aria-label={dgettext("dashboard_common", "Copy link to clipboard")}
           >
             <.icon name="hero-clipboard" class="w-5 h-5" />
@@ -135,7 +135,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
           <p
             :if={!LinkAccessPolicy.can_link?(@profile, @integration_status)}
             id="scheduling-link-disabled-reason"
-            class="dashboard-nav-label basis-full text-token-xs text-tymeslot-500"
+            class="dashboard-nav-label basis-full text-token-xs text-bookdesk-500"
           >
             {LinkAccessPolicy.disabled_tooltip(@profile, @integration_status)}
           </p>
@@ -148,7 +148,7 @@ defmodule TymeslotWeb.Components.DashboardSidebar do
             id="dashboard-sidebar-rail-toggle"
             type="button"
             phx-click="nav:toggle_rail"
-            class="dashboard-nav-link dashboard-sidebar-rail-toggle hidden lg:flex w-full text-tymeslot-500"
+            class="dashboard-nav-link dashboard-sidebar-rail-toggle hidden lg:flex w-full text-bookdesk-500"
           >
             <.icon
               name={if @rail, do: "hero-chevron-double-right", else: "hero-chevron-double-left"}

@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.DeleteScheduleModal do
         </p>
 
         <%= if @schedule_data.meeting_type_names == [] do %>
-          <p class="text-tymeslot-500">
+          <p class="text-bookdesk-500">
             {dgettext(
               "dashboard_availability",
               "No meeting type uses this schedule. This action cannot be undone."
@@ -72,7 +72,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.DeleteScheduleModal do
           </p>
         <% else %>
           <div class="space-y-2">
-            <p class="text-tymeslot-500">
+            <p class="text-bookdesk-500">
               {dgettext(
                 "dashboard_availability",
                 "These meeting types will fall back to your default schedule:"
@@ -83,7 +83,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.DeleteScheduleModal do
                 {meeting_type_name}
               </li>
             </ul>
-            <p class="text-tymeslot-500">
+            <p class="text-bookdesk-500">
               {dgettext("dashboard_availability", "This action cannot be undone.")}
             </p>
           </div>

@@ -6,7 +6,7 @@ defmodule TymeslotWeb.Components.UI.CheckToggle do
   Unlike the form `<.input type="checkbox">`, this is not bound to a changeset:
   it dispatches a Phoenix event on click, so it suits action toggles such as
   checklist items or "mark as done" affordances. Styling follows the app's
-  checkbox language — a `tymeslot-300` border when empty, a turquoise hover cue,
+  checkbox language — a `bookdesk-300` border when empty, a turquoise hover cue,
   and a success-green fill with a check when set.
   """
   use Phoenix.Component
@@ -63,7 +63,7 @@ defmodule TymeslotWeb.Components.UI.CheckToggle do
   defp state_class(true), do: "bg-green-500 border-green-500 text-white"
 
   defp state_class(false),
-    do: "bg-white border-tymeslot-300 text-transparent hover:border-turquoise-400"
+    do: "bg-white border-bookdesk-300 text-transparent hover:border-turquoise-400"
 
   defp disabled_class(true), do: "opacity-50 cursor-not-allowed"
   defp disabled_class(false), do: "cursor-pointer"

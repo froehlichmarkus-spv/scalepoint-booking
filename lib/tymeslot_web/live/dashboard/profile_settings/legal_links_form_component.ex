@@ -102,7 +102,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.LegalLinksFormComponent do
         phx-target={@myself}
         class="space-y-6"
       >
-        <p class="text-sm text-tymeslot-500 font-bold">
+        <p class="text-sm text-bookdesk-500 font-bold">
           {dgettext(
             "dashboard_profile",
             "Shown in a small footer on your booking pages and on the pages guests open from your emails. Link the pages on your own website."
@@ -143,7 +143,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.LegalLinksFormComponent do
         autocomplete="url"
         phx-debounce="blur"
       />
-      <p :if={@default_in_use?} class="mt-1 text-sm text-tymeslot-500">
+      <p :if={@default_in_use?} class="mt-1 text-sm text-bookdesk-500">
         {dgettext("dashboard_profile", "Instance default in use: %{url}", url: @default)}
       </p>
     </div>

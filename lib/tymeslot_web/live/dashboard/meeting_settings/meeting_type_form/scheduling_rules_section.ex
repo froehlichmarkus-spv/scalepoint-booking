@@ -85,7 +85,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SchedulingRulesS
           class="grid grid-cols-1 gap-4 sm:grid-cols-2"
         >
           <div :for={f <- @fields} class="space-y-1">
-            <label for={"#{@id}-#{f.field}"} class="block text-token-sm font-medium text-tymeslot-700">
+            <label for={"#{@id}-#{f.field}"} class="block text-token-sm font-medium text-bookdesk-700">
               {f.label}
             </label>
             <.input
@@ -102,12 +102,12 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SchedulingRulesS
               phx-debounce="500"
               phx-target={@myself}
             />
-            <p id={"#{@id}-#{f.field}-hint"} class="text-token-xs text-tymeslot-500">
+            <p id={"#{@id}-#{f.field}-hint"} class="text-token-xs text-bookdesk-500">
               {f.inherited}
             </p>
             <p
               :if={f.series_note?}
-              class="text-token-xs text-tymeslot-600"
+              class="text-token-xs text-bookdesk-600"
               data-testid="booking-window-series-note"
             >
               {dgettext(

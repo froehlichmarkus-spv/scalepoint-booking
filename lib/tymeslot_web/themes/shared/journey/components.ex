@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Themes.Shared.Journey.Components do
       tag_name={@tag}
       id={"#{@moment}-heading-#{@moment_state}"}
       tabindex="-1"
-      phx-mounted={@take_focus && JS.focus() |> JS.dispatch("tymeslot:reveal")}
+      phx-mounted={@take_focus && JS.focus() |> JS.dispatch("bookdesk:reveal")}
       {@rest}
     >
       {render_slot(@inner_block)}

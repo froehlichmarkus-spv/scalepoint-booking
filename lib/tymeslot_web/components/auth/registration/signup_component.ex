@@ -31,7 +31,9 @@ defmodule TymeslotWeb.Registration.SignupComponent do
 
     ~H"""
     <.auth_card_layout
-      title={dgettext("auth", "Join Tymeslot")}
+      title={
+        String.replace(dgettext("auth", "Join Tymeslot"), "Tymeslot", Tymeslot.Brands.product_name())
+      }
       subtitle={
         dgettext("auth", "Start scheduling your meetings with ease. Zero friction, total control.")
       }
@@ -106,7 +108,7 @@ defmodule TymeslotWeb.Registration.SignupComponent do
               id="signup-g-recaptcha-response"
               value=""
             />
-            <div class="text-xs text-tymeslot-500 text-center mt-3">
+            <div class="text-xs text-bookdesk-500 text-center mt-3">
               {raw(
                 dgettext(
                   "auth",

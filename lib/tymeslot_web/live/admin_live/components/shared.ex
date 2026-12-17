@@ -15,7 +15,7 @@ defmodule TymeslotWeb.AdminLive.Components.Shared do
     <th
       scope="col"
       class={[
-        "px-6 py-3 text-left text-xs font-black uppercase tracking-wider text-tymeslot-500",
+        "px-6 py-3 text-left text-xs font-black uppercase tracking-wider text-bookdesk-500",
         @class
       ]}
     >

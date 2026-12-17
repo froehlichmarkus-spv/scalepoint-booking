@@ -26,8 +26,8 @@ defmodule TymeslotWeb.EmailLinkConfirmHTML do
           <.icon name={@icon} class="h-9 w-9" />
         </div>
 
-        <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">{@title}</h1>
-        <p class="mt-2 text-token-base text-tymeslot-600">{@body}</p>
+        <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">{@title}</h1>
+        <p class="mt-2 text-token-base text-bookdesk-600">{@body}</p>
 
         <form method="post" action={@action} class="mt-6" novalidate>
           <input type="hidden" name="_csrf_token" value={get_csrf_token()} />

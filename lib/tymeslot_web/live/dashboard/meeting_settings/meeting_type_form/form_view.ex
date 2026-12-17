@@ -118,9 +118,9 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FormView do
           <p
             :if={!@is_edit}
             id={@create_hint_id}
-            class="flex items-center gap-1.5 px-2 text-token-sm text-tymeslot-500"
+            class="flex items-center gap-1.5 px-2 text-token-sm text-bookdesk-500"
           >
-            <.icon name="hero-information-circle-mini" class="w-4 h-4 shrink-0 text-tymeslot-400" />
+            <.icon name="hero-information-circle-mini" class="w-4 h-4 shrink-0 text-bookdesk-400" />
             {dgettext("dashboard_meeting_form", "Create the meeting type to set up the rest.")}
           </p>
         </div>

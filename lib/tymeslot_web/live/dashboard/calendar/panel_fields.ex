@@ -129,7 +129,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelFields do
         <:option value="busy" label={dgettext("dashboard_calendar_editing", "Busy")} />
         <:option value="free" label={dgettext("dashboard_calendar_editing", "Free")} />
       </.segmented_control>
-      <p class="mt-1 text-token-xs text-tymeslot-500">
+      <p class="mt-1 text-token-xs text-bookdesk-500">
         {if @free,
           do: dgettext("dashboard_calendar_editing", "Guests can book this time"),
           else: dgettext("dashboard_calendar_editing", "Guests can't book this time")}
@@ -173,7 +173,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelFields do
             end
         }
       />
-      <p :if={@reminders == [] and @disabled} class="text-token-sm text-tymeslot-500">
+      <p :if={@reminders == [] and @disabled} class="text-token-sm text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "None")}
       </p>
       <form

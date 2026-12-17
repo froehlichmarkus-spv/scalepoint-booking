@@ -110,8 +110,8 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
   end
 
   @subsection_sizes %{
-    md: %{title: "text-token-base text-tymeslot-800", icon: "h-5 w-5"},
-    lg: %{title: "text-token-lg text-tymeslot-900", icon: "h-6 w-6"}
+    md: %{title: "text-token-base text-bookdesk-800", icon: "h-5 w-5"},
+    lg: %{title: "text-token-lg text-bookdesk-900", icon: "h-6 w-6"}
   }
 
   @doc """
@@ -160,7 +160,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
           </.dynamic_tag>
           {render_slot(@title_suffix)}
         </div>
-        <p :if={@description} class="mt-1 text-token-sm text-tymeslot-600">{@description}</p>
+        <p :if={@description} class="mt-1 text-token-sm text-bookdesk-600">{@description}</p>
       </div>
       <div :if={@actions != []} class="flex shrink-0 flex-wrap items-center gap-2">
         {render_slot(@actions)}
@@ -198,7 +198,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
     ~H"""
     <div class={["meeting-details-card", @class]}>
       <%= if @title do %>
-        <h2 class="mb-4 text-token-lg font-semibold text-tymeslot-900">{@title}</h2>
+        <h2 class="mb-4 text-token-lg font-semibold text-bookdesk-900">{@title}</h2>
       <% end %>
       {render_slot(@inner_block)}
     </div>
@@ -241,14 +241,14 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
   end
 
   @section_levels %{
-    1 => %{title: "dashboard-title text-tymeslot-900", icon: "h-6 w-6 sm:h-8 sm:w-8", tile?: true},
-    2 => %{title: "text-token-lg font-semibold text-tymeslot-900", icon: "h-6 w-6", tile?: false},
+    1 => %{title: "dashboard-title text-bookdesk-900", icon: "h-6 w-6 sm:h-8 sm:w-8", tile?: true},
+    2 => %{title: "text-token-lg font-semibold text-bookdesk-900", icon: "h-6 w-6", tile?: false},
     3 => %{
-      title: "text-token-base font-semibold text-tymeslot-800",
+      title: "text-token-base font-semibold text-bookdesk-800",
       icon: "h-5 w-5",
       tile?: false
     },
-    4 => %{title: "text-token-sm font-semibold text-tymeslot-800", icon: "h-4 w-4", tile?: false}
+    4 => %{title: "text-token-sm font-semibold text-bookdesk-800", icon: "h-4 w-4", tile?: false}
   }
 
   @doc """
@@ -291,7 +291,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
       <div class={["flex min-w-0 items-center", if(@look.tile?, do: "gap-3 sm:gap-4", else: "gap-2")]}>
         <div
           :if={@icon && @look.tile?}
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-token-xl border border-tymeslot-100 bg-white shadow-sm sm:h-14 sm:w-14 sm:rounded-token-2xl"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-token-xl border border-bookdesk-100 bg-white shadow-sm sm:h-14 sm:w-14 sm:rounded-token-2xl"
         >
           <.section_icon icon={@icon} class={"text-turquoise-600 #{@look.icon}"} />
         </div>
@@ -380,11 +380,11 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
       <div class="min-w-0">
         <p
           :if={@label}
-          class="text-token-xs font-black text-tymeslot-400 uppercase tracking-widest mb-0.5"
+          class="text-token-xs font-black text-bookdesk-400 uppercase tracking-widest mb-0.5"
         >
           {@label}
         </p>
-        <div class="text-tymeslot-700 font-bold break-words">{render_slot(@inner_block)}</div>
+        <div class="text-bookdesk-700 font-bold break-words">{render_slot(@inner_block)}</div>
       </div>
     </div>
     """
@@ -393,9 +393,9 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
   def detail_line(%{variant: :compact} = assigns) do
     ~H"""
     <div class={["flex items-start gap-3", @class]} {@rest}>
-      <Icons.icon name={@icon} class="w-4 h-4 text-tymeslot-400 mt-0.5 shrink-0" />
+      <Icons.icon name={@icon} class="w-4 h-4 text-bookdesk-400 mt-0.5 shrink-0" />
       <div class="min-w-0 flex-1">
-        <p :if={@label} class="text-token-xs font-medium text-tymeslot-400 mb-1.5">{@label}</p>
+        <p :if={@label} class="text-token-xs font-medium text-bookdesk-400 mb-1.5">{@label}</p>
         {render_slot(@inner_block)}
       </div>
     </div>
@@ -407,10 +407,10 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
     <div class={["flex items-start gap-3", @class]} {@rest}>
       <Icons.icon name={@icon} class="w-5 h-5 text-turquoise-500 shrink-0 mt-0.5" />
       <div class="min-w-0 flex-1">
-        <p :if={@label} class="text-token-xs font-black uppercase tracking-widest text-tymeslot-400">
+        <p :if={@label} class="text-token-xs font-black uppercase tracking-widest text-bookdesk-400">
           {@label}
         </p>
-        <div class="mt-0.5 text-tymeslot-800 font-bold break-words">{render_slot(@inner_block)}</div>
+        <div class="mt-0.5 text-bookdesk-800 font-bold break-words">{render_slot(@inner_block)}</div>
       </div>
     </div>
     """
@@ -431,7 +431,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Containers do
         :warning -> "bg-amber-50 border-amber-200 text-amber-800"
         :error -> "bg-red-50 border-red-200 text-red-800"
         :info -> "bg-blue-50 border-blue-200 text-blue-800"
-        _other -> "bg-tymeslot-50 border-tymeslot-200 text-tymeslot-800"
+        _other -> "bg-bookdesk-50 border-bookdesk-200 text-bookdesk-800"
       end
 
     assigns = assign(assigns, :classes, classes)

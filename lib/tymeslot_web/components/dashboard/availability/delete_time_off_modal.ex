@@ -38,7 +38,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.DeleteTimeOffModal do
             range: Map.get(@period_data, :summary, "")
           )}
         </p>
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext(
             "dashboard_availability_time_off",
             "Those days become bookable again straight away."

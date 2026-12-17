@@ -182,7 +182,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.JitsiConfig do
       <p
         :if={@stored_credentials and not @removing}
         id={"#{@id_prefix}_client_secret_keep"}
-        class="mt-2 text-token-xs text-tymeslot-500"
+        class="mt-2 text-token-xs text-bookdesk-500"
       >
         {dgettext("dashboard_video", "Leave blank to keep the current secret.")}
       </p>
@@ -190,7 +190,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.JitsiConfig do
 
     <p
       id={"#{@id_prefix}_credentials_help"}
-      class="md:col-span-2 -mt-1 text-token-xs text-tymeslot-500"
+      class="md:col-span-2 -mt-1 text-token-xs text-bookdesk-500"
     >
       {dgettext(
         "dashboard_video",
@@ -201,7 +201,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.JitsiConfig do
     <label
       :if={@stored_credentials}
       for={"#{@id_prefix}_remove_token_authentication"}
-      class="md:col-span-2 flex items-start gap-3 p-4 rounded-token-xl border-2 border-tymeslot-100 hover:border-turquoise-200 cursor-pointer transition-colors"
+      class="md:col-span-2 flex items-start gap-3 p-4 rounded-token-xl border-2 border-bookdesk-100 hover:border-turquoise-200 cursor-pointer transition-colors"
     >
       <.input
         type="checkbox"
@@ -210,10 +210,10 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.JitsiConfig do
         value={Map.get(@form_values, "remove_token_authentication", "false")}
       />
       <div class="flex-1">
-        <div class="font-bold text-tymeslot-900">
+        <div class="font-bold text-bookdesk-900">
           {dgettext("dashboard_video", "Remove token authentication")}
         </div>
-        <div class="text-token-sm text-tymeslot-600 font-medium">
+        <div class="text-token-sm text-bookdesk-600 font-medium">
           {dgettext(
             "dashboard_video",
             "Deletes the stored App ID and App secret. Links then open the room without a token, which only works on a server that lets anyone in."

@@ -46,7 +46,7 @@ defmodule TymeslotWeb.Dashboard.Automation.StatusPillsTest do
     for {name, overrides, label, tone, pulses?} <- [
           {"pending OAuth", [channel_id: nil], "Channel needed", "bg-amber-100", true},
           {"active", [], "Active", "bg-green-100", false},
-          {"paused", [is_active: false], "Paused", "bg-tymeslot-100", false},
+          {"paused", [is_active: false], "Paused", "bg-bookdesk-100", false},
           {"auto-disabled", [disabled: true], "Disabled", "bg-red-100", false}
         ] do
       test "shows a #{name} integration as #{label}" do
@@ -71,7 +71,7 @@ defmodule TymeslotWeb.Dashboard.Automation.StatusPillsTest do
     for {status, label, tone, pulses?} <- [
           {:pending_link, "Awaiting connection", "bg-amber-100", true},
           {:active, "Connected", "bg-green-100", false},
-          {:paused, "Paused", "bg-tymeslot-100", false},
+          {:paused, "Paused", "bg-bookdesk-100", false},
           {:auto_disabled, "Disabled", "bg-red-100", false}
         ] do
       test "shows a #{status} integration as #{label}" do

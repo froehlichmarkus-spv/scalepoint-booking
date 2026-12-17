@@ -35,7 +35,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CoverPanel do
     >
       <div class="space-y-10">
         <div>
-          <p class="text-token-sm font-black text-tymeslot-400 uppercase tracking-widest mb-6">
+          <p class="text-token-sm font-black text-bookdesk-400 uppercase tracking-widest mb-6">
             {dgettext("dashboard_appearance", "Choose from our collection")}
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -47,7 +47,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CoverPanel do
                 if(selected?(@current, id),
                   do: "border-turquoise-400 shadow-2xl shadow-turquoise-500/20 scale-[1.02]",
                   else:
-                    "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-tymeslot-200/50"
+                    "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-bookdesk-200/50"
                 )
               ]}
               phx-click="theme:set_option"
@@ -74,7 +74,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CoverPanel do
                 "p-5 text-left transition-colors",
                 if(selected?(@current, id), do: "bg-turquoise-50", else: "bg-white")
               ]}>
-                <p class="text-token-base font-black text-tymeslot-900 tracking-tight">
+                <p class="text-token-base font-black text-bookdesk-900 tracking-tight">
                   {cover.name}
                 </p>
               </div>
@@ -84,16 +84,16 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CoverPanel do
 
         <div class="relative py-4">
           <div class="absolute inset-0 flex items-center" aria-hidden="true">
-            <div class="w-full border-t-2 border-tymeslot-100"></div>
+            <div class="w-full border-t-2 border-bookdesk-100"></div>
           </div>
           <div class="relative flex justify-center text-token-sm font-black uppercase tracking-[0.2em]">
-            <span class="px-6 bg-white text-tymeslot-400">
+            <span class="px-6 bg-white text-bookdesk-400">
               {dgettext("dashboard_appearance", "Or upload your own")}
             </span>
           </div>
         </div>
 
-        <div class="bg-tymeslot-50 p-8 rounded-token-4xl border-2 border-tymeslot-100 border-dashed">
+        <div class="bg-bookdesk-50 p-8 rounded-token-4xl border-2 border-bookdesk-100 border-dashed">
           <.image_upload
             id="theme-cover-form"
             field={:cover_path}

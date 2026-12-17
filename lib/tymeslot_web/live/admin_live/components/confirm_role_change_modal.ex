@@ -25,23 +25,23 @@ defmodule TymeslotWeb.AdminLive.Components.ConfirmRoleChangeModal do
     >
       <:header>{header_label(@action, @self?)}</:header>
 
-      <p :if={@action == :promote} class="text-base text-tymeslot-700 font-medium leading-relaxed">
+      <p :if={@action == :promote} class="text-base text-bookdesk-700 font-medium leading-relaxed">
         {dgettext("dashboard_admin_users", "Promote %{email} to admin?", email: @user.email)}
       </p>
       <p
         :if={@action == :demote and @self?}
-        class="text-base text-tymeslot-700 font-medium leading-relaxed"
+        class="text-base text-bookdesk-700 font-medium leading-relaxed"
       >
         {dgettext("dashboard_admin_users", "Demote yourself from admin?")}
       </p>
       <p
         :if={@action == :demote and not @self?}
-        class="text-base text-tymeslot-700 font-medium leading-relaxed"
+        class="text-base text-bookdesk-700 font-medium leading-relaxed"
       >
         {dgettext("dashboard_admin_users", "Demote %{email} from admin?", email: @user.email)}
       </p>
 
-      <p :if={@action == :promote} class="mt-3 text-sm text-tymeslot-500">
+      <p :if={@action == :promote} class="mt-3 text-sm text-bookdesk-500">
         {dgettext(
           "dashboard_admin_users",
           "They will gain access to admin settings and user management."

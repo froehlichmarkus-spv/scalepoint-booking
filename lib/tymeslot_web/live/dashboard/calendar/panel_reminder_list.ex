@@ -33,7 +33,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelReminderList do
       <li
         :for={{reminder, index} <- Enum.with_index(@reminders)}
         class={[
-          "inline-flex max-w-full items-center gap-1 rounded-token-full bg-tymeslot-100 py-0.5 pl-2.5 text-token-sm text-tymeslot-800",
+          "inline-flex max-w-full items-center gap-1 rounded-token-full bg-bookdesk-100 py-0.5 pl-2.5 text-token-sm text-bookdesk-800",
           if(@remove, do: "pr-1", else: "pr-2.5")
         ]}
       >
@@ -47,7 +47,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelReminderList do
               label: RemindersEditor.reminder_label(reminder)
             )
           }
-          class="shrink-0 rounded-token-full p-0.5 text-tymeslot-500 hover:bg-tymeslot-200 hover:text-tymeslot-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 max-sm:min-h-11 max-sm:min-w-11"
+          class="shrink-0 rounded-token-full p-0.5 text-bookdesk-500 hover:bg-bookdesk-200 hover:text-bookdesk-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 max-sm:min-h-11 max-sm:min-w-11"
         >
           <.icon name="hero-x-mark-micro" class="h-4 w-4" />
         </button>

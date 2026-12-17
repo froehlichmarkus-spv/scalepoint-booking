@@ -156,9 +156,9 @@ defmodule TymeslotWeb.Dashboard.Automation.WebhookFormComponent do
             </div>
 
             <div :if={@mode == :edit} class="space-y-2">
-              <label class="block text-token-sm font-black text-tymeslot-900">
+              <label class="block text-token-sm font-black text-bookdesk-900">
                 {dgettext("dashboard_automation", "Security Token")}
-                <span class="text-tymeslot-500 font-medium">
+                <span class="text-bookdesk-500 font-medium">
                   - {dgettext(
                     "dashboard_automation",
                     "Use this in your n8n/Zapier header verification"
@@ -195,12 +195,12 @@ defmodule TymeslotWeb.Dashboard.Automation.WebhookFormComponent do
                   {dgettext("dashboard_automation", "Regenerate")}
                 </.action_button>
               </div>
-              <p class="text-token-xs text-tymeslot-500 font-medium">
+              <p class="text-token-xs text-bookdesk-500 font-medium">
                 {raw(
                   dgettext(
                     "dashboard_automation",
                     "This token is automatically sent in the %{header} header.",
-                    header: ~s(<code class="bg-tymeslot-100 px-1 rounded">X-BookDesk24-Token</code>)
+                    header: ~s(<code class="bg-bookdesk-100 px-1 rounded">X-BookDesk24-Token</code>)
                   )
                 )}
               </p>
@@ -225,7 +225,7 @@ defmodule TymeslotWeb.Dashboard.Automation.WebhookFormComponent do
         <p
           :if={!@can_submit}
           id="webhook-submit-hint"
-          class="pt-4 text-right text-token-xs text-tymeslot-500"
+          class="pt-4 text-right text-token-xs text-bookdesk-500"
         >
           {get_disabled_reason(assigns)}
         </p>

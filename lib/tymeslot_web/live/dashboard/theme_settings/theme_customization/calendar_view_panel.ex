@@ -17,10 +17,10 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CalendarViewPan
     ~H"""
     <div class="card-glass" data-testid="calendar-view-panel">
       <div class="mb-8">
-        <h3 class="text-token-xl font-black text-tymeslot-900 tracking-tight">
+        <h3 class="text-token-xl font-black text-bookdesk-900 tracking-tight">
           {dgettext("dashboard_appearance", "Calendar View")}
         </h3>
-        <p class="text-token-sm text-tymeslot-500 font-bold mt-1">
+        <p class="text-token-sm text-bookdesk-500 font-bold mt-1">
           {dgettext(
             "dashboard_appearance",
             "Pick a day from a month, or see a whole week of free times at once."
@@ -36,7 +36,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CalendarViewPan
             "flex flex-col items-center gap-3 p-5 rounded-token-2xl border-2 transition-all duration-300",
             if(@choice == view,
               do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -48,11 +48,11 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CalendarViewPan
         >
           <.icon
             name={view_icon(view)}
-            class={"w-6 h-6 #{if @choice == view, do: "text-turquoise-600", else: "text-tymeslot-400"}"}
+            class={"w-6 h-6 #{if @choice == view, do: "text-turquoise-600", else: "text-bookdesk-400"}"}
           />
           <span class={[
             "text-token-sm font-black uppercase tracking-widest",
-            if(@choice == view, do: "text-turquoise-700", else: "text-tymeslot-500")
+            if(@choice == view, do: "text-turquoise-700", else: "text-bookdesk-500")
           ]}>
             {label(view)}
           </span>

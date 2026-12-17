@@ -249,7 +249,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelTiming do
     ~H"""
     <div class="space-y-3">
       <div class="flex items-center justify-between gap-3">
-        <span class="text-token-sm font-medium text-tymeslot-700" aria-hidden="true">
+        <span class="text-token-sm font-medium text-bookdesk-700" aria-hidden="true">
           {dgettext("dashboard_calendar_editing", "All day")}
         </span>
         <StatusSwitch.status_switch
@@ -308,7 +308,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelTiming do
       <p
         :if={@disabled && @reason}
         id="calendar-panel-timing-locked"
-        class="flex items-start gap-1.5 text-token-sm text-tymeslot-500"
+        class="flex items-start gap-1.5 text-token-sm text-bookdesk-500"
       >
         <.icon name="hero-lock-closed-micro" class="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <span>{@reason}</span>

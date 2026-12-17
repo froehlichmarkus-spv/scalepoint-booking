@@ -28,7 +28,7 @@ defmodule TymeslotWeb.Themes.Folio.OnboardingPreview do
   @spec thumbnail(map()) :: Phoenix.LiveView.Rendered.t()
   def thumbnail(assigns) do
     ~H"""
-    <div class="aspect-[4/3] w-full rounded-token-lg bg-tymeslot-50 p-2 overflow-hidden">
+    <div class="aspect-[4/3] w-full rounded-token-lg bg-bookdesk-50 p-2 overflow-hidden">
       <div class="h-full w-full rounded-token-md bg-white overflow-hidden flex flex-col">
         <span
           class="h-1/3 w-full"
@@ -40,8 +40,8 @@ defmodule TymeslotWeb.Themes.Folio.OnboardingPreview do
             class="-mt-2 w-4 h-4 rounded-full border-2 border-white"
             style={"background: #{@primary};"}
           />
-          <span class="h-1.5 w-1/2 rounded-full bg-tymeslot-300" />
-          <span :for={_card <- 1..2} class="h-2 w-full rounded-token-sm border border-tymeslot-200" />
+          <span class="h-1.5 w-1/2 rounded-full bg-bookdesk-300" />
+          <span :for={_card <- 1..2} class="h-2 w-full rounded-token-sm border border-bookdesk-200" />
         </div>
       </div>
     </div>

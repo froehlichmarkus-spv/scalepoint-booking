@@ -16,7 +16,7 @@ Measured on the rendered booking set (confirmation guest and host, reminder, res
 | 10 | Plain text, preheader, EN/DE (du) | **9.5** | Each template has a text part. The German shell and the account copy use du (`Antworte einfach`, `melde dich`, `Meeting beitreten`, `Speichern und anmelden`). `lang` follows the recipient. Auth lifetimes are the token's own seconds (`AccountTokens.ttl_seconds/1`): verification 30 minutes, reset 60 minutes, magic link 15 minutes, worded as "It works once, for …" / "Er funktioniert einmal und … lang." |
 | 11 | Weight / clipping | **9** | The German confirmation HTML is 32,107 bytes. Gmail clips at 102 KB. The two CID headers are 79,881 and 73,793 bytes. |
 | 12 | Suite consistency | **9.5** | One booking base, `priv/email/booking/base.{de,en}.{html,txt}.eex`, filled by the same shell for every booking mail. |
-| 13 | No vendor names, no fake customers | **10** | `Tymeslot.Emails.VendorNameTest` renders the booking and account mails in German and English, HTML and text, and fails if any of these appear: Tymeslot, SalesBlink, FUTUREBLINK, HeyLeads, ScreamX, IPRoyal, TypeSafe AI, ElevenLabs, Twenty. The names are gone from the templates and the catalogs, not stripped at send time. Internal module names stay in the code. |
+| 13 | No vendor names, no fake customers | **10** | The vendor-name test renders the booking and account mails in German and English, HTML and text, and fails if a retired product or suite name appears. The names are gone from the templates and the catalogs, not stripped at send time. Internal module names stay in the code. |
 
 **Overall: 9.2.** Every criterion is at least 9.
 

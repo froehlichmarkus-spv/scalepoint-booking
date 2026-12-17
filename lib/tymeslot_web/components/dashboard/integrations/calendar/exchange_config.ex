@@ -98,7 +98,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.ExchangeConfig 
     >
       <input type="hidden" name="integration[provider]" value="exchange" />
 
-      <p class="text-sm text-tymeslot-500">
+      <p class="text-sm text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_providers",
           "Enter your EWS endpoint and credentials to discover the mailbox's calendars."
@@ -169,14 +169,14 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.ExchangeConfig 
         />
       </div>
 
-      <p class="text-token-sm text-tymeslot-500">
+      <p class="text-token-sm text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_providers",
           "The mailbox address is the one your busy time is read from. It is often the same as your username, but on a server you sign in to with a domain login it is not."
         )}
       </p>
 
-      <div class="flex items-start gap-3 rounded-token-md bg-tymeslot-50 p-4">
+      <div class="flex items-start gap-3 rounded-token-md bg-bookdesk-50 p-4">
         <.input
           type="checkbox"
           id="exchange_verify_ssl"
@@ -184,10 +184,10 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.ExchangeConfig 
           value={Map.get(@form_values, "verify_ssl", "true")}
         />
         <label for="exchange_verify_ssl" class="cursor-pointer">
-          <span class="block font-semibold text-tymeslot-800 text-token-sm">
+          <span class="block font-semibold text-bookdesk-800 text-token-sm">
             {dgettext("dashboard_calendar_providers", "Verify the server's TLS certificate")}
           </span>
-          <span class="block text-token-sm text-tymeslot-500">
+          <span class="block text-token-sm text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_providers",
               "Leave this on unless your server presents a self-signed certificate. Turning it off means the connection can no longer prove which server it reached."
@@ -267,7 +267,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.ExchangeConfig 
 
         <div class="brand-card">
           <%= if @discovered_calendars == [] do %>
-            <p class="text-sm text-tymeslot-500">
+            <p class="text-sm text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_providers",
                 "No calendars were discovered. Double-check your credentials or try again."
@@ -289,7 +289,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.ExchangeConfig 
                 for={"exchange-calendar-#{@id}-#{checkbox_id(calendar.id)}"}
                 class="flex-1 cursor-pointer"
               >
-                <div class="font-semibold text-tymeslot-800">
+                <div class="font-semibold text-bookdesk-800">
                   {calendar.name || dgettext("dashboard_calendar_providers", "Unnamed Calendar")}
                 </div>
               </label>

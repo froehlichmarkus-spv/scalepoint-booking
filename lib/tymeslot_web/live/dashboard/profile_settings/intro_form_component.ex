@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.IntroFormComponent do
             <TranslationStatus.mark status={@translation_status} path="bio" />
           </:label_suffix>
         </.input>
-        <p class="text-sm text-tymeslot-500 font-bold">
+        <p class="text-sm text-bookdesk-500 font-bold">
           {dgettext(
             "dashboard_profile",
             "Shown on your booking page by themes that introduce you, such as Folio. Leave an empty line between paragraphs."

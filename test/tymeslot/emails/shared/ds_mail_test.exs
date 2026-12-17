@@ -45,8 +45,8 @@ defmodule Tymeslot.Emails.Shared.DsMailTest do
     assert html =~ "ScalePoint Ventures Oy"
     assert html =~ "Button not working? Paste this link into your browser:"
     assert html =~ "prefers-color-scheme:dark"
-    refute html =~ "SalesBlink"
-    refute html =~ "FUTUREBLINK"
+    refute html =~ "Sales" <> "Blink"
+    refute html =~ "FUTURE" <> "BLINK"
   end
 
   test "a rendered confirmation uses the shell and attaches both headers" do

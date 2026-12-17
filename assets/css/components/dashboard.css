@@ -100,17 +100,17 @@
 
 /* Dashboard Sidebar */
 .dashboard-sidebar {
-  @apply bg-white border-r-2 border-tymeslot-50 transition-glass;
+  @apply bg-white border-r-2 border-bookdesk-50 transition-glass;
   position: relative;
 }
 
 .dashboard-nav-section-title {
-  @apply px-4 text-token-xs font-black text-tymeslot-500 uppercase tracking-widest mb-1 flex items-center;
+  @apply px-4 text-token-xs font-black text-bookdesk-500 uppercase tracking-widest mb-1 flex items-center;
 }
 
 .dashboard-nav-section-title::after {
   content: '';
-  @apply flex-1 h-[1px] bg-tymeslot-100 ml-3 opacity-50;
+  @apply flex-1 h-[1px] bg-bookdesk-100 ml-3 opacity-50;
 }
 
 /* Dashboard navigation links. These rules sit in the components layer,
@@ -120,7 +120,7 @@
 @layer components {
   /* Dashboard Navigation Links */
   .dashboard-nav-link {
-    @apply text-tymeslot-600 font-bold transition-glass flex items-center space-x-3 px-4 py-2 text-sm rounded-token-xl;
+    @apply text-bookdesk-600 font-bold transition-glass flex items-center space-x-3 px-4 py-2 text-sm rounded-token-xl;
     @apply hover:text-turquoise-600 hover:bg-turquoise-50/50 hover:translate-x-1;
     /* The anchor for the notification badge and the active shimmer. */
     position: relative;
@@ -344,7 +344,7 @@
 .glass-selector {
   @apply flex-1 p-4 rounded-token-2xl border-2 transition-glass box-border h-16
          hover:scale-[1.02] hover:shadow-md flex items-center justify-center cursor-pointer;
-  @apply bg-tymeslot-50 border-tymeslot-200 text-tymeslot-600;
+  @apply bg-bookdesk-50 border-bookdesk-200 text-bookdesk-600;
 }
 
 .glass-selector:hover {

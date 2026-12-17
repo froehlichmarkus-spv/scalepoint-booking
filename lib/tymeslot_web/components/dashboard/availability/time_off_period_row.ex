@@ -33,15 +33,15 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.TimeOffPeriodRow do
       id={row_id(@period, @past)}
       phx-remove={@past && row_removal()}
       class={[
-        "flex flex-wrap items-center justify-between gap-3 rounded-token-xl border border-tymeslot-100 px-4 py-3",
-        if(@past, do: "bg-white", else: "bg-tymeslot-50")
+        "flex flex-wrap items-center justify-between gap-3 rounded-token-xl border border-bookdesk-100 px-4 py-3",
+        if(@past, do: "bg-white", else: "bg-bookdesk-50")
       ]}
     >
       <div class="min-w-0" data-strike>
-        <p class={["font-bold", if(@past, do: "text-tymeslot-500", else: "text-tymeslot-700")]}>
+        <p class={["font-bold", if(@past, do: "text-bookdesk-500", else: "text-bookdesk-700")]}>
           {range_summary(@period, @time_format)}
         </p>
-        <p :if={@period.label} class="text-token-sm text-tymeslot-500 font-medium truncate">
+        <p :if={@period.label} class="text-token-sm text-bookdesk-500 font-medium truncate">
           {@period.label}
         </p>
       </div>
@@ -79,7 +79,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.TimeOffPeriodRow do
   defp remove_past(period, myself) do
     row = "#" <> row_id(period, true)
 
-    "line-through decoration-2 decoration-tymeslot-400"
+    "line-through decoration-2 decoration-bookdesk-400"
     |> JS.add_class(to: "#{row} [data-strike]")
     |> JS.add_class("pointer-events-none", to: row)
     |> JS.push("delete_past_time_off", value: %{id: period.id}, target: myself)

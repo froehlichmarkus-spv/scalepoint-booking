@@ -202,7 +202,7 @@ defmodule TymeslotWeb.Dashboard.Locations.LocationsComponent do
             {dgettext("dashboard_meeting_types", "Add location")}
           </.action_button>
         </:actions>
-        <p class="text-tymeslot-600">
+        <p class="text-bookdesk-600">
           {dgettext(
             "dashboard_meeting_types",
             "Save the places you meet people once, then offer them on any in-person meeting type."

@@ -17,8 +17,8 @@ defmodule TymeslotWeb.AccountLive.DangerZone do
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
           <h3 class="text-lg font-medium text-red-700">{dgettext("account", "Delete account")}</h3>
-          <p class="text-sm text-tymeslot-600 mt-1">{description(@grace_days)}</p>
-          <p class="text-sm text-tymeslot-600 mt-1">
+          <p class="text-sm text-bookdesk-600 mt-1">{description(@grace_days)}</p>
+          <p class="text-sm text-bookdesk-600 mt-1">
             {dgettext(
               "account",
               "Upcoming bookings are deleted from Tymeslot and your guests are not notified."

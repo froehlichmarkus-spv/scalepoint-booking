@@ -197,7 +197,7 @@ describe('embedded context detection', () => {
 
     expect(window.parent.postMessage).toHaveBeenCalledTimes(1)
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      { type: 'tymeslot-stage-ready' },
+      { type: 'bookdesk-stage-ready' },
       window.location.origin
     )
 
@@ -237,7 +237,7 @@ describe('continuous resize protocol', () => {
 
     // Consistent measurement from the first pass — no generous-scrollHeight lurch.
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      { type: 'tymeslot-resize', height: 500, isFirstTime: true },
+      { type: 'bookdesk-resize', height: 500, isFirstTime: true },
       'https://embedder.com'
     )
   })
@@ -254,7 +254,7 @@ describe('continuous resize protocol', () => {
 
     expect(window.parent.postMessage).toHaveBeenCalledTimes(1)
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      { type: 'tymeslot-resize', height: 630, isFirstTime: true },
+      { type: 'bookdesk-resize', height: 630, isFirstTime: true },
       'https://embedder.com'
     )
   })
@@ -299,7 +299,7 @@ describe('continuous resize protocol', () => {
 
     expect(window.parent.postMessage).toHaveBeenCalledTimes(2)
     expect(window.parent.postMessage).toHaveBeenLastCalledWith(
-      { type: 'tymeslot-resize', height: 900, isFirstTime: false },
+      { type: 'bookdesk-resize', height: 900, isFirstTime: false },
       'https://embedder.com'
     )
   })
@@ -329,7 +329,7 @@ describe('continuous resize protocol', () => {
     handle.advance()
     expect(window.parent.postMessage).toHaveBeenCalledTimes(2)
     expect(window.parent.postMessage).toHaveBeenLastCalledWith(
-      { type: 'tymeslot-resize', height: 400, isFirstTime: false },
+      { type: 'bookdesk-resize', height: 400, isFirstTime: false },
       'https://embedder.com'
     )
   })
@@ -391,7 +391,7 @@ describe('continuous resize protocol', () => {
     document.dispatchEvent(new Event('visibilitychange'))
 
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      { type: 'tymeslot-resize', height: 600, isFirstTime: true },
+      { type: 'bookdesk-resize', height: 600, isFirstTime: true },
       'https://embedder.com'
     )
   })
@@ -420,7 +420,7 @@ describe('continuous resize protocol', () => {
     // Initial script run posts height 601
     expect(window.parent.postMessage).toHaveBeenCalledTimes(1)
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      { type: 'tymeslot-resize', height: 601, isFirstTime: true },
+      { type: 'bookdesk-resize', height: 601, isFirstTime: true },
       'https://embedder.com'
     )
 
@@ -495,7 +495,7 @@ describe('continuous resize protocol', () => {
     // The fallback posts scrollHeight (850), not NaN from the unresolvable height.
     expect(window.parent.postMessage).toHaveBeenCalledTimes(2)
     expect(window.parent.postMessage).toHaveBeenLastCalledWith(
-      { type: 'tymeslot-resize', height: 850, isFirstTime: false },
+      { type: 'bookdesk-resize', height: 850, isFirstTime: false },
       'https://embedder.com'
     )
   })

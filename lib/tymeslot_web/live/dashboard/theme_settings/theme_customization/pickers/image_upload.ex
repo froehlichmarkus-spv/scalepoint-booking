@@ -56,14 +56,14 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ImageUp
           <% end %>
 
           <%= for entry <- @upload.entries do %>
-            <div class="mt-6 p-4 bg-white rounded-token-2xl border-2 border-tymeslot-100 shadow-sm">
+            <div class="mt-6 p-4 bg-white rounded-token-2xl border-2 border-bookdesk-100 shadow-sm">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-tymeslot-700 font-black text-token-xs uppercase tracking-wider truncate mr-4">
+                <span class="text-bookdesk-700 font-black text-token-xs uppercase tracking-wider truncate mr-4">
                   {entry.client_name}
                 </span>
                 <span class="text-turquoise-600 font-black text-token-xs">{entry.progress}%</span>
               </div>
-              <div class="bg-tymeslot-100 rounded-token-full h-2 overflow-hidden shadow-inner">
+              <div class="bg-bookdesk-100 rounded-token-full h-2 overflow-hidden shadow-inner">
                 <div
                   class="bg-linear-to-r from-turquoise-500 to-cyan-500 h-full transition-all duration-300"
                   style={"width: #{entry.progress}%"}
@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ImageUp
         </button>
       </div>
 
-      <p class="text-token-2xs font-black text-tymeslot-400 uppercase tracking-[0.2em]">
+      <p class="text-token-2xs font-black text-bookdesk-400 uppercase tracking-[0.2em]">
         {dgettext(
           "dashboard_appearance",
           "JPG, PNG or WebP. Max %{size} MB and %{megapixels} megapixels (%{webp_megapixels} for WebP).",

@@ -45,7 +45,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.CurrencySelector do
           currency: String.upcase(@account.default_currency)
         )}
       </.info_box>
-      <p class="text-token-sm text-tymeslot-700 mb-4">
+      <p class="text-token-sm text-bookdesk-700 mb-4">
         {dgettext(
           "dashboard_payments",
           "Changing the currency will reset every paid event type to free - existing prices are recorded in the previous currency and would otherwise be charged at the new one."

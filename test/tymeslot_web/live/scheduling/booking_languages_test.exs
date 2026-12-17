@@ -11,8 +11,9 @@ defmodule TymeslotWeb.Live.Scheduling.BookingLanguagesTest do
 
   The rule (`Tymeslot.ContentTranslations.Languages.visitor_locale/2`): the
   visitor's own pick (`?locale=`, or the switcher's choice the session
-  remembers) wins, then the language the meeting was booked in, then the
-  browser's, then the original; a pick the organiser does not offer gives
+  remembers) wins,   then the language the meeting was booked in, then the browser's
+  interface language (`de` for a German browser, `en` otherwise), then the
+  original; a pick the organiser does not offer gives
   the original. A `?locale=` not offered reloads the page with the original
   in its URL; a remembered one is left in the session, which every
   organiser's pages share.
@@ -111,7 +112,7 @@ defmodule TymeslotWeb.Live.Scheduling.BookingLanguagesTest do
 
   # German is the original here, so a page falling back to the instance
   # default (English) instead of the organiser's original would fail.
-  test "a visitor asking for French gets the original language", %{conn: conn, profile: profile} do
+  test "a visitor whose browser is not German gets English", %{conn: conn, profile: profile} do
     profile
     |> Changeset.change(content_locale: "de", translation_locales: ["en"])
     |> Repo.update!()
@@ -122,8 +123,7 @@ defmodule TymeslotWeb.Live.Scheduling.BookingLanguagesTest do
       |> live("/#{profile.username}")
 
     html = render(view)
-    assert html =~ ~s(data-locale="de")
-    refute html =~ ~s(data-locale="en")
+    assert html =~ ~s(data-locale="en")
   end
 
   test "offering every language lists every supported locale", %{conn: conn, profile: profile} do
@@ -240,14 +240,14 @@ defmodule TymeslotWeb.Live.Scheduling.BookingLanguagesTest do
         assert html =~ "Intro call"
       end
 
-      test "#{theme.slug}: the browser's later language wins when the first is not offered",
+      test "#{theme.slug}: a non-German browser language is English",
            %{conn: conn, profile: profile} do
         {:ok, view, _html} =
           conn
           |> put_req_header("accept-language", "fr, de")
           |> live("/#{profile.username}")
 
-        assert render(view) =~ ~s(data-locale="de")
+        assert render(view) =~ ~s(data-locale="en")
       end
 
       test "#{theme.slug}: the visitor's remembered pick wins over the browser", %{
@@ -373,7 +373,7 @@ defmodule TymeslotWeb.Live.Scheduling.BookingLanguagesTest do
         {:ok, view, _html} =
           conn |> put_req_header("accept-language", "fr, de") |> live(path)
 
-        assert render(view) =~ ~s(data-locale="de")
+        assert render(view) =~ ~s(data-locale="en")
         assert Enum.sort(switcher_locales(view)) == ["de", "en"]
 
         {:ok, remembered, _html} =

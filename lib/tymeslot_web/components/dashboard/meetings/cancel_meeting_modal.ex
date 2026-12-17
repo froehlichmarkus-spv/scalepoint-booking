@@ -109,7 +109,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.CancelMeetingModal do
           </:full>
         </.refund_choices>
         <.no_refund_warning booking_payment={@booking_payment} />
-        <p :if={not @paid?} class="text-tymeslot-500">
+        <p :if={not @paid?} class="text-bookdesk-500">
           {if Helpers.group_meeting?(@meeting),
             do:
               dgettext(
@@ -183,7 +183,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.CancelMeetingModal do
     assigns = assign(assigns, :remaining, refundable_remaining(assigns.booking_payment))
 
     ~H"""
-    <div class="rounded-token-md border border-tymeslot-200 bg-tymeslot-50 p-3 text-token-sm space-y-3">
+    <div class="rounded-token-md border border-bookdesk-200 bg-bookdesk-50 p-3 text-token-sm space-y-3">
       <p>
         {dgettext(
           "dashboard_bookings",
@@ -253,7 +253,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.CancelMeetingModal do
             value="true"
             checked={@refund_form.acknowledged}
           />
-          <span class="text-tymeslot-700">
+          <span class="text-bookdesk-700">
             {dgettext(
               "dashboard_bookings",
               "I understand the attendee will not receive a refund."

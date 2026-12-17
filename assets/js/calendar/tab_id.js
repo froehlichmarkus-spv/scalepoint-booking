@@ -8,7 +8,7 @@
  * modes); the server then offers no Undo after a reload, which is the safe
  * side to fail on.
  */
-export const TAB_ID_KEY = "tymeslot:calendar-tab";
+export const TAB_ID_KEY = "bookdesk:calendar-tab";
 
 // `storage` defaults to the tab's sessionStorage, read inside the try: with
 // site data blocked, merely reading `window.sessionStorage` throws.

@@ -57,7 +57,7 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
       class={[
         "flex-1 min-w-0 mb-3 flex items-center gap-3 p-4 rounded-token-2xl border-2 transition-all group cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-turquoise-400",
         @highlight && "bg-white border-turquoise-200 shadow-md shadow-turquoise-500/10",
-        not @highlight && "bg-tymeslot-50/50 border-tymeslot-50 hover:bg-white hover:shadow-md"
+        not @highlight && "bg-bookdesk-50/50 border-bookdesk-50 hover:bg-white hover:shadow-md"
       ]}
     >
       <span
@@ -67,7 +67,7 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
       ></span>
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-tymeslot-900 font-black tracking-tight truncate group-hover:text-turquoise-700 transition-colors">
+          <span class="text-bookdesk-900 font-black tracking-tight truncate group-hover:text-turquoise-700 transition-colors">
             {@title}
           </span>
           <Feedback.pill :if={@live} tone={:brand} pulse uppercase>
@@ -77,7 +77,7 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
         </div>
         <div
           :if={@entry.who || @entry.location}
-          class="mt-0.5 text-token-sm text-tymeslot-500 font-semibold truncate"
+          class="mt-0.5 text-token-sm text-bookdesk-500 font-semibold truncate"
         >
           <span :if={@entry.who}>{@entry.who}</span>
           <span :if={@entry.who && @entry.location}> · </span>
@@ -101,9 +101,9 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
       {@on_open}
       {@rest}
       aria-label={dgettext("dashboard_common", "View details for %{title}", title: @title)}
-      class="flex items-center gap-3 py-1.5 px-2 -mx-2 rounded-token-xl cursor-pointer hover:bg-tymeslot-50 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400 transition-colors"
+      class="flex items-center gap-3 py-1.5 px-2 -mx-2 rounded-token-xl cursor-pointer hover:bg-bookdesk-50 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400 transition-colors"
     >
-      <div class="w-14 shrink-0 text-token-xs font-black tabular-nums text-tymeslot-400">
+      <div class="w-14 shrink-0 text-token-xs font-black tabular-nums text-bookdesk-400">
         {DashboardFormat.start_label(@entry, @timezone, @time_format)}
       </div>
       <span
@@ -111,12 +111,12 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
         class={["w-2 h-2 shrink-0 rounded-token-full", @colour_class]}
         aria-hidden="true"
       ></span>
-      <span class="flex-1 min-w-0 text-token-sm text-tymeslot-700 font-bold truncate">
+      <span class="flex-1 min-w-0 text-token-sm text-bookdesk-700 font-bold truncate">
         {@title}
       </span>
       <span
         :if={@entry.who}
-        class="shrink-0 text-token-xs text-tymeslot-400 font-semibold truncate max-w-[40%]"
+        class="shrink-0 text-token-xs text-bookdesk-400 font-semibold truncate max-w-[40%]"
       >
         {@entry.who}
       </span>
@@ -137,20 +137,20 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentRow do
       {@on_open}
       {@rest}
       aria-label={dgettext("dashboard_common", "%{event}, %{time}", event: @title, time: @time)}
-      class="flex items-start gap-3 rounded-token-md px-2 py-2 cursor-pointer hover:bg-tymeslot-50 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400"
+      class="flex items-start gap-3 rounded-token-md px-2 py-2 cursor-pointer hover:bg-bookdesk-50 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400"
     >
       <span
-        class={["mt-0.5 w-2.5 h-2.5 rounded-token-full shrink-0", @colour_class || "bg-tymeslot-300"]}
+        class={["mt-0.5 w-2.5 h-2.5 rounded-token-full shrink-0", @colour_class || "bg-bookdesk-300"]}
         aria-hidden="true"
       ></span>
-      <span class="w-28 sm:w-36 shrink-0 text-token-xs text-tymeslot-500 tabular-nums pt-0.5">
+      <span class="w-28 sm:w-36 shrink-0 text-token-xs text-bookdesk-500 tabular-nums pt-0.5">
         {@time}
       </span>
       <span class="min-w-0 flex-1">
-        <span class="block text-token-sm font-medium text-tymeslot-800 truncate">{@title}</span>
+        <span class="block text-token-sm font-medium text-bookdesk-800 truncate">{@title}</span>
         <span
           :if={@entry.location}
-          class="mt-0.5 flex items-center gap-1 text-token-xs text-tymeslot-500"
+          class="mt-0.5 flex items-center gap-1 text-token-xs text-bookdesk-500"
         >
           <Icons.icon name="hero-map-pin-micro" class="w-3 h-3 shrink-0" />
           <span class="truncate">{@entry.location}</span>

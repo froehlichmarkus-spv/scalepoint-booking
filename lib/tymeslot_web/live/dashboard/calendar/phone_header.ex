@@ -18,7 +18,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneHeader do
   alias TymeslotWeb.Dashboard.Calendar.Navigation
   alias TymeslotWeb.Dashboard.Calendar.PeriodLabels
 
-  @control "inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-token-lg text-tymeslot-700 hover:bg-tymeslot-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400"
+  @control "inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-token-lg text-bookdesk-700 hover:bg-bookdesk-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400"
 
   attr :view, :atom, required: true
   attr :date, :any, required: true
@@ -43,7 +43,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneHeader do
     ~H"""
     <div
       id="calendar-phone-header"
-      class="flex shrink-0 items-center gap-0.5 border-b border-tymeslot-200 bg-white px-1 sm:hidden"
+      class="flex shrink-0 items-center gap-0.5 border-b border-bookdesk-200 bg-white px-1 sm:hidden"
     >
       <button
         type="button"
@@ -57,10 +57,13 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneHeader do
       <button
         type="button"
         id="calendar-phone-title"
-        class="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-0.5 rounded-token-lg px-1 text-token-sm font-semibold text-tymeslot-900 hover:bg-tymeslot-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400"
+        class="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-0.5 rounded-token-lg px-1 text-token-sm font-semibold text-bookdesk-900 hover:bg-bookdesk-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400"
         aria-haspopup="dialog"
         aria-expanded={to_string(@open_menu == :date_sheet)}
-        aria-label={dgettext("dashboard_calendar", "Choose a date, %{period}", period: @title)}
+        aria-label={
+          @compact_title <>
+            ". " <> dgettext("dashboard_calendar", "Choose a date, %{period}", period: @title)
+        }
         phx-click="calendar:toggle_menu"
         phx-value-menu="date_sheet"
         phx-target={@target}
@@ -68,7 +71,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneHeader do
         <%!-- One line: the dash form fits 360px in English, and a longer
              translation ends in an ellipsis; the aria-label has it in full. --%>
         <span class="min-w-0 truncate">{@compact_title}</span>
-        <.icon name="hero-chevron-down-mini" class="h-4 w-4 shrink-0 text-tymeslot-500" />
+        <.icon name="hero-chevron-down-mini" class="h-4 w-4 shrink-0 text-bookdesk-500" />
       </button>
       <button
         type="button"
@@ -96,7 +99,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneHeader do
           type="button"
           id="calendar-phone-today"
           class={@control}
-          aria-label={dgettext("dashboard_calendar", "Today")}
+          aria-label={dgettext("dashboard_calendar", "Today") <> ", #{@today.day}"}
           phx-click={Navigation.js(@view, @today, from: {@view, @date})}
         >
           <span

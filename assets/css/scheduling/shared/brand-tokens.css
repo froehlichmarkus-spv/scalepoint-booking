@@ -2,7 +2,7 @@
  *
  * The security_fields.ex component (reCAPTCHA notice) is rendered inside
  * every theme page and uses text-turquoise-600, text-turquoise-700, and
- * text-tymeslot-500. Because the theme CSS bundles are compiled independently
+ * text-bookdesk-500. Because the theme CSS bundles are compiled independently
  * from app.css, they need their own @theme block so Tailwind v4 generates
  * these utilities. Colours are DS tokens, not local hex aliases.
  */
@@ -11,7 +11,7 @@
      checked on its own still resolves. They are not the retired v1 hexes. */
   --color-turquoise-600: var(--gos-link, #0B6E66);
   --color-turquoise-700: var(--gos-teal-ink, #0B6E66);
-  --color-tymeslot-500: var(--gos-text-3, #5B6372);
+  --color-bookdesk-500: var(--gos-text-3, #5B6372);
 
   /* Core components that also render on booking pages (the flash toasts,
    * info_box) draw their corners with rounded-token-*. */

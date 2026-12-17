@@ -195,10 +195,10 @@ defmodule TymeslotWeb.Dashboard.Polls.PollEditor do
         />
 
         <div class="space-y-2" data-testid="poll-new-times">
-          <p class="text-token-sm font-medium text-tymeslot-700">
+          <p class="text-token-sm font-medium text-bookdesk-700">
             {dgettext("dashboard_polls", "Add times")}
           </p>
-          <p class="text-token-xs text-tymeslot-500">
+          <p class="text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_polls",
               "Existing times stay as they are. Everyone who has voted is emailed about the new ones."

@@ -104,7 +104,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollList do
     <Containers.card padding={:sm} data-testid="polls-connect-calendar">
       <div class="flex flex-wrap items-center gap-3">
         <Icons.icon name="hero-calendar-days" class="w-5 h-5 text-turquoise-600 shrink-0" />
-        <p class="flex-1 min-w-[12rem] text-token-sm text-tymeslot-700">
+        <p class="flex-1 min-w-[12rem] text-token-sm text-bookdesk-700">
           {connect_calendar_reason()}
         </p>
         <.connect_calendar_link />
@@ -173,13 +173,13 @@ defmodule TymeslotWeb.Dashboard.Polls.PollList do
       <div class="flex items-start gap-3">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 min-w-0">
-            <h2 class="text-token-lg font-semibold text-tymeslot-900 truncate">
+            <h2 class="text-token-lg font-semibold text-bookdesk-900 truncate">
               {@poll.title}
             </h2>
             <.status_pill status={status(@poll, @voting_open?)} />
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-token-xs text-tymeslot-600">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-token-xs text-bookdesk-600">
             <span class="flex items-center gap-1">
               <Icons.icon name="hero-clock-mini" class="w-3.5 h-3.5" />
               {dngettext(

@@ -318,7 +318,7 @@ defmodule TymeslotWeb.Dashboard.Automation.SlackFormComponent do
     ~H"""
     <div>
       <div class="flex items-center justify-between mb-2">
-        <label class="block text-token-sm font-black text-tymeslot-900">
+        <label class="block text-token-sm font-black text-bookdesk-900">
           {dgettext("dashboard_automation_chat", "Channel")} <span class="text-red-500">*</span>
         </label>
         <.action_button
@@ -340,22 +340,22 @@ defmodule TymeslotWeb.Dashboard.Automation.SlackFormComponent do
         </.action_button>
       </div>
 
-      <p class="text-token-xs text-tymeslot-500 font-medium mb-2 ml-1">
+      <p class="text-token-xs text-bookdesk-500 font-medium mb-2 ml-1">
         {raw(
           dgettext(
             "dashboard_automation_chat",
             "Tymeslot will post booking notifications to this channel. Public channels appear automatically; for a private channel, invite the Tymeslot bot in Slack (%{command}), then click Refresh.",
             command:
-              ~s(<code class="px-1 py-0.5 rounded bg-tymeslot-100 text-tymeslot-700">/invite @Tymeslot</code>)
+              ~s(<code class="px-1 py-0.5 rounded bg-bookdesk-100 text-bookdesk-700">/invite @Tymeslot</code>)
           )
         )}
       </p>
 
       <%= cond do %>
         <% @loading? -> %>
-          <div class="flex items-center gap-3 p-4 rounded-token-xl border-2 border-tymeslot-100 bg-tymeslot-50">
+          <div class="flex items-center gap-3 p-4 rounded-token-xl border-2 border-bookdesk-100 bg-bookdesk-50">
             <.spinner class="w-5 h-5 text-turquoise-500" />
-            <span class="text-token-sm text-tymeslot-600 font-medium">{dgettext(
+            <span class="text-token-sm text-bookdesk-600 font-medium">{dgettext(
               "dashboard_automation_chat",
               "Loading channels from Slack..."
             )}</span>
@@ -365,7 +365,7 @@ defmodule TymeslotWeb.Dashboard.Automation.SlackFormComponent do
             {@error}
           </div>
         <% @channels == [] -> %>
-          <div class="p-4 rounded-token-xl border-2 border-tymeslot-100 bg-tymeslot-50 text-token-sm text-tymeslot-600 font-medium">
+          <div class="p-4 rounded-token-xl border-2 border-bookdesk-100 bg-bookdesk-50 text-token-sm text-bookdesk-600 font-medium">
             {dgettext(
               "dashboard_automation_chat",
               "No channels available. Invite the Tymeslot bot to at least one channel in Slack, then click Refresh."

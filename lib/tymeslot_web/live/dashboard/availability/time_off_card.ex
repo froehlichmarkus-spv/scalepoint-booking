@@ -301,6 +301,7 @@ defmodule TymeslotWeb.Dashboard.Availability.TimeOffCard do
           :if={@periods == [] and @past_periods == []}
           icon="hero-sun"
           variant={:dashed}
+          heading={:div}
           title={dgettext("dashboard_availability_time_off", "No time off booked")}
           description={
             dgettext(
@@ -347,7 +348,7 @@ defmodule TymeslotWeb.Dashboard.Availability.TimeOffCard do
               <.pill tone={:brand} size={:sm}>{length(@past_periods)}</.pill>
             </:actions>
           </.subsection_header>
-          <p class="mb-4 text-token-sm text-tymeslot-500 font-medium">
+          <p class="mb-4 text-token-sm text-bookdesk-500 font-medium">
             {dgettext(
               "dashboard_availability_time_off",
               "Time off that ended in the last %{count} days. It no longer affects your availability.",

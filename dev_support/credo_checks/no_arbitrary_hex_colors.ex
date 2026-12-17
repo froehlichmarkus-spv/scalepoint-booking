@@ -9,7 +9,7 @@ defmodule CredoChecks.NoArbitraryHexColors do
       class="bg-[#333] text-[#ff6600] border-[#ccc]"
 
       # Good
-      class="bg-tymeslot-800 text-brand border-tymeslot-300"
+      class="bg-bookdesk-800 text-brand border-bookdesk-300"
 
   Available scales: `tymeslot-*`, `turquoise-*`, `cyan-*`, `brand`.
   """

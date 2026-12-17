@@ -80,7 +80,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.GroupBookingsSec
         <%!-- No placeholder registered: a minimal notice rather than nothing,
               so a misconfiguration is noticed. --%>
         <.card class="text-center">
-          <p class="text-token-sm text-tymeslot-500">
+          <p class="text-token-sm text-bookdesk-500">
             {ContextErrors.group_bookings_not_allowed_message()}
           </p>
         </.card>
@@ -147,7 +147,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.GroupBookingsSec
             |> Enum.map(&Helpers.format_errors/1)
           }
         />
-        <p class="mt-1 text-token-sm text-tymeslot-600">
+        <p class="mt-1 text-token-sm text-bookdesk-600">
           {dgettext("dashboard_meeting_form", "Between %{min} and %{max} participants per slot.",
             min: Constraints.group_participants_range().first,
             max: Constraints.group_participants_range().last
@@ -207,7 +207,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.GroupBookingsSec
               }
             />
           </div>
-          <p class="mt-1 text-token-sm text-tymeslot-600">
+          <p class="mt-1 text-token-sm text-bookdesk-600">
             {dngettext(
               "dashboard_meeting_form",
               "The count appears once %{count} spot or fewer is left.",

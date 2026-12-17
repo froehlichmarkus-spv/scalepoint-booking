@@ -18,6 +18,7 @@ defmodule TymeslotWeb.Live.Scheduling.OrganizerHelpers do
   alias Tymeslot.ContentTranslations
   alias Tymeslot.ContentTranslations.Languages
   alias Tymeslot.Demo
+  alias Tymeslot.Demo.Copy
   alias Tymeslot.MeetingPayments
   alias Tymeslot.Profiles
   alias Tymeslot.Profiles.OrganizerContext
@@ -120,7 +121,12 @@ defmodule TymeslotWeb.Live.Scheduling.OrganizerHelpers do
 
     socket
     |> assign(:organizer_profile, profile)
-    |> assign(:meeting_types, ContentTranslations.localise(source.meeting_types, content_locale))
+    |> assign(
+      :meeting_types,
+      source.meeting_types
+      |> ContentTranslations.localise(content_locale)
+      |> Copy.maybe_types(raw_profile)
+    )
     |> assign(:page_title, page_title(profile, source))
   end
 

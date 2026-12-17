@@ -159,7 +159,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.TreatAs do
           {dgettext("dashboard_calendar_booking", "Treat as")}
         </span>
         <div
-          class="inline-flex rounded-token-lg border border-tymeslot-200 p-0.5"
+          class="inline-flex rounded-token-lg border border-bookdesk-200 p-0.5"
           role="group"
           aria-labelledby="calendar-preview-treat-as-label"
         >
@@ -176,7 +176,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.TreatAs do
               "rounded-token-md min-h-8 px-2.5 py-1 text-token-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400",
               if(@preview.treat_as.busy == busy,
                 do: "bg-turquoise-50 font-semibold text-turquoise-800",
-                else: "text-tymeslot-600 hover:bg-tymeslot-50"
+                else: "text-bookdesk-600 hover:bg-bookdesk-50"
               )
             ]}
           >
@@ -185,7 +185,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.TreatAs do
         </div>
         <span>{note(@preview.treat_as.busy)}</span>
       </div>
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_booking",
           "Affects Tymeslot bookings only. Your calendar doesn't change."

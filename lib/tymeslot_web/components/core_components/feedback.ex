@@ -9,7 +9,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
 
   @pill_tone_classes %{
     brand: "bg-turquoise-100 text-turquoise-700",
-    neutral: "bg-tymeslot-100 text-tymeslot-600",
+    neutral: "bg-bookdesk-100 text-bookdesk-600",
     success: "bg-green-100 text-green-700",
     warning: "bg-amber-100 text-amber-700",
     danger: "bg-red-100 text-red-700",
@@ -18,7 +18,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
 
   @pill_dot_classes %{
     brand: "bg-turquoise-500",
-    neutral: "bg-tymeslot-400",
+    neutral: "bg-bookdesk-400",
     success: "bg-green-500",
     warning: "bg-amber-500",
     danger: "bg-red-500",
@@ -35,7 +35,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
   @empty_state_sizes [:sm, :md, :lg]
   @empty_state_variants [:card, :dashed, :plain]
   @empty_state_tones [:neutral, :brand, :warning]
-  @empty_state_headings [:p, :h2, :h3]
+  @empty_state_headings [:p, :div, :h2, :h3]
 
   @empty_state_size_classes %{
     sm: %{
@@ -68,20 +68,20 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
   # brings its own. `padded?` says whether the size's box padding applies: the
   # card keeps the card's own padding at every size, as it always rendered.
   @empty_state_variant_classes %{
-    card: %{surface: "card-glass", tile: "bg-tymeslot-50 border-tymeslot-100", padded?: false},
+    card: %{surface: "card-glass", tile: "bg-bookdesk-50 border-bookdesk-100", padded?: false},
     dashed: %{
-      surface: "rounded-token-2xl border-2 border-dashed border-tymeslot-200 bg-tymeslot-50/50",
-      tile: "bg-white border-tymeslot-100 shadow-sm",
+      surface: "rounded-token-2xl border-2 border-dashed border-bookdesk-200 bg-bookdesk-50/50",
+      tile: "bg-white border-bookdesk-100 shadow-sm",
       padded?: true
     },
-    plain: %{surface: nil, tile: "bg-tymeslot-50 border-tymeslot-100", padded?: true}
+    plain: %{surface: nil, tile: "bg-bookdesk-50 border-bookdesk-100", padded?: true}
   }
 
   @empty_state_tone_classes %{
-    neutral: %{tile: "text-tymeslot-400", title: "text-tymeslot-900"},
+    neutral: %{tile: "text-bookdesk-400", title: "text-bookdesk-900"},
     brand: %{
       tile: "bg-turquoise-50 border-turquoise-100 text-turquoise-600",
-      title: "text-tymeslot-900"
+      title: "text-bookdesk-900"
     },
     warning: %{tile: "bg-amber-50 border-amber-100 text-amber-600", title: "text-amber-700"}
   }
@@ -139,9 +139,9 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
   `tone` colours the tile and the title: `:neutral` for most, `:brand` for a
   first-run invitation drawn with a brand mark, `:warning` for a state the
   organiser has to act on, such as an expired link. `heading` sets the title's
-  element: keep `:p` inside a section, and pass `:h2` or `:h3` when the empty
-  state stands in for a page or a section that would otherwise carry that
-  heading.
+  element: keep `:p` inside a section, pass `:div` when the line is only a
+  label, and pass `:h2` or `:h3` when the empty state stands in for a page or
+  a section that would otherwise carry that heading.
 
   For a mark the hero set lacks (a brand logo), pass the `:graphic` slot
   instead of `icon`; it is drawn inside the same tile and inherits its colour.
@@ -197,7 +197,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Feedback do
       </.dynamic_tag>
       <p
         :if={@description}
-        class={["mx-auto max-w-md font-medium leading-relaxed text-tymeslot-500", @sizing.description]}
+        class={["mx-auto max-w-md font-medium leading-relaxed text-bookdesk-500", @sizing.description]}
       >
         {@description}
       </p>

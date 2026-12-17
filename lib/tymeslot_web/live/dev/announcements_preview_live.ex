@@ -31,12 +31,12 @@ defmodule TymeslotWeb.Dev.AnnouncementsPreviewLive do
   @impl Phoenix.LiveView
   def render(assigns) do
     ~H"""
-    <div class="min-h-screen bg-tymeslot-50 p-8">
+    <div class="min-h-screen bg-bookdesk-50 p-8">
       <div class="mx-auto max-w-2xl space-y-4 text-center">
-        <h1 class="display-md text-tymeslot-900">Announcement preview</h1>
-        <p class="text-token-sm text-tymeslot-600">
+        <h1 class="display-md text-bookdesk-900">Announcement preview</h1>
+        <p class="text-token-sm text-bookdesk-600">
           Dev-only. The modal below shows every announcement registered in
-          <code class="rounded-token-sm bg-tymeslot-100 px-1 py-0.5 text-token-xs">:announcement_catalogs</code>
+          <code class="rounded-token-sm bg-bookdesk-100 px-1 py-0.5 text-token-xs">:announcement_catalogs</code>
           — ignoring the seen list and the publish-date cutoff. Walking
           through or closing does not mark anything as seen.
         </p>
@@ -45,11 +45,10 @@ defmodule TymeslotWeb.Dev.AnnouncementsPreviewLive do
           <.info_box variant={:info}>
             No announcements are currently registered. Add entries to
             <code>Tymeslot.Announcements.Catalog</code>
-            or any module listed under <code>:announcement_catalogs</code>
-            and they will appear here.
+            or any module listed under <code>:announcement_catalogs</code> and they will appear here.
           </.info_box>
         <% else %>
-          <p class="text-token-xs text-tymeslot-500">
+          <p class="text-token-xs text-bookdesk-500">
             {length(@announcements)} announcement(s) loaded.
           </p>
           <.action_button variant={:secondary} phx-click="reopen">

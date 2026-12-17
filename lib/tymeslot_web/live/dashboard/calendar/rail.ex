@@ -51,7 +51,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
     ~H"""
     <aside
       id="calendar-rail"
-      class="hidden w-60 shrink-0 flex-col gap-5 overflow-y-auto border-r border-tymeslot-200 bg-white p-3 md:flex"
+      class="hidden w-60 shrink-0 flex-col gap-5 overflow-y-auto border-r border-bookdesk-200 bg-white p-3 md:flex"
       aria-label={dgettext("dashboard_calendar", "Calendars")}
     >
       <MiniMonth.mini_month
@@ -85,7 +85,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
       <ZoneLink.zone_link
         id="calendar-rail-timezone"
         timezone={@timezone}
-        class="sticky bottom-0 -mx-3 -mb-3 mt-auto border-t border-tymeslot-200 bg-white px-4"
+        class="sticky bottom-0 -mx-3 -mb-3 mt-auto border-t border-bookdesk-200 bg-white px-4"
       />
     </aside>
     """
@@ -123,12 +123,12 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
     <section aria-labelledby={"#{@id_prefix}-heading"}>
       <h2
         id={"#{@id_prefix}-heading"}
-        class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-tymeslot-500"
+        class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-bookdesk-500"
       >
         {dgettext("dashboard_calendar", "Calendars")}
       </h2>
       <div :if={@accounts == []} id={"#{@id_prefix}-connect"} class="space-y-2">
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_calendar_booking",
             "No calendar connected. Your bookings and bookable times still show here."
@@ -161,7 +161,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
           />
           <span
             id={item_id(@id_prefix, "account-#{account.id}-name")}
-            class="min-w-0 flex-1 truncate text-token-sm font-semibold text-tymeslot-800"
+            class="min-w-0 flex-1 truncate text-token-sm font-semibold text-bookdesk-800"
           >
             {account.name}
           </span>
@@ -170,7 +170,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
             :if={MapSet.member?(@syncing_ids, account.id)}
             text={dgettext("dashboard_calendar", "Syncing")}
           >
-            <span data-syncing class="shrink-0 text-tymeslot-400">
+            <span data-syncing class="shrink-0 text-bookdesk-400">
               <.icon name="hero-arrow-path-mini" class="h-4 w-4 motion-safe:animate-spin" />
               <span class="sr-only">{dgettext("dashboard_calendar", "Syncing")}</span>
             </span>
@@ -225,7 +225,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
               data={[{"data-calendar-id", calendar.id}]}
               target={@target}
             />
-            <span class="min-w-0 flex-1 truncate text-token-sm text-tymeslot-700">{calendar.name}</span>
+            <span class="min-w-0 flex-1 truncate text-token-sm text-bookdesk-700">{calendar.name}</span>
             <%!-- So an event shown here is not taken for a conflict: its
                  calendar is shown but takes no slots. --%>
             <.not_blocking
@@ -324,7 +324,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
   defp lock(assigns) do
     ~H"""
     <.tooltip text={@label}>
-      <span data-read-only class="shrink-0 text-tymeslot-400">
+      <span data-read-only class="shrink-0 text-bookdesk-400">
         <.icon name="hero-lock-closed-mini" class="h-4 w-4" />
         <span id={@id} class="sr-only">{@label}</span>
       </span>
@@ -341,12 +341,12 @@ defmodule TymeslotWeb.Dashboard.Calendar.Rail do
       :if={@spell_out}
       id={@id}
       data-not-blocking
-      class="shrink-0 rounded-token-sm bg-tymeslot-100 px-1.5 py-0.5 text-token-xs font-semibold text-tymeslot-500"
+      class="shrink-0 rounded-token-sm bg-bookdesk-100 px-1.5 py-0.5 text-token-xs font-semibold text-bookdesk-500"
     >
       {dgettext("dashboard_calendar", "Doesn't block")}
     </span>
     <.tooltip :if={!@spell_out} text={dgettext("dashboard_calendar", "Doesn't block")}>
-      <span data-not-blocking class="shrink-0 text-tymeslot-400">
+      <span data-not-blocking class="shrink-0 text-bookdesk-400">
         <.icon name="hero-eye-mini" class="h-4 w-4" />
         <span id={@id} class="sr-only">{dgettext("dashboard_calendar", "Doesn't block")}</span>
       </span>

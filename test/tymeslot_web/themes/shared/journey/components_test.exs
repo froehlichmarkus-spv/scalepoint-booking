@@ -66,7 +66,7 @@ defmodule TymeslotWeb.Themes.Shared.Journey.ComponentsTest do
 
       # The focus first, then the request to bring the heading to the top:
       # the focus alone scrolls it only into sight (the middle of the view).
-      assert [["focus", %{}], ["dispatch", %{"event" => "tymeslot:reveal"} = reveal]] =
+      assert [["focus", %{}], ["dispatch", %{"event" => "bookdesk:reveal"} = reveal]] =
                Jason.decode!(mounted)
 
       refute Map.has_key?(reveal, "to")

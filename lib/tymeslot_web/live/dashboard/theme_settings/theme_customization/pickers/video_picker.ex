@@ -21,7 +21,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
     ~H"""
     <div class="space-y-10">
       <div>
-        <p class="text-token-sm font-black text-tymeslot-400 uppercase tracking-widest mb-6">
+        <p class="text-token-sm font-black text-bookdesk-400 uppercase tracking-widest mb-6">
           {dgettext("dashboard_appearance", "Choose from our collection")}
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -33,7 +33,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
                 if(@customization.settings["background_value"] == video_id,
                   do: "border-turquoise-400 shadow-2xl shadow-turquoise-500/20 scale-[1.02]",
                   else:
-                    "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-tymeslot-200/50"
+                    "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-bookdesk-200/50"
                 )
               ]}
               phx-click="theme:set_option"
@@ -45,7 +45,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
               <div
                 id={"video-hover-#{video_id}"}
                 phx-hook="VideoHoverPreview"
-                class="aspect-video bg-tymeslot-900 relative overflow-hidden video-hover-container"
+                class="aspect-video bg-bookdesk-900 relative overflow-hidden video-hover-container"
               >
                 <img
                   src={Presets.video_thumbnail_url(video.thumbnail)}
@@ -64,9 +64,9 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
                 ></video>
                 <div
                   data-fallback-thumbnail
-                  class="absolute inset-0 bg-linear-to-br from-tymeslot-800 to-tymeslot-900 items-center justify-center hidden z-10"
+                  class="absolute inset-0 bg-linear-to-br from-bookdesk-800 to-bookdesk-900 items-center justify-center hidden z-10"
                 >
-                  <.icon name="hero-play-circle" class="w-12 h-12 text-tymeslot-600" />
+                  <.icon name="hero-play-circle" class="w-12 h-12 text-bookdesk-600" />
                 </div>
                 <div class="absolute inset-0 bg-black/0 group-hover/video:bg-black/20 transition-all duration-300 flex items-center justify-center z-20 pointer-events-none">
                   <div class="opacity-0 group-hover/video:opacity-100 scale-150 group-hover/video:scale-100 transition-all duration-500">
@@ -88,10 +88,10 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
                   else: "bg-white"
                 )
               ]}>
-                <p class="text-token-base font-black text-tymeslot-900 tracking-tight">
+                <p class="text-token-base font-black text-bookdesk-900 tracking-tight">
                   {video.name}
                 </p>
-                <p class="text-xs text-tymeslot-500 font-bold uppercase tracking-widest mt-1">
+                <p class="text-xs text-bookdesk-500 font-bold uppercase tracking-widest mt-1">
                   {video.description}
                 </p>
               </div>
@@ -102,10 +102,10 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
 
       <div class="relative py-4">
         <div class="absolute inset-0 flex items-center" aria-hidden="true">
-          <div class="w-full border-t-2 border-tymeslot-100"></div>
+          <div class="w-full border-t-2 border-bookdesk-100"></div>
         </div>
         <div class="relative flex justify-center text-token-sm font-black uppercase tracking-[0.2em]">
-          <span class="px-6 bg-white text-tymeslot-400">
+          <span class="px-6 bg-white text-bookdesk-400">
             {dgettext("dashboard_appearance", "Or upload your own")}
           </span>
         </div>
@@ -118,7 +118,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
         myself={@myself}
       />
 
-      <div class="bg-tymeslot-50 p-8 rounded-token-4xl border-2 border-tymeslot-100 border-dashed">
+      <div class="bg-bookdesk-50 p-8 rounded-token-4xl border-2 border-bookdesk-100 border-dashed">
         <form
           id="theme-background-video-form"
           phx-submit="upload_asset"
@@ -159,14 +159,14 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
               <% end %>
 
               <%= for entry <- @uploads.background_video_path.entries do %>
-                <div class="mt-6 p-4 bg-white rounded-token-2xl border-2 border-tymeslot-100 shadow-sm">
+                <div class="mt-6 p-4 bg-white rounded-token-2xl border-2 border-bookdesk-100 shadow-sm">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-tymeslot-700 font-black text-xs uppercase tracking-wider truncate mr-4">
+                    <span class="text-bookdesk-700 font-black text-xs uppercase tracking-wider truncate mr-4">
                       {entry.client_name}
                     </span>
                     <span class="text-turquoise-600 font-black text-xs">{entry.progress}%</span>
                   </div>
-                  <div class="bg-tymeslot-100 rounded-token-full h-2 overflow-hidden shadow-inner">
+                  <div class="bg-bookdesk-100 rounded-token-full h-2 overflow-hidden shadow-inner">
                     <div
                       class="bg-linear-to-r from-turquoise-500 to-cyan-500 h-full transition-all duration-300"
                       style={"width: #{entry.progress}%"}
@@ -188,7 +188,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.VideoPi
             </button>
           </div>
 
-          <p class="text-token-2xs font-black text-tymeslot-400 uppercase tracking-[0.2em]">
+          <p class="text-token-2xs font-black text-bookdesk-400 uppercase tracking-[0.2em]">
             {dgettext("dashboard_appearance", "MP4 or WebM. Max %{size} MB.",
               size: Uploads.max_file_size_mb(:video)
             )}

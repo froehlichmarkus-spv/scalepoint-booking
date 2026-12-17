@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
       <.detail_card title={dgettext("dashboard_payments", "Refunds outstanding")}>
         <p
           :if={Enum.any?(@payments, &(kind(&1) == :cancelled))}
-          class="text-token-sm text-tymeslot-700 mb-4"
+          class="text-token-sm text-bookdesk-700 mb-4"
         >
           {dgettext(
             "dashboard_payments",
@@ -73,7 +73,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
         </p>
         <p
           :if={Enum.any?(@payments, &(kind(&1) == :declined))}
-          class="text-token-sm text-tymeslot-700 mb-4"
+          class="text-token-sm text-bookdesk-700 mb-4"
         >
           {dgettext(
             "dashboard_payments",
@@ -82,7 +82,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
         </p>
         <p
           :if={Enum.any?(@payments, &(kind(&1) == :expired))}
-          class="text-token-sm text-tymeslot-700 mb-4"
+          class="text-token-sm text-bookdesk-700 mb-4"
         >
           {dgettext(
             "dashboard_payments",
@@ -95,7 +95,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
             "Your Stripe account is not connected, so these refunds have to be issued from your Stripe dashboard. The money is still owed."
           )}
         </.info_box>
-        <p :if={@total_count > length(@payments)} class="text-token-sm text-tymeslot-500 mb-4">
+        <p :if={@total_count > length(@payments)} class="text-token-sm text-bookdesk-500 mb-4">
           {dgettext(
             "dashboard_payments",
             "Showing the %{shown} oldest of %{total} outstanding refunds.",
@@ -105,7 +105,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
         </p>
         <div class="overflow-x-auto">
           <table class="w-full">
-            <thead class="text-left text-token-sm text-tymeslot-500 border-b border-tymeslot-100">
+            <thead class="text-left text-token-sm text-bookdesk-500 border-b border-bookdesk-100">
               <tr>
                 <th class="p-2">{dgettext("dashboard_payments", "Date")}</th>
                 <th class="p-2">{dgettext("dashboard_payments", "Attendee")}</th>
@@ -118,7 +118,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
               <tr
                 :for={p <- @payments}
                 id={"outstanding-refund-#{p.id}"}
-                class="border-b border-tymeslot-50"
+                class="border-b border-bookdesk-50"
               >
                 <td class="p-2 text-token-sm">{format_date_cell(p)}</td>
                 <td class="p-2 text-token-sm">{p.attendee_email}</td>
@@ -139,7 +139,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.OutstandingRefunds do
                   </.action_button>
                   <span
                     :if={not can_refund_here?(p, @account)}
-                    class="text-token-xs text-tymeslot-500"
+                    class="text-token-xs text-bookdesk-500"
                   >
                     {dgettext("dashboard_payments", "Refund in Stripe")}
                   </span>

@@ -130,7 +130,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollsComponent do
         }>
           <PollList.new_poll_button myself={@myself} data-testid="new-poll" />
         </:actions>
-        <p class="text-tymeslot-600 mb-6">
+        <p class="text-bookdesk-600 mb-6">
           {dgettext(
             "dashboard_polls",
             "Find a time that works for everyone. Propose a few slots and let your guests vote."

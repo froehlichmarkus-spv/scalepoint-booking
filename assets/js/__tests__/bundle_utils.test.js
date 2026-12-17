@@ -29,7 +29,7 @@ describe('initializeBundle', () => {
     telemetryListener = (e) => {
       telemetryEvents.push(e.detail);
     };
-    window.addEventListener('tymeslot:bundle:loaded', telemetryListener);
+    window.addEventListener('bookdesk:bundle:loaded', telemetryListener);
 
     // Use fake timers for timeout control
     vi.useFakeTimers();
@@ -37,7 +37,7 @@ describe('initializeBundle', () => {
 
   afterEach(() => {
     consoleErrorSpy.mockRestore();
-    window.removeEventListener('tymeslot:bundle:loaded', telemetryListener);
+    window.removeEventListener('bookdesk:bundle:loaded', telemetryListener);
     telemetryEvents = [];
     vi.useRealTimers();
   });

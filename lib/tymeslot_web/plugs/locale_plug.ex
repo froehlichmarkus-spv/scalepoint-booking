@@ -9,17 +9,23 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
      routers that serve locale-prefixed URLs (`/de/...`)
   2. The signed-in user's saved interface language (only with
      `prefer_user_locale: true`)
-  3. The `?locale=` query parameter: an explicit choice
-  4. An explicit choice remembered in the session from an earlier request
-  5. The `Accept-Language` header, highest weight first
-  6. The surface's fallback (`:surface` below)
+  3. The `?locale=` query parameter: an explicit choice. It is written to the
+     session, the `bd_locale` cookie, and (on the signed-in app) the profile
+  4. An explicit choice remembered in the `bd_locale` cookie or the session
+  5. `navigator.languages`, when the page's script stored it in the `bd_nav`
+     cookie because the header was missing or reduced
+  6. The `Accept-Language` header, collapsed to the interface language:
+     a `de*` tag resolves to `de`, and any other tag resolves to `en`
+  7. The surface's fallback (`:surface` below), only when the browser sent
+     no language at all
 
   ## What the session remembers
 
   Only an explicit choice. An acceptable `?locale=` parameter is written to
-  the session, and nothing else ever is: the user
-  preference, the header and the fallback are derived afresh on every
-  request. Persisting a derived locale would let one surface's fallback leak
+  the session and to the `bd_locale` cookie, and, on the signed-in app, to
+  the user's profile. Nothing derived is written: the header and the
+  fallback are read afresh on every request. Persisting a derived locale
+  would let one surface's fallback leak
   into another in the same session (the admin default rendering a public
   booking page), pin the session to whatever browser language it started
   with, and stop an admin's change to a fallback reaching existing sessions.
@@ -51,8 +57,9 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
     * `:locale_choice` - the language the visitor picked themselves, if
       any: the `?locale=` choice, else the remembered one (sources 3 and 4),
       when acceptable.
-    * `:browser_locales` - the acceptable, normalised `Accept-Language`
-      tags (source 5), highest weight first and without duplicates.
+    * `:browser_locales` - the interface language the browser asked for,
+      `["de"]` or `["en"]`, or `[]` when it asked for nothing. A `de*` tag
+      is `de`; anything else the browser named is `en`.
 
   A booking page that offers only some languages ranks those two apart
   (`Tymeslot.ContentTranslations.Languages.visitor_locale/2`): a pick it does
@@ -90,6 +97,7 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
   language subtag (`de-AT` becomes `de`); regional locales are out of scope.
   Raw input is length-capped before any work is done on it.
   """
+  alias Tymeslot.Auth
   alias Tymeslot.Locales
   alias Tymeslot.Locales.WeekStart
   import Plug.Conn
@@ -97,6 +105,13 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
 
   @app_session_key :chosen_locale
   @booking_session_key :booking_chosen_locale
+
+  # A manual DE|EN (or any supported) choice. Not the session cookie: that
+  # one stays as the endpoint configured it. `bd_nav` is only what
+  # `navigator.languages` measured, and it never outranks a manual choice.
+  @choice_cookie "bd_locale"
+  @nav_cookie "bd_nav"
+  @choice_max_age 60 * 60 * 24 * 400
 
   # Generous for any real language tag (BCP 47 tags in the wild stay well
   # under this); anything longer is rejected before it is normalised.
@@ -111,18 +126,23 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
   def call(conn, opts) do
     session? = Keyword.get(opts, :session, true)
     surface = Keyword.get(opts, :surface, :booking)
+    conn = fetch_cookies(conn)
     choice = conn.params["locale"] |> normalize_locale() |> Locales.acceptable()
-
-    conn =
-      if session? and choice,
-        do: put_session(conn, session_key(surface), choice),
-        else: conn
+    conn = store_choice(conn, choice, surface, session?, opts)
 
     path_locale = normalize_locale(conn.assigns[:path_locale])
     tags = header_tags(conn)
-    picked = choice || remembered_choice(conn, surface, session?)
-    browser = tags |> Enum.map(&normalize_locale/1) |> Enum.filter(&Locales.acceptable?/1)
-    detected = [picked | browser]
+
+    picked =
+      if surface == :admin and forget_choice?(conn) do
+        nil
+      else
+        remembered = if surface == :admin, do: cookie_choice(conn)
+        choice || remembered || remembered_choice(conn, surface, session?)
+      end
+
+    interface = navigator_locale(conn) || header_interface(tags)
+    detected = [picked, interface]
     fallback = surface_default(surface)
 
     locale = Locales.resolve([path_locale, user_locale(conn, opts) | detected], fallback)
@@ -135,9 +155,33 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
       locale: locale,
       ambient_locale: ambient_locale,
       locale_choice: picked,
-      browser_locales: Enum.uniq(browser),
+      browser_locales: List.wrap(interface),
       visitor_week_start: WeekStart.from_language_tags(tags)
     )
+  end
+
+  defp store_choice(conn, choice, surface, session?, opts) do
+    cond do
+      session? and surface == :admin and forget_choice?(conn) ->
+        conn
+        |> delete_session(@app_session_key)
+        |> delete_resp_cookie(@choice_cookie, locale_cookie_opts(conn))
+        |> clear_profile_locale(opts)
+
+      session? and choice ->
+        conn = put_session(conn, session_key(surface), choice)
+
+        if surface == :admin do
+          conn
+          |> put_resp_cookie(@choice_cookie, choice, locale_cookie_opts(conn))
+          |> persist_profile_locale(choice, opts)
+        else
+          conn
+        end
+
+      true ->
+        conn
+    end
   end
 
   @doc """
@@ -192,6 +236,63 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
       normalize_locale(locale)
     else
       _no_preference -> nil
+    end
+  end
+
+  # `?locale=auto` (or a blank value) drops a remembered choice so the next
+  # request follows the browser again. A missing parameter is not a forget.
+  defp forget_choice?(conn), do: conn.params["locale"] in ["", "auto"]
+
+  defp cookie_choice(conn) do
+    conn.cookies[@choice_cookie] |> normalize_locale() |> Locales.acceptable()
+  end
+
+  # Only de|en: this cookie is the browser measurement, not a free-form choice.
+  defp navigator_locale(conn) do
+    case normalize_locale(conn.cookies[@nav_cookie]) do
+      locale when locale in ["de", "en"] -> locale
+      _other -> nil
+    end
+  end
+
+  defp header_interface([]), do: nil
+  defp header_interface(tags), do: Locales.interface_locale(tags)
+
+  defp locale_cookie_opts(conn) do
+    [
+      max_age: @choice_max_age,
+      http_only: false,
+      same_site: "Lax",
+      path: "/",
+      secure: conn.scheme == :https
+    ]
+  end
+
+  defp persist_profile_locale(conn, choice, opts) do
+    user = conn.assigns[:current_user]
+
+    if Keyword.get(opts, :prefer_user_locale, false) and is_struct(user) and
+         Map.get(user, :locale) != choice do
+      case Auth.update_user_locale(user, choice) do
+        {:ok, updated} -> assign(conn, :current_user, updated)
+        {:error, _changeset} -> conn
+      end
+    else
+      conn
+    end
+  end
+
+  defp clear_profile_locale(conn, opts) do
+    user = conn.assigns[:current_user]
+
+    if Keyword.get(opts, :prefer_user_locale, false) and is_struct(user) and
+         not is_nil(Map.get(user, :locale)) do
+      case Auth.update_user_locale(user, nil) do
+        {:ok, updated} -> assign(conn, :current_user, updated)
+        {:error, _changeset} -> conn
+      end
+    else
+      conn
     end
   end
 

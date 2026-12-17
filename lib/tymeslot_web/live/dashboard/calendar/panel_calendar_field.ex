@@ -60,14 +60,14 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelCalendarField do
       <p id="calendar-panel-no-calendar-label" class="label mb-0">
         {dgettext("dashboard_calendar_editing", "Calendar")}
       </p>
-      <p :if={@meeting} id="calendar-panel-calendar-none" class="mt-1 text-token-sm text-tymeslot-600">
+      <p :if={@meeting} id="calendar-panel-calendar-none" class="mt-1 text-token-sm text-bookdesk-600">
         {dgettext("dashboard_calendar_editing", "None (Tymeslot only)")}
       </p>
       <p
         :if={!@meeting}
         id="calendar-panel-calendar-note"
         role="note"
-        class="mt-1 text-token-xs text-tymeslot-500"
+        class="mt-1 text-token-xs text-bookdesk-500"
       >
         {if @has_accounts,
           do:

@@ -91,7 +91,7 @@ defmodule TymeslotWeb.OnboardingLive.ChooseThemeStep do
               "p-3 lg:p-2 rounded-token-xl border-2 flex flex-col gap-2 lg:gap-1.5 transition-colors",
               if(theme_selected?(@profile, id),
                 do: "border-turquoise-500 bg-turquoise-50",
-                else: "border-tymeslot-200 bg-white hover:border-tymeslot-300"
+                else: "border-bookdesk-200 bg-white hover:border-bookdesk-300"
               )
             ]}
           >
@@ -102,7 +102,7 @@ defmodule TymeslotWeb.OnboardingLive.ChooseThemeStep do
             />
             <span class={[
               "font-semibold text-token-sm lg:text-token-xs truncate",
-              if(theme_selected?(@profile, id), do: "text-turquoise-700", else: "text-tymeslot-600")
+              if(theme_selected?(@profile, id), do: "text-turquoise-700", else: "text-bookdesk-600")
             ]}>
               {name}
             </span>

@@ -76,7 +76,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SeriesSection do
         <%!-- No placeholder registered: a minimal notice rather than nothing,
               so a misconfiguration is noticed. --%>
         <.card class="text-center">
-          <p class="text-token-sm text-tymeslot-500">
+          <p class="text-token-sm text-bookdesk-500">
             {ContextErrors.recurring_bookings_not_allowed_message()}
           </p>
         </.card>
@@ -203,7 +203,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SeriesSection do
               phx-target={@myself}
             />
           </div>
-          <p :if={@series.series_frequency == :monthly} class="text-token-sm text-tymeslot-600">
+          <p :if={@series.series_frequency == :monthly} class="text-token-sm text-bookdesk-600">
             {dgettext(
               "dashboard_booking_series",
               "On the same weekday of the month, for example the second Thursday."
@@ -249,7 +249,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SeriesSection do
               phx-target={@myself}
             />
           </div>
-          <p class="text-token-sm text-tymeslot-600" data-testid="series-count-summary">
+          <p class="text-token-sm text-bookdesk-600" data-testid="series-count-summary">
             {count_summary(@series)}
           </p>
           <.setting_row
@@ -346,21 +346,21 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.SeriesSection do
           "flex h-full w-full items-start gap-3 rounded-token-xl border-2 p-4 text-left transition-all",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquoise-400",
           @selected && "border-turquoise-500 bg-turquoise-50",
-          not @selected && "border-tymeslot-100 bg-white",
+          not @selected && "border-bookdesk-100 bg-white",
           (not @selected and not @disabled) && "hover:border-turquoise-300",
           @disabled && "cursor-not-allowed opacity-60"
         ]}
       >
         <.icon name={@icon} class="mt-0.5 h-5 w-5 shrink-0 text-turquoise-600" />
         <span class="block min-w-0 space-y-1">
-          <span class="block text-token-sm font-semibold text-tymeslot-800">{@title}</span>
-          <span class="block text-token-sm text-tymeslot-600">{@description}</span>
+          <span class="block text-token-sm font-semibold text-bookdesk-800">{@title}</span>
+          <span class="block text-token-sm text-bookdesk-600">{@description}</span>
         </span>
       </button>
       <p
         :if={@conflict}
         id={"series-mode-#{@mode}-#{@form_id}-reason"}
-        class="text-token-sm font-medium text-tymeslot-700"
+        class="text-token-sm font-medium text-bookdesk-700"
         data-testid={"series-mode-#{@mode}-reason"}
       >
         {@conflict}

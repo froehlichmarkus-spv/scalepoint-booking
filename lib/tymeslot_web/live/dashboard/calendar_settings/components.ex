@@ -72,7 +72,7 @@ defmodule TymeslotWeb.Dashboard.CalendarSettings.Components do
             saving={@is_saving}
           />
         <% true -> %>
-          <p class="text-tymeslot-500 font-medium">
+          <p class="text-bookdesk-500 font-medium">
             {dgettext(
               "dashboard_calendar_settings",
               "Configuration form not available for this provider."
@@ -111,7 +111,7 @@ defmodule TymeslotWeb.Dashboard.CalendarSettings.Components do
 
       <.card padding={:sm} class="space-y-3">
         <%= if @enabled do %>
-          <code class="block w-full overflow-x-auto rounded-token-md bg-tymeslot-50 px-3 py-2 text-token-sm text-tymeslot-700 select-all">
+          <code class="block w-full overflow-x-auto rounded-token-md bg-bookdesk-50 px-3 py-2 text-token-sm text-bookdesk-700 select-all">
             {@url}
           </code>
           <div class="flex flex-wrap gap-2">
@@ -160,11 +160,11 @@ defmodule TymeslotWeb.Dashboard.CalendarSettings.Components do
       <div :if={@active_integrations != []} class="space-y-6">
         <div class="flex items-center justify-between gap-4 flex-col md:flex-row">
           <div>
-            <h2 class="text-token-lg font-semibold text-tymeslot-900 flex items-center gap-3">
+            <h2 class="text-token-lg font-semibold text-bookdesk-900 flex items-center gap-3">
               <div class="w-2 h-2 rounded-token-full bg-turquoise-500 animate-pulse"></div>
               {dgettext("dashboard_calendar_settings", "Active for Conflict Checking")}
             </h2>
-            <p class="text-tymeslot-500 font-medium mt-1 ml-5">
+            <p class="text-bookdesk-500 font-medium mt-1 ml-5">
               {dgettext(
                 "dashboard_calendar_settings",
                 "We'll check these calendars to prevent double bookings automatically."
@@ -196,11 +196,11 @@ defmodule TymeslotWeb.Dashboard.CalendarSettings.Components do
       <%!-- Inactive Calendars Section --%>
       <div :if={@inactive_integrations != []} class="space-y-6">
         <div>
-          <h2 class="text-token-lg font-semibold text-tymeslot-500 flex items-center gap-3">
-            <div class="w-2 h-2 rounded-token-full bg-tymeslot-300"></div>
+          <h2 class="text-token-lg font-semibold text-bookdesk-500 flex items-center gap-3">
+            <div class="w-2 h-2 rounded-token-full bg-bookdesk-300"></div>
             {dgettext("dashboard_calendar_settings", "Paused Calendars")}
           </h2>
-          <p class="text-tymeslot-400 font-medium mt-1 ml-5">
+          <p class="text-bookdesk-400 font-medium mt-1 ml-5">
             {dgettext(
               "dashboard_calendar_settings",
               "These calendars are currently ignored during conflict checking."

@@ -40,7 +40,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.FontPanel do
             "flex items-center justify-center p-5 rounded-token-2xl border-2 transition-all duration-300",
             if(@choice == id,
               do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -53,7 +53,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.FontPanel do
           <span
             class={[
               "text-token-lg font-bold",
-              if(@choice == id, do: "text-turquoise-700", else: "text-tymeslot-700")
+              if(@choice == id, do: "text-turquoise-700", else: "text-bookdesk-700")
             ]}
             style={"font-family: var(--font-heading-#{id}, inherit)"}
           >

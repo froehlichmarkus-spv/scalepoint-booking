@@ -137,7 +137,7 @@ export function installAnalytics(target = window) {
   };
 
   target[BEFORE_SEND_GLOBAL] = scrubAnalyticsPayload;
-  target.addEventListener?.("tymeslot:analytics-ready", flush);
+  target.addEventListener?.("bookdesk:analytics-ready", flush);
   return target.analytics;
 }
 

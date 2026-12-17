@@ -183,7 +183,7 @@ defmodule TymeslotWeb.OnboardingLive.ConnectCalendarStep do
         </span>
         <span class="onboarding-provider-label block truncate">{@label}</span>
       </span>
-      <.icon name="hero-chevron-right-mini" class="w-5 h-5 shrink-0 text-tymeslot-400" />
+      <.icon name="hero-chevron-right-mini" class="w-5 h-5 shrink-0 text-bookdesk-400" />
     </button>
     """
   end
@@ -212,10 +212,10 @@ defmodule TymeslotWeb.OnboardingLive.ConnectCalendarStep do
         class="w-5 h-5 text-amber-600 shrink-0"
       />
       <div class="flex-1 min-w-0">
-        <div class="text-token-base font-bold text-tymeslot-800 truncate">
+        <div class="text-token-base font-bold text-bookdesk-800 truncate">
           {@calendar.provider_account_email || @calendar.name}
         </div>
-        <div class="text-token-sm text-tymeslot-500">
+        <div class="text-token-sm text-bookdesk-500">
           {if @paused,
             do:
               dgettext("onboarding_wizard", "%{provider} · Paused",

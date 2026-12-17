@@ -73,7 +73,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.ScheduleFormModal do
             phx-hook="AutoFocus"
             placeholder={dgettext("dashboard_availability", "For example: Consulting hours")}
           />
-          <p class="text-token-sm text-tymeslot-500 font-medium">
+          <p class="text-token-sm text-bookdesk-500 font-medium">
             {dgettext(
               "dashboard_availability",
               "Each meeting type can be booked against one of your schedules."

@@ -108,7 +108,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
       >
         <%= if @show_customization && @customization_theme_id do %>
           <div class="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <p :if={@pages != []} class="mb-6 text-token-sm font-semibold text-tymeslot-600">
+            <p :if={@pages != []} class="mb-6 text-token-sm font-semibold text-bookdesk-600">
               {dgettext("dashboard_appearance", "You are editing %{address}",
                 address: "/" <> (BookingPages.public_address(@page_profile) || "")
               )}
@@ -166,7 +166,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
               {dgettext("dashboard_common", "Theme")}
             </.section_header>
             <div class="mb-16 max-w-2xl">
-              <p class="text-xl text-tymeslot-500 font-medium leading-relaxed">
+              <p class="text-xl text-bookdesk-500 font-medium leading-relaxed">
                 {dgettext(
                   "dashboard_appearance",
                   "Select the interface that best represents your personal brand and creates the best experience for your clients."
@@ -185,7 +185,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
                       if(@page_profile.booking_theme == theme_id,
                         do:
                           "glass-gradient border-turquoise-400 shadow-turquoise-500/20 ring-4 ring-turquoise-50",
-                        else: "hover:border-turquoise-200 hover:shadow-tymeslot-200/50"
+                        else: "hover:border-turquoise-200 hover:shadow-bookdesk-200/50"
                       )
                     ]}
                     phx-click={not @read_only && "select_theme"}
@@ -196,7 +196,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
                       <ThemePreview.render theme_id={theme_id} />
 
                       <%!-- Dark enough at the bottom for the white name on a light preview image too --%>
-                      <div class="absolute inset-0 bg-linear-to-t from-tymeslot-900/80 via-transparent via-50% to-transparent group-hover/theme:opacity-80 transition-opacity">
+                      <div class="absolute inset-0 bg-linear-to-t from-bookdesk-900/80 via-transparent via-50% to-transparent group-hover/theme:opacity-80 transition-opacity">
                       </div>
 
                       <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between">
@@ -212,7 +212,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
 
                       <div
                         :if={!LinkAccessPolicy.can_link?(@profile, @integration_status)}
-                        class="absolute inset-0 bg-tymeslot-900/40 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-not-allowed z-20"
+                        class="absolute inset-0 bg-bookdesk-900/40 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-not-allowed z-20"
                       >
                         <div class="w-12 h-12 bg-white/20 rounded-token-2xl flex items-center justify-center mb-3">
                           <.icon name="hero-lock-closed" class="w-6 h-6 text-white" />
@@ -224,7 +224,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsComponent do
                     </div>
 
                     <div class="p-8">
-                      <p class="text-tymeslot-600 font-medium leading-relaxed line-clamp-2">
+                      <p class="text-bookdesk-600 font-medium leading-relaxed line-clamp-2">
                         {ThemeInfo.get_description(theme_id)}
                       </p>
                     </div>

@@ -41,7 +41,7 @@ defmodule TymeslotWeb.Dashboard.Availability.Helpers do
   @spec timezone_display(map()) :: Phoenix.LiveView.Rendered.t()
   def timezone_display(assigns) do
     ~H"""
-    <div class="flex items-center space-x-2 min-w-0 text-token-sm text-tymeslot-600">
+    <div class="flex items-center space-x-2 min-w-0 text-token-sm text-bookdesk-600">
       <.safe_flag
         country_code={@country_code}
         class="w-4 h-3 shrink-0 rounded-token-sm shadow-sm"

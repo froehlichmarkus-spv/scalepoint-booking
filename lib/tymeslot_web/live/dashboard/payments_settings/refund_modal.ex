@@ -40,14 +40,14 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.RefundModal do
       </:header>
 
       <div class="space-y-4">
-        <p class="text-tymeslot-700">
+        <p class="text-bookdesk-700">
           {dgettext("dashboard_payments", "Refund %{attendee} for %{meeting_type}.",
             attendee: @payment.attendee_name || @payment.attendee_email,
             meeting_type: @payment.meeting_type_name
           )}
         </p>
 
-        <div class="rounded-token-md border border-tymeslot-100 bg-tymeslot-50 p-4 text-token-sm space-y-1">
+        <div class="rounded-token-md border border-bookdesk-100 bg-bookdesk-50 p-4 text-token-sm space-y-1">
           <p>
             {dgettext("dashboard_payments", "Original charge:")}
             <strong>{format_amount(@payment.amount_cents, @payment.currency)}</strong>
@@ -65,7 +65,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.RefundModal do
           </p>
         </div>
 
-        <p class="text-token-sm text-tymeslot-700">
+        <p class="text-token-sm text-bookdesk-700">
           {dgettext(
             "dashboard_payments",
             "The attendee receives the full amount you refund. Tymeslot's platform fee is reversed proportionally; Stripe processing fees on the original charge stay with you."
@@ -82,7 +82,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.RefundModal do
           <input type="hidden" name="payment_id" value={@payment.id} />
 
           <fieldset class="space-y-2">
-            <legend class="text-token-sm font-semibold text-tymeslot-700">
+            <legend class="text-token-sm font-semibold text-bookdesk-700">
               {dgettext("dashboard_payments", "Refund type")}
             </legend>
             <label class="flex items-center gap-2 text-token-sm">
@@ -126,12 +126,12 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.RefundModal do
           >
             <%!-- The tag sits on the side the locale writes the symbol. --%>
             <:leading_icon :if={!Money.symbol_after?(Gettext.get_locale(TymeslotWeb.Gettext))}>
-              <span class="text-tymeslot-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
+              <span class="text-bookdesk-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
                 {Money.symbol(@payment.currency)}
               </span>
             </:leading_icon>
             <:trailing_icon :if={Money.symbol_after?(Gettext.get_locale(TymeslotWeb.Gettext))}>
-              <span class="text-tymeslot-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
+              <span class="text-bookdesk-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
                 {String.trim(Money.symbol(@payment.currency))}
               </span>
             </:trailing_icon>

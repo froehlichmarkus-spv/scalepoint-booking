@@ -51,13 +51,13 @@ defmodule TymeslotWeb.Components.Shared.TokenPage do
   def invalid(assigns) do
     ~H"""
     <.shell legal_links={@legal_links}>
-      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-tymeslot-100 text-tymeslot-500">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-bookdesk-100 text-bookdesk-500">
         <.icon name="hero-link-slash" class="h-9 w-9" />
       </div>
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "This link is no longer valid")}
       </h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">{@body}</p>
+      <p class="mt-2 text-token-base text-bookdesk-600">{@body}</p>
     </.shell>
     """
   end
@@ -73,10 +73,10 @@ defmodule TymeslotWeb.Components.Shared.TokenPage do
       <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-amber-100 text-amber-600">
         <.icon name="hero-clock" class="h-9 w-9" />
       </div>
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "Too many attempts")}
       </h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext("booking_manage", "Please wait a moment and try again.")}
       </p>
     </.shell>

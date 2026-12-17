@@ -69,7 +69,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PageSettingsComponent do
       </.section_header>
 
       <.card padding={:lg} class="space-y-6">
-        <p :if={@draft} class="text-token-sm text-tymeslot-600" data-testid="page-draft-note">
+        <p :if={@draft} class="text-token-sm text-bookdesk-600" data-testid="page-draft-note">
           {dgettext(
             "dashboard_booking_pages",
             "This page is a draft: visitors cannot open it yet. It goes live once it lists a meeting type that can be booked. Until then, only you can see it through Live Preview."
@@ -120,7 +120,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PageSettingsComponent do
               </:description>
             </.input>
           </fieldset>
-          <p class="text-token-xs text-tymeslot-500">
+          <p class="text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_booking_pages",
               "You can change the address at any time: the old one keeps leading to this page."
@@ -137,7 +137,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PageSettingsComponent do
         <div :if={!@page} class="space-y-2">
           <p class="label">{dgettext("dashboard_booking_pages", "Address")}</p>
           <div class="flex flex-wrap items-center gap-3">
-            <code class="text-token-sm font-semibold text-tymeslot-700 break-all">
+            <code class="text-token-sm font-semibold text-bookdesk-700 break-all">
               {page_url(@profile, @page)}
             </code>
             <.link_actions id={@id} url={page_url(@profile, @page)} draft={@draft} />
@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PageSettingsComponent do
 
         <fieldset disabled={@read_only} class="min-w-0 m-0 p-0 border-0 space-y-3">
           <p class="label">{dgettext("dashboard_booking_pages", "Meeting types on this page")}</p>
-          <p :if={@meeting_types == []} class="text-token-sm text-tymeslot-500">
+          <p :if={@meeting_types == []} class="text-token-sm text-bookdesk-500">
             {dgettext("dashboard_booking_pages", "No meeting types yet.")}
           </p>
           <%!-- Switches, as in the meeting type editor: each one writes at
@@ -170,7 +170,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PageSettingsComponent do
           </div>
         </fieldset>
 
-        <div :if={@page} class="pt-4 border-t border-tymeslot-100">
+        <div :if={@page} class="pt-4 border-t border-bookdesk-100">
           <.action_button
             type="button"
             variant={:danger}

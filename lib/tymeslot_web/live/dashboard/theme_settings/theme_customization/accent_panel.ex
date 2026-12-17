@@ -62,7 +62,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.AccentPanel do
               do:
                 "bg-turquoise-50 border-turquoise-300 text-turquoise-700 shadow-sm shadow-turquoise-500/10",
               else:
-                "bg-tymeslot-50 border-transparent text-tymeslot-600 hover:bg-tymeslot-100 hover:border-tymeslot-200"
+                "bg-bookdesk-50 border-transparent text-bookdesk-600 hover:bg-bookdesk-100 hover:border-bookdesk-200"
             )
           ]}
         >
@@ -84,7 +84,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.AccentPanel do
             "flex flex-col items-center gap-2 p-3 rounded-token-2xl border-2 transition-all duration-300",
             if(@choice == id,
               do: "bg-turquoise-50 border-turquoise-400 shadow-lg shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -100,7 +100,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.AccentPanel do
           ></span>
           <span class={[
             "text-token-2xs font-black uppercase tracking-widest",
-            if(@choice == id, do: "text-turquoise-700", else: "text-tymeslot-500")
+            if(@choice == id, do: "text-turquoise-700", else: "text-bookdesk-500")
           ]}>
             {preset_name(preset)}
           </span>
@@ -109,7 +109,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.AccentPanel do
 
       <div
         :if={@custom and @accent_picker_open}
-        class="mt-6 animate-fade-in-up rounded-token-2xl border-2 border-tymeslot-50 bg-tymeslot-50/50 p-4"
+        class="mt-6 animate-fade-in-up rounded-token-2xl border-2 border-bookdesk-50 bg-bookdesk-50/50 p-4"
       >
         <.colour_picker_widget
           id="custom-accent-picker"

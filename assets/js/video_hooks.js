@@ -69,8 +69,8 @@ const setupConnectionFallback = (connection, onSlow) => {
 // private mode, cookies blocked), hence the try/catch on every access — a
 // visitor who cannot persist the choice still gets a working button for the
 // current page.
-const MOTION_STORAGE_KEY = 'tymeslot:background-motion';
-const MOTION_EVENT = 'tymeslot:background-motion';
+const MOTION_STORAGE_KEY = 'bookdesk:background-motion';
+const MOTION_EVENT = 'bookdesk:background-motion';
 const TOGGLE_ID = 'background-motion-toggle';
 
 export const backgroundMotionStopped = () => {

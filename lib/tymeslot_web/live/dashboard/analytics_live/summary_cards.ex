@@ -68,19 +68,19 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.SummaryCards do
   defp stat_card(assigns) do
     ~H"""
     <.card class="flex h-full flex-col" {@rest}>
-      <div class="text-token-sm font-black uppercase tracking-widest text-tymeslot-400">
+      <div class="text-token-sm font-black uppercase tracking-widest text-bookdesk-400">
         {@label}
       </div>
       <div class="mt-auto pt-3">
         <div
           :if={@loading?}
-          class="h-9 w-20 animate-pulse rounded-token-md bg-tymeslot-100"
+          class="h-9 w-20 animate-pulse rounded-token-md bg-bookdesk-100"
           aria-hidden="true"
         >
         </div>
         <div
           :if={!@loading?}
-          class="text-token-3xl font-black tracking-tight tabular-nums text-tymeslot-900"
+          class="text-token-3xl font-black tracking-tight tabular-nums text-bookdesk-900"
         >
           <span aria-hidden={@value_label && "true"}>{@value}</span>
           <span :if={@value_label} class="sr-only">{@value_label}</span>

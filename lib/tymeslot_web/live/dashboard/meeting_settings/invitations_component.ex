@@ -211,7 +211,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.InvitationsComponent do
           icon="hero-envelope"
           title={dgettext("dashboard_meeting_types", "Invitation links")}
         />
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_meeting_types",
             "Each link books one appointment. Tymeslot sends no email: copy the link and send it yourself."
@@ -295,18 +295,18 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.InvitationsComponent do
             "flex flex-wrap items-center gap-3 rounded-token-xl border-2 px-4 py-3",
             if(entry.invitation.id == @created_id,
               do: "border-turquoise-300 bg-turquoise-50",
-              else: "border-tymeslot-100 bg-white"
+              else: "border-bookdesk-100 bg-white"
             )
           ]}
         >
           <div class="flex-1 min-w-[12rem] space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-medium text-tymeslot-900 truncate">
+              <span class="font-medium text-bookdesk-900 truncate">
                 {invitee(entry.invitation)}
               </span>
               <.status_pill status={entry.status} />
             </div>
-            <p class="text-token-sm text-tymeslot-500 space-x-2">
+            <p class="text-token-sm text-bookdesk-500 space-x-2">
               <span :if={entry.invitation.name && entry.invitation.email}>
                 {entry.invitation.email}
               </span>
@@ -371,7 +371,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.InvitationsComponent do
           </div>
           <p
             :if={entry.status == :available and not is_binary(entry.invitation.token)}
-            class="basis-full text-token-sm text-tymeslot-600"
+            class="basis-full text-token-sm text-bookdesk-600"
             data-testid="invitation-token-unavailable"
           >
             {dgettext(
@@ -382,7 +382,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.InvitationsComponent do
         </li>
       </ul>
 
-      <p :if={@more?} class="text-token-sm text-tymeslot-500" data-testid="invitations-truncated">
+      <p :if={@more?} class="text-token-sm text-bookdesk-500" data-testid="invitations-truncated">
         {dgettext("dashboard_meeting_types", "Showing the latest 100 invitations.")}
       </p>
 

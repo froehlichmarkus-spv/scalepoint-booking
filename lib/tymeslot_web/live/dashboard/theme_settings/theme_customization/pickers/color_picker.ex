@@ -39,7 +39,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ColorPi
     ~H"""
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="text-token-sm font-black text-tymeslot-400 uppercase tracking-widest">
+        <p class="text-token-sm font-black text-bookdesk-400 uppercase tracking-widest">
           {dgettext("dashboard_appearance", "Select a solid colour")}
         </p>
         <div class="flex flex-wrap items-center gap-3">
@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ColorPi
                 do:
                   "bg-turquoise-50 border-turquoise-300 text-turquoise-700 shadow-sm shadow-turquoise-500/10",
                 else:
-                  "bg-tymeslot-50 border-transparent text-tymeslot-600 hover:bg-tymeslot-100 hover:border-tymeslot-200"
+                  "bg-bookdesk-50 border-transparent text-bookdesk-600 hover:bg-bookdesk-100 hover:border-bookdesk-200"
               )
             ]}
           >
@@ -86,7 +86,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ColorPi
               "w-14 h-14 rounded-token-2xl border-4 transition-all duration-300 shadow-sm transform hover:scale-110",
               if(@customization.settings["background_value"] == color,
                 do: "border-turquoise-400 shadow-xl shadow-turquoise-500/20 scale-110",
-                else: "border-tymeslot-50 hover:border-turquoise-200"
+                else: "border-bookdesk-50 hover:border-turquoise-200"
               )
             ]}
             style={"background-color: #{color}"}
@@ -97,7 +97,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ColorPi
             phx-target={@myself}
           >
             <%= if @customization.settings["background_value"] == color do %>
-              <div class="bg-white rounded-token-full p-1 w-6 h-6 mx-auto flex items-center justify-center shadow-lg ring-1 ring-tymeslot-100">
+              <div class="bg-white rounded-token-full p-1 w-6 h-6 mx-auto flex items-center justify-center shadow-lg ring-1 ring-bookdesk-100">
                 <.icon name="hero-check-mini" class="w-4 h-4 text-turquoise-600" />
               </div>
             <% end %>
@@ -106,7 +106,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.ColorPi
       </div>
 
       <%= if @custom_picker_open do %>
-        <div class="animate-fade-in-up rounded-token-2xl border-2 border-tymeslot-50 bg-tymeslot-50/50 p-4">
+        <div class="animate-fade-in-up rounded-token-2xl border-2 border-bookdesk-50 bg-bookdesk-50/50 p-4">
           <.colour_picker_widget
             id="custom-background-picker"
             target={@myself}

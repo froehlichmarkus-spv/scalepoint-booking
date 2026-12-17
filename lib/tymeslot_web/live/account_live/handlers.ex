@@ -82,10 +82,13 @@ defmodule TymeslotWeb.AccountLive.Handlers do
         # default chain (`:ambient_locale`) when the preference was cleared
         # ("Automatic"). The flash mirrors that same resolution so it, too,
         # reads in the new language.
+        saved = updated_user.locale
+        locale_param = if saved in [nil, ""], do: "auto", else: saved
+
         {:noreply,
          socket
          |> LiveView.put_flash(:info, dgettext("account", "Language preference saved."))
-         |> LiveView.push_navigate(to: ~p"/dashboard/account")}
+         |> LiveView.push_navigate(to: ~p"/dashboard/account?#{[locale: locale_param]}")}
 
       {:error, _changeset} ->
         {:noreply,

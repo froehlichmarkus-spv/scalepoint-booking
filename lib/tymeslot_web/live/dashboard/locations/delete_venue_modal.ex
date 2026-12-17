@@ -94,7 +94,7 @@ defmodule TymeslotWeb.Dashboard.Locations.DeleteVenueModal do
             </div>
           </.info_box>
 
-          <p class="text-token-sm text-tymeslot-500">
+          <p class="text-token-sm text-bookdesk-500">
             {dgettext(
               "dashboard_meeting_types",
               "Meetings already booked there keep their address. This cannot be undone."

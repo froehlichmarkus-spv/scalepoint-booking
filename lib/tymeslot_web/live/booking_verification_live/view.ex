@@ -31,7 +31,7 @@ defmodule TymeslotWeb.BookingVerificationLive.View do
   @spec page(map()) :: Phoenix.LiveView.Rendered.t()
   def page(assigns) do
     ~H"""
-    <div lang={@locale} class="min-h-screen bg-tymeslot-50 px-4 py-12">
+    <div lang={@locale} class="min-h-screen bg-bookdesk-50 px-4 py-12">
       <div class="mx-auto w-full max-w-2xl">
         <.glass_morphism_card>
           <div class="p-6 sm:p-8">
@@ -127,7 +127,7 @@ defmodule TymeslotWeb.BookingVerificationLive.View do
 
       <h1 class="display-md mt-6">{outcome_title(@state, @seat)}</h1>
 
-      <p class="mt-3 text-token-base text-tymeslot-600">
+      <p class="mt-3 text-token-base text-bookdesk-600">
         {outcome_body(@state, @meeting, @seat)}
       </p>
 

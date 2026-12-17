@@ -206,7 +206,7 @@ defmodule TymeslotWeb.Components.DashboardLayout do
                   class={[
                     "lg:hidden dashboard-mobile-menu-toggle flex items-center justify-center",
                     if(@compact, do: "w-11 h-11", else: "w-12 h-12"),
-                    "rounded-token-xl bg-tymeslot-50 border-2 border-tymeslot-100 hover:bg-turquoise-50 hover:border-turquoise-100 transition-all shrink-0"
+                    "rounded-token-xl bg-bookdesk-50 border-2 border-bookdesk-100 hover:bg-turquoise-50 hover:border-turquoise-100 transition-all shrink-0"
                   ]}
                   phx-click={
                     JS.toggle_class("dashboard-sidebar-open", to: "#dashboard-sidebar")
@@ -217,7 +217,7 @@ defmodule TymeslotWeb.Components.DashboardLayout do
                   aria-controls="dashboard-sidebar"
                   aria-expanded="false"
                 >
-                  <.icon name="hero-bars-3" class="w-6 h-6 text-tymeslot-700" />
+                  <.icon name="hero-bars-3" class="w-6 h-6 text-bookdesk-700" />
                 </button>
               <% end %>
 

@@ -47,7 +47,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneTabs do
     <nav
       id="calendar-tabs"
       aria-label={dgettext("dashboard_calendar", "Views")}
-      class="cal-tabs flex shrink-0 border-t border-tymeslot-200 bg-white sm:hidden"
+      class="cal-tabs flex shrink-0 border-t border-bookdesk-200 bg-white sm:hidden"
     >
       <button
         :for={tab <- @tabs}
@@ -60,7 +60,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PhoneTabs do
           "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400",
           if(current?(tab, @view),
             do: "text-turquoise-700",
-            else: "text-tymeslot-500 hover:text-tymeslot-800"
+            else: "text-bookdesk-500 hover:text-bookdesk-800"
           )
         ]}
       >

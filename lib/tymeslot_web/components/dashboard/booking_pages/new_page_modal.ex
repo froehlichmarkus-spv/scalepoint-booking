@@ -82,7 +82,7 @@ defmodule TymeslotWeb.Components.Dashboard.BookingPages.NewPageModal do
             />
           </:description>
         </.input>
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_booking_pages",
             "The page starts with your main page's theme and colours, its own texts switched off, and no meeting types."

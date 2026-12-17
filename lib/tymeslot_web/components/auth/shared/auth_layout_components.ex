@@ -6,6 +6,8 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
   use TymeslotWeb, :html
   use Gettext, backend: TymeslotWeb.Gettext
 
+  import TymeslotWeb.Components.LocaleSwitch
+
   # `video: false` is for a page served by a plain controller, where no hook
   # mounts: the video would download and never play, and the motion toggle
   # would do nothing. It gets the static fallback gradient instead.
@@ -22,13 +24,15 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
   @spec auth_card_layout(map()) :: Phoenix.LiveView.Rendered.t()
   def auth_card_layout(assigns) do
     ~H"""
-    <div class="gos-auth" data-m="booking" id="main" data-video={to_string(@video)}>
+    <main class="gos-auth" data-m="booking" id="main" data-video={to_string(@video)}>
       <aside class="gos-auth-art" aria-hidden="true">
         <p class="mod-chip">
           <.icon name="hero-calendar-days" class="gos-icon" /> BookDesk24
         </p>
         <div class="claim">
-          <h2>{dgettext("auth", "From \"sounds interesting\" to a booked slot.")}</h2>
+          <p class="claim-title">
+            {dgettext("auth", "From \"sounds interesting\" to a booked slot.")}
+          </p>
           <p>
             {dgettext(
               "auth",
@@ -53,6 +57,7 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
       </aside>
       <div class="gos-auth-main">
         <div class="gos-auth-top">
+          <.locale_switch />
           {if @footer != [], do: render_slot(@footer)}
         </div>
         <div class="gos-auth-form">
@@ -130,7 +135,7 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
           </a>
         </div>
       </div>
-    </div>
+    </main>
     """
   end
 
@@ -144,7 +149,7 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
 
     ~H"""
     <div class="text-center">
-      <span class="text-sm text-tymeslot-500 font-bold">{@prompt}</span>
+      <span class="text-sm text-bookdesk-500 font-bold">{@prompt}</span>
       <%= if assigns[:"phx-click"] do %>
         <button
           type="button"

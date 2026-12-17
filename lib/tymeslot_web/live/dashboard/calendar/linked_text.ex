@@ -158,10 +158,10 @@ defmodule TymeslotWeb.Dashboard.Calendar.LinkedText do
   def read_only_field(assigns) do
     ~H"""
     <div :if={is_binary(@text) and String.trim(@text) != ""} id={@id}>
-      <p class="mb-1 text-token-sm font-medium text-tymeslot-700">{@label}</p>
+      <p class="mb-1 text-token-sm font-medium text-bookdesk-700">{@label}</p>
       <.linked_text
         text={@text}
-        class="block whitespace-pre-line break-words text-token-sm text-tymeslot-900"
+        class="block whitespace-pre-line break-words text-token-sm text-bookdesk-900"
       />
     </div>
     """

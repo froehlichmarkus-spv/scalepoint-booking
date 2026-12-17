@@ -14,7 +14,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.ConnectCta do
   def connect_cta(assigns) do
     ~H"""
     <.detail_card title={dgettext("dashboard_payments", "Connect Stripe")}>
-      <p class="text-tymeslot-700 mb-6">
+      <p class="text-bookdesk-700 mb-6">
         {dgettext(
           "dashboard_payments",
           "Connect your Stripe account, or create one, to charge for meetings. Money goes directly to your Stripe account."

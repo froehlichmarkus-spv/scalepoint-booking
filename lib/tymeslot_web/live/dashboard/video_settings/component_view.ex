@@ -58,7 +58,7 @@ defmodule TymeslotWeb.Dashboard.VideoSettings.ComponentView do
             <%= if active_integrations != [] do %>
               <div class="space-y-3">
                 <%= if show_section_headers do %>
-                  <h2 class="text-token-lg font-semibold text-tymeslot-900">
+                  <h2 class="text-token-lg font-semibold text-bookdesk-900">
                     {dgettext("dashboard_video", "Active Video Integrations")}
                   </h2>
                 <% end %>
@@ -79,7 +79,7 @@ defmodule TymeslotWeb.Dashboard.VideoSettings.ComponentView do
             <%= if inactive_integrations != [] do %>
               <div class="space-y-3">
                 <%= if show_section_headers do %>
-                  <h2 class="text-token-lg font-semibold text-tymeslot-500">
+                  <h2 class="text-token-lg font-semibold text-bookdesk-500">
                     {dgettext("dashboard_video", "Inactive Video Integrations")}
                   </h2>
                 <% end %>

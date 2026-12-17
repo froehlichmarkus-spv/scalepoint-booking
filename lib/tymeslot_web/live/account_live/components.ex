@@ -22,10 +22,10 @@ defmodule TymeslotWeb.AccountLive.Components do
   def security_header(assigns) do
     ~H"""
     <div class="flex items-center mb-8">
-      <div class="text-tymeslot-600 mr-3">
+      <div class="text-bookdesk-600 mr-3">
         <.icon name="hero-shield-check" class="w-8 h-8" />
       </div>
-      <h1 class="text-3xl font-bold text-tymeslot-800">{dgettext("account", "Account Security")}</h1>
+      <h1 class="text-3xl font-bold text-bookdesk-800">{dgettext("account", "Account Security")}</h1>
     </div>
     """
   end
@@ -137,8 +137,8 @@ defmodule TymeslotWeb.AccountLive.Components do
     ~H"""
     <div class={card_classes(false)}>
       <div class="mb-4">
-        <h3 class="text-lg font-medium text-tymeslot-800">{dgettext("account", "Language")}</h3>
-        <p class="text-sm text-tymeslot-600 mt-1">
+        <h3 class="text-lg font-medium text-bookdesk-800">{dgettext("account", "Language")}</h3>
+        <p class="text-sm text-bookdesk-600 mt-1">
           {dgettext(
             "account",
             "Choose the language for your dashboard. Automatic follows your browser's preference."
@@ -205,29 +205,29 @@ defmodule TymeslotWeb.AccountLive.Components do
   @spec card_header(map) :: Phoenix.LiveView.Rendered.t()
   defp card_header(assigns) do
     ~H"""
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <%!-- min-w-0 lets this column shrink below its widest word, and the
-           addresses break anywhere, so a long email wraps instead of pushing
-           the action button off a narrow screen. --%>
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <%!-- The action sits under the address on a phone, so the address keeps
+           the card width and breaks on a character only when it still does
+           not fit. --%>
       <div class="min-w-0">
-        <h3 class="text-lg font-medium text-tymeslot-800">{@title}</h3>
+        <h3 class="text-lg font-medium text-bookdesk-800">{@title}</h3>
         <%= if @current_value do %>
-          <p class="text-sm text-tymeslot-600 mt-1">
+          <p class="text-sm text-bookdesk-600 mt-1">
             {dgettext("account", "Current email:")}
-            <span class="font-medium text-tymeslot-800 break-all">{@current_value}</span>
+            <span class="font-medium text-bookdesk-800 break-words">{@current_value}</span>
           </p>
         <% end %>
         <%= if @pending_email do %>
           <p class="text-sm text-amber-600 mt-1">
             {dgettext("account", "Pending change to:")}
-            <span class="font-medium break-all">{@pending_email}</span>
+            <span class="font-medium break-words">{@pending_email}</span>
           </p>
         <% end %>
         <%= if @subtitle do %>
-          <p class="text-sm text-tymeslot-600 mt-1">{@subtitle}</p>
+          <p class="text-sm text-bookdesk-600 mt-1">{@subtitle}</p>
         <% end %>
         <%= if @description do %>
-          <p class="text-sm text-tymeslot-500 mt-2">{@description}</p>
+          <p class="text-sm text-bookdesk-500 mt-2">{@description}</p>
         <% end %>
       </div>
       <.card_toggle_button

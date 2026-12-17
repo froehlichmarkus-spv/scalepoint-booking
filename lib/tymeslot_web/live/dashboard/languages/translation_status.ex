@@ -151,7 +151,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationStatus do
 
     ~H"""
     <.card variant={:muted} padding={:xs} class={@class} data-testid="translation-strip">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-token-sm text-tymeslot-700">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-token-sm text-bookdesk-700">
         <div class="flex min-w-0 grow basis-64 items-start gap-3">
           <.icon name="hero-globe-alt" class="w-5 h-5 shrink-0 text-turquoise-600" />
           <p class="min-w-0 flex-1">

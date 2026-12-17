@@ -34,13 +34,13 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.SourcesTable do
 
     ~H"""
     <.card padding={:none} class="overflow-hidden" data-testid="analytics-sources">
-      <div class="px-6 pt-6 pb-4 text-token-xs font-black uppercase tracking-widest text-tymeslot-400">
+      <div class="px-6 pt-6 pb-4 text-token-xs font-black uppercase tracking-widest text-bookdesk-400">
         {dgettext("dashboard_analytics", "Traffic sources")}
       </div>
       <div :if={@loading?} class="space-y-3 p-4" aria-hidden="true">
         <div
           :for={i <- 1..3}
-          class="h-6 w-full animate-pulse rounded-token-md bg-tymeslot-100"
+          class="h-6 w-full animate-pulse rounded-token-md bg-bookdesk-100"
           id={"src-skeleton-#{i}"}
         >
         </div>
@@ -56,8 +56,8 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.SourcesTable do
       />
 
       <table :if={!@loading? and @rows != []} class="hidden w-full text-token-sm sm:table">
-        <thead class="bg-tymeslot-50">
-          <tr class="text-token-xs font-black uppercase tracking-widest text-tymeslot-400">
+        <thead class="bg-bookdesk-50">
+          <tr class="text-token-xs font-black uppercase tracking-widest text-bookdesk-400">
             <th class="px-4 py-3 text-left">{dgettext("dashboard_analytics", "Source")}</th>
             <th class="px-4 py-3 text-right">{dgettext("dashboard_analytics", "Visits")}</th>
             <th class="px-4 py-3 text-right">{dgettext("dashboard_analytics", "Bookings")}</th>
@@ -65,7 +65,7 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.SourcesTable do
           </tr>
         </thead>
         <tbody>
-          <tr :for={row <- @rows} class="border-t border-tymeslot-100 text-tymeslot-900">
+          <tr :for={row <- @rows} class="border-t border-bookdesk-100 text-bookdesk-900">
             <td class="px-4 py-3">{row.label}</td>
             <td class="px-4 py-3 text-right tabular-nums">{row.visits}</td>
             <td class="px-4 py-3 text-right tabular-nums">{row.bookings}</td>
@@ -75,21 +75,21 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.SourcesTable do
       </table>
 
       <%!-- Stacked cards below the sm breakpoint --%>
-      <div :if={!@loading? and @rows != []} class="divide-y divide-tymeslot-100 sm:hidden">
+      <div :if={!@loading? and @rows != []} class="divide-y divide-bookdesk-100 sm:hidden">
         <div :for={row <- @rows} class="px-4 py-3">
-          <div class="font-semibold text-tymeslot-900">{row.label}</div>
+          <div class="font-semibold text-bookdesk-900">{row.label}</div>
           <dl class="mt-2 grid grid-cols-3 gap-2 text-token-xs">
             <div>
-              <dt class="text-tymeslot-400">{dgettext("dashboard_analytics", "Visits")}</dt>
-              <dd class="tabular-nums font-semibold text-tymeslot-900">{row.visits}</dd>
+              <dt class="text-bookdesk-400">{dgettext("dashboard_analytics", "Visits")}</dt>
+              <dd class="tabular-nums font-semibold text-bookdesk-900">{row.visits}</dd>
             </div>
             <div>
-              <dt class="text-tymeslot-400">{dgettext("dashboard_analytics", "Bookings")}</dt>
-              <dd class="tabular-nums font-semibold text-tymeslot-900">{row.bookings}</dd>
+              <dt class="text-bookdesk-400">{dgettext("dashboard_analytics", "Bookings")}</dt>
+              <dd class="tabular-nums font-semibold text-bookdesk-900">{row.bookings}</dd>
             </div>
             <div>
-              <dt class="text-tymeslot-400">{dgettext("dashboard_analytics", "Conversion")}</dt>
-              <dd class="tabular-nums font-semibold text-tymeslot-900">{row.conversion}%</dd>
+              <dt class="text-bookdesk-400">{dgettext("dashboard_analytics", "Conversion")}</dt>
+              <dd class="tabular-nums font-semibold text-bookdesk-900">{row.conversion}%</dd>
             </div>
           </dl>
         </div>

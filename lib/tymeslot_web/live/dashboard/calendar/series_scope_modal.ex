@@ -37,7 +37,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.SeriesScopeModal do
       on_cancel={JS.push("calendar:cancel_scope", target: @target)}
     >
       <p>{question(@prompt)}</p>
-      <p :if={@prompt.kind == :timing} id="calendar-scope-undo-note" class="text-tymeslot-500">
+      <p :if={@prompt.kind == :timing} id="calendar-scope-undo-note" class="text-bookdesk-500">
         {dgettext("dashboard_calendar_recurrence", "Only “This event” can be undone.")}
       </p>
       <:actions>

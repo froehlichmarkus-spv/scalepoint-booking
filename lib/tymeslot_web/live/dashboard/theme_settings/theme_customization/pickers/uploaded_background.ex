@@ -34,7 +34,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.Uploade
 
     ~H"""
     <div :if={@url} class="space-y-4" data-testid={"uploaded-#{@kind_name}"}>
-      <p class="text-token-sm font-black text-tymeslot-400 uppercase tracking-widest">
+      <p class="text-token-sm font-black text-bookdesk-400 uppercase tracking-widest">
         {dgettext("dashboard_appearance", "Your upload")}
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
@@ -45,7 +45,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.Uploade
             if(@shown?,
               do: "border-turquoise-400 shadow-2xl shadow-turquoise-500/20",
               else:
-                "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-tymeslot-200/50"
+                "border-white hover:border-turquoise-200 hover:shadow-xl hover:shadow-bookdesk-200/50"
             )
           ]}
           aria-pressed={to_string(@shown?)}
@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.Uploade
           phx-target={@myself}
           data-testid={"show-uploaded-#{@kind_name}"}
         >
-          <div class="aspect-video relative overflow-hidden bg-tymeslot-900">
+          <div class="aspect-video relative overflow-hidden bg-bookdesk-900">
             <img
               :if={@kind == :image}
               src={@url}
@@ -79,12 +79,12 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.Pickers.Uploade
             </div>
           </div>
           <div class={["p-5 text-left", if(@shown?, do: "bg-turquoise-50", else: "bg-white")]}>
-            <p class="text-token-base font-black text-tymeslot-900 tracking-tight">
+            <p class="text-token-base font-black text-bookdesk-900 tracking-tight">
               {if @kind == :image,
                 do: dgettext("dashboard_appearance", "Your uploaded image"),
                 else: dgettext("dashboard_appearance", "Your uploaded video")}
             </p>
-            <p class="text-token-xs text-tymeslot-500 font-bold mt-1">
+            <p class="text-token-xs text-bookdesk-500 font-bold mt-1">
               {dgettext("dashboard_appearance", "Kept until you replace or remove it.")}
             </p>
           </div>

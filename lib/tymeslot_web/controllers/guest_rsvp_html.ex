@@ -23,13 +23,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
     <TokenPage.shell legal_links={assigns[:legal_links]}>
       <.rsvp_badge accepted?={accepting?} />
 
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {if accepting?,
           do: dgettext("booking_manage", "You're about to accept"),
           else: dgettext("booking_manage", "You're about to decline")}
       </h1>
 
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {if accepting? do
           dgettext("booking_manage", "Confirm to let %{name} know you'll be attending.",
             name: @meeting.organizer_name
@@ -71,13 +71,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
     <TokenPage.shell legal_links={assigns[:legal_links]}>
       <.rsvp_badge accepted?={accepted?} />
 
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {if accepted?,
           do: dgettext("booking_manage", "You're going!"),
           else: dgettext("booking_manage", "You've declined")}
       </h1>
 
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {if accepted? do
           dgettext("booking_manage", "Your response has been sent to %{name}.",
             name: @meeting.organizer_name
@@ -91,7 +91,7 @@ defmodule TymeslotWeb.GuestRsvpHTML do
 
       <.meeting_summary meeting={@meeting} timezone={@timezone} />
 
-      <p class="mt-6 text-token-sm text-tymeslot-500">
+      <p class="mt-6 text-token-sm text-bookdesk-500">
         {if accepted?,
           do: dgettext("booking_manage", "Changed your mind?"),
           else: dgettext("booking_manage", "Able to make it after all?")}
@@ -113,13 +113,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
   def closed(assigns) do
     ~H"""
     <TokenPage.shell legal_links={assigns[:legal_links]}>
-      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-tymeslot-100 text-tymeslot-500">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-bookdesk-100 text-bookdesk-500">
         <.icon name="hero-calendar-days" class="h-9 w-9" />
       </div>
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "This meeting is no longer taking responses")}
       </h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext(
           "booking_manage",
           "The meeting has already taken place, or it was cancelled or not confirmed. Please contact the meeting host."
@@ -137,13 +137,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
   def full(assigns) do
     ~H"""
     <TokenPage.shell legal_links={assigns[:legal_links]}>
-      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-tymeslot-100 text-tymeslot-500">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-bookdesk-100 text-bookdesk-500">
         <.icon name="hero-user-group" class="h-9 w-9" />
       </div>
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "This meeting is now fully booked")}
       </h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext(
           "booking_manage",
           "Your seat was given to someone else after you declined. Your answer stays as it was; please contact the person who invited you or the meeting host."
@@ -158,13 +158,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
   def invalid(assigns) do
     ~H"""
     <TokenPage.shell legal_links={assigns[:legal_links]}>
-      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-tymeslot-100 text-tymeslot-500">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-token-full bg-bookdesk-100 text-bookdesk-500">
         <.icon name="hero-link-slash" class="h-9 w-9" />
       </div>
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "This link is not valid")}
       </h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext(
           "booking_manage",
           "We couldn't find an invitation for this link. Please check that you copied the whole link from your email, or contact the meeting host."
@@ -199,13 +199,13 @@ defmodule TymeslotWeb.GuestRsvpHTML do
 
   defp meeting_summary(assigns) do
     ~H"""
-    <div class="mt-6 space-y-2 rounded-token-xl bg-tymeslot-50 p-5 text-left">
-      <p class="text-token-base font-semibold text-tymeslot-800">{@meeting.title}</p>
-      <p class="flex items-center gap-2 text-token-sm text-tymeslot-600">
+    <div class="mt-6 space-y-2 rounded-token-xl bg-bookdesk-50 p-5 text-left">
+      <p class="text-token-base font-semibold text-bookdesk-800">{@meeting.title}</p>
+      <p class="flex items-center gap-2 text-token-sm text-bookdesk-600">
         <.icon name="hero-calendar-mini" class="h-4 w-4 text-turquoise-500" />
         {MeetingTimeFormat.format_when(@meeting, @timezone)}
       </p>
-      <p class="flex items-center gap-2 text-token-sm text-tymeslot-600">
+      <p class="flex items-center gap-2 text-token-sm text-bookdesk-600">
         <.icon name="hero-user-mini" class="h-4 w-4 text-turquoise-500" />
         {dgettext("booking_manage", "Hosted by %{name}", name: @meeting.organizer_name)}
       </p>

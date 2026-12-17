@@ -79,7 +79,7 @@ defmodule TymeslotWeb.OnboardingLive.StageFrame do
       >
         <div class="stage-frame-bar" aria-hidden="true">
           <div class="stage-frame-address" data-role="stage-address">
-            <.icon name="hero-lock-closed-mini" class="w-4 h-4 shrink-0 text-tymeslot-400" />
+            <.icon name="hero-lock-closed-mini" class="w-4 h-4 shrink-0 text-bookdesk-400" />
             <%!-- The host gives way, never the name. --%>
             <span class="stage-address-text text-token-sm"><span class="truncate">{@host}</span><span class="shrink-0">{@name}</span></span>
             <.live_badge :if={@live} />

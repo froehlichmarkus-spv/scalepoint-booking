@@ -1,6 +1,6 @@
 # Deploy auf spv-crm
 
-Ziel ist der bestehende Server `37.27.9.176` (hel1, Ubuntu 24.04). Dort laufen Twenty CRM und das Oldorff-Portal. Dieses Stack kommt daneben. Es wird nichts davon neu gestartet, umkonfiguriert oder gelöscht.
+Ziel ist der bestehende Server `37.27.9.176` (hel1, Ubuntu 24.04). Dort laufen das CRM und das Oldorff-Portal. Dieses Stack kommt daneben. Es wird nichts davon neu gestartet, umkonfiguriert oder gelöscht.
 
 Ein Hetzner-Webhosting-Paket (PHP, kein Docker, kein dauerhafter Prozess) kann diese Software nicht ausführen.
 
@@ -73,7 +73,7 @@ Nimmt die Site aus Caddy und lädt neu. Container stoppen zusätzlich mit `SPV_S
 
 `deploy/brands/scalepoint.json` ist die produktive Marke und der Standard. `deploy/brands/neutral.json` ist die Vorlage BookDesk24 (`booking@bookdesk24.com`). Sie steht auf `enabled: false`. Die Domain ist nicht gekauft. Aktivierung, DNS und SMTP stehen in `docs/plans/bookdesk24.md`. `SEED_NEUTRAL_TENANT` bleibt in der Produktion `false`.
 
-Eine schon eingereihte Mail an `host@scheduler24.io` oder `host@meetdesk24.com` wird nicht mehr zugestellt. Wer die wartenden Jobs abbrechen will, tut das erst nach Freigabe und löscht dabei keine Benutzer:
+Eine schon eingereihte Mail an eine zurückgezogene Platzhalter-Adresse wird nicht mehr zugestellt. Wer die wartenden Jobs abbrechen will, tut das erst nach Freigabe und löscht dabei keine Benutzer:
 
 ```sh
 CONFIRM_SUPPRESS_SEED_MAIL=yes mix run -e 'Tymeslot.Emails.SeedMailSuppress.run()'

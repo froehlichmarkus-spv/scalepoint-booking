@@ -76,7 +76,7 @@ defmodule TymeslotWeb.AdminLive.Components.EmailBranding do
             aria-controls="email-brand-accent-picker"
             aria-label={dgettext("dashboard_admin", "Pick a colour")}
             aria-describedby="email-brand-accent-feedback"
-            class="h-9 w-12 shrink-0 rounded-token-lg border-2 border-tymeslot-100 cursor-pointer hover:border-tymeslot-200 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400/20"
+            class="h-9 w-12 shrink-0 rounded-token-lg border-2 border-bookdesk-100 cursor-pointer hover:border-bookdesk-200 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400/20"
             style={"background-color: #{@current}"}
           ></button>
           <%!-- raw-input: compact w-32 hex box inline with the small Save button, styled by SettingRow.text_input_classes like the other admin row controls --%>
@@ -97,7 +97,7 @@ defmodule TymeslotWeb.AdminLive.Components.EmailBranding do
 
         <div
           id="email-brand-accent-picker"
-          class="hidden rounded-token-2xl border-2 border-tymeslot-50 bg-tymeslot-50/50 p-4"
+          class="hidden rounded-token-2xl border-2 border-bookdesk-50 bg-bookdesk-50/50 p-4"
         >
           <.colour_picker_widget
             id="email-brand-accent-colour-picker"
@@ -153,7 +153,7 @@ defmodule TymeslotWeb.AdminLive.Components.EmailBranding do
       <div class="flex flex-col items-end gap-3 shrink-0">
         <div
           :if={@logo_url}
-          class="flex items-center gap-3 px-4 py-3 rounded-token-xl bg-tymeslot-50 border-2 border-tymeslot-100"
+          class="flex items-center gap-3 px-4 py-3 rounded-token-xl bg-bookdesk-50 border-2 border-bookdesk-100"
         >
           <img
             src={@logo_url}

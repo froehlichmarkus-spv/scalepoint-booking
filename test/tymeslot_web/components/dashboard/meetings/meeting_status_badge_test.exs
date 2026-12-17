@@ -33,12 +33,12 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingStatusBadgeTest do
 
   for {status, ends_in, label, tone} <- [
         {:cancelled, @future, "Cancelled", "bg-red-100"},
-        {:expired, @past, "Expired", "bg-tymeslot-100"},
+        {:expired, @past, "Expired", "bg-bookdesk-100"},
         {:reschedule_requested, @future, "Reschedule Requested", "bg-amber-100"},
         {:awaiting_approval, @future, "Awaiting your approval", "bg-amber-100"},
         {:awaiting_payment, @future, "Awaiting payment", "bg-amber-100"},
-        {:completed, @past, "Completed", "bg-tymeslot-100"},
-        {:confirmed, @past, "Completed", "bg-tymeslot-100"},
+        {:completed, @past, "Completed", "bg-bookdesk-100"},
+        {:confirmed, @past, "Completed", "bg-bookdesk-100"},
         {:confirmed, @future, "Scheduled", "bg-green-100"},
         {:pending, @future, "Scheduled", "bg-green-100"}
       ] do

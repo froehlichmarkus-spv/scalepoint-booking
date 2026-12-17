@@ -81,7 +81,7 @@ defmodule TymeslotWeb.Components.Shared.ReminderPicker do
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
         <%= if @reminders == [] do %>
-          <span class="text-token-sm text-tymeslot-500 italic">
+          <span class="text-token-sm text-bookdesk-500 italic">
             {dgettext("common", "No reminders configured.")}
           </span>
         <% else %>
@@ -160,7 +160,7 @@ defmodule TymeslotWeb.Components.Shared.ReminderPicker do
         <p
           :if={@limit_reached?}
           id={@event_prefix <> "reminder-limit-hint"}
-          class="text-token-xs text-tymeslot-500"
+          class="text-token-xs text-bookdesk-500"
         >
           {limit_message(@max_reminders)}
         </p>

@@ -82,13 +82,13 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.CustomConfig.Templ
 
   defp status_icon(%{status: :static} = assigns) do
     ~H"""
-    <Icons.icon name="hero-information-circle-mini" class="w-5 h-5 text-tymeslot-500" />
+    <Icons.icon name="hero-information-circle-mini" class="w-5 h-5 text-bookdesk-500" />
     """
   end
 
   defp status_icon(%{status: :empty} = assigns) do
     ~H"""
-    <Icons.icon name="hero-information-circle-mini" class="w-5 h-5 text-tymeslot-400" />
+    <Icons.icon name="hero-information-circle-mini" class="w-5 h-5 text-bookdesk-400" />
     """
   end
 
@@ -100,31 +100,31 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.CustomConfig.Templ
     do: "rounded-token-lg border border-amber-200 bg-amber-50"
 
   defp preview_container_class(:static),
-    do: "rounded-token-lg border border-tymeslot-200 bg-tymeslot-50"
+    do: "rounded-token-lg border border-bookdesk-200 bg-bookdesk-50"
 
   defp preview_container_class(:empty),
-    do: "rounded-token-lg border border-tymeslot-200 bg-tymeslot-50"
+    do: "rounded-token-lg border border-bookdesk-200 bg-bookdesk-50"
 
   # Title styling based on status
   defp status_title_class(:valid), do: "font-semibold text-turquoise-800"
   defp status_title_class(:warning), do: "font-semibold text-amber-800"
-  defp status_title_class(:static), do: "font-medium text-tymeslot-700"
-  defp status_title_class(:empty), do: "text-tymeslot-500 italic"
+  defp status_title_class(:static), do: "font-medium text-bookdesk-700"
+  defp status_title_class(:empty), do: "text-bookdesk-500 italic"
 
   # Message styling based on status
   defp message_class(:valid), do: "text-xs text-turquoise-700 leading-relaxed"
   defp message_class(:warning), do: "text-xs text-amber-700 leading-relaxed"
-  defp message_class(:static), do: "text-xs text-tymeslot-600 leading-relaxed"
-  defp message_class(:empty), do: "text-xs text-tymeslot-500 leading-relaxed italic"
+  defp message_class(:static), do: "text-xs text-bookdesk-600 leading-relaxed"
+  defp message_class(:empty), do: "text-xs text-bookdesk-500 leading-relaxed italic"
 
   # Preview code styling based on status
   defp preview_code_class(:valid),
     do:
-      "text-xs text-tymeslot-700 bg-white px-2.5 py-1.5 rounded border border-turquoise-100 break-all font-mono block mt-2"
+      "text-xs text-bookdesk-700 bg-white px-2.5 py-1.5 rounded border border-turquoise-100 break-all font-mono block mt-2"
 
   defp preview_code_class(:warning),
     do:
-      "text-xs text-tymeslot-700 bg-white px-2.5 py-1.5 rounded border border-amber-100 break-all font-mono block mt-2"
+      "text-xs text-bookdesk-700 bg-white px-2.5 py-1.5 rounded border border-amber-100 break-all font-mono block mt-2"
 
   defp preview_code_class(_code), do: ""
 end

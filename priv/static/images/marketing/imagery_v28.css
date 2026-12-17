@@ -10,6 +10,8 @@
 .hx-card::before{left:20px;right:20px;top:0}
 .hx-card .pv-tag{top:-34px;font-weight:600;box-shadow:0 0 0 1px rgba(17,30,50,.08),0 6px 14px -6px rgba(17,30,50,.3)}
 /* caption pill: square-ish tag, solid, ringed, so no photo pixel sits under its box */
+/* Hero caption sits under the composition so it never covers the booked card. */
+.hx-comp > .hx-cap{position:static;display:inline-block;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;margin:12px 0 0}
 .hx-cap{border-radius:8px;background:#fff;color:#33435A;font-weight:500;letter-spacing:.005em;padding:5px 9px;
  box-shadow:0 0 0 1px rgba(17,30,50,.06),0 4px 10px -4px rgba(17,30,50,.25);backdrop-filter:none}
 @media (max-width:960px){.hx-card{padding:4px;border-radius:14px}.hx-card picture,.hx-card img{border-radius:10px}}

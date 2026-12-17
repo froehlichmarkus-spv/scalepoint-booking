@@ -82,8 +82,8 @@ defmodule TymeslotWeb.Dashboard.Availability.ScheduleSwitcher do
             class={[
               "flex items-center gap-2 px-4 py-3 rounded-token-xl font-bold text-token-sm border-2 border-dashed transition-all duration-300",
               if(@can_create,
-                do: "text-tymeslot-600 border-tymeslot-300 hover:border-tymeslot-400 hover:bg-white",
-                else: "text-tymeslot-400 border-tymeslot-200 cursor-not-allowed"
+                do: "text-bookdesk-600 border-bookdesk-300 hover:border-bookdesk-400 hover:bg-white",
+                else: "text-bookdesk-400 border-bookdesk-200 cursor-not-allowed"
               )
             ]}
           >
@@ -104,7 +104,7 @@ defmodule TymeslotWeb.Dashboard.Availability.ScheduleSwitcher do
             on_close="close_schedule_menu"
             target={@myself}
             trigger_class="flex items-center justify-center w-8 h-8 rounded-token-lg text-white/80 hover:bg-white/20 hover:text-white transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-white/60"
-            class="bg-white border-2 border-tymeslot-100 rounded-token-xl shadow-lg py-1 w-56"
+            class="bg-white border-2 border-bookdesk-100 rounded-token-xl shadow-lg py-1 w-56"
             aria-label={dgettext("dashboard_availability", "Manage this schedule")}
           >
             <:trigger>
@@ -154,7 +154,7 @@ defmodule TymeslotWeb.Dashboard.Availability.ScheduleSwitcher do
         aria-labelledby={@selected_schedule && Navigation.tab_id(@tabs_id, @selected_schedule.id)}
         class="p-6 sm:p-8 space-y-8"
       >
-        <p class="text-token-sm text-tymeslot-500 font-medium">
+        <p class="text-token-sm text-bookdesk-500 font-medium">
           {usage_summary(@selected_schedule, @meeting_type_names)}
         </p>
 
@@ -163,7 +163,7 @@ defmodule TymeslotWeb.Dashboard.Availability.ScheduleSwitcher do
         <p
           :if={not @can_create}
           id="schedule-limit-hint"
-          class="-mt-6 text-token-sm text-tymeslot-400 font-medium"
+          class="-mt-6 text-token-sm text-bookdesk-400 font-medium"
         >
           {limit_message(@max_schedules)}
         </p>

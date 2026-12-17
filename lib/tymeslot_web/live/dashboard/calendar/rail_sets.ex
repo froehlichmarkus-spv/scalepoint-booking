@@ -54,7 +54,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailSets do
       <div class="mb-1 flex items-center gap-2">
         <h2
           id={"#{@id_prefix}-sets-heading"}
-          class="min-w-0 flex-1 text-token-xs font-semibold uppercase tracking-wide text-tymeslot-500"
+          class="min-w-0 flex-1 text-token-xs font-semibold uppercase tracking-wide text-bookdesk-500"
         >
           {dgettext("dashboard_calendar_power", "Calendar sets")}
         </h2>
@@ -69,7 +69,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailSets do
           phx-target={@target}
         />
       </div>
-      <p :if={@sets == [] and @editor != :new} class="text-token-sm text-tymeslot-500">
+      <p :if={@sets == [] and @editor != :new} class="text-token-sm text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_power",
           "Save the calendars you show as a set, then press its number to switch to it."
@@ -134,7 +134,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailSets do
         "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400",
         if(@pressed,
           do: "bg-turquoise-50 font-semibold text-turquoise-900",
-          else: "text-tymeslot-700 hover:bg-tymeslot-50"
+          else: "text-bookdesk-700 hover:bg-bookdesk-50"
         )
       ]}
     >

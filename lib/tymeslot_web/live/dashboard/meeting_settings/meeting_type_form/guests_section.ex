@@ -61,7 +61,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.GuestsSection do
 
       <p
         :if={@allow_guests and @group_bookings_enabled}
-        class="text-token-sm text-tymeslot-600"
+        class="text-token-sm text-bookdesk-600"
         data-testid="guests-take-seats"
       >
         {dgettext(

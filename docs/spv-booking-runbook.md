@@ -51,7 +51,7 @@ $SSH 'docker inspect -f "{{.RestartCount}} {{.State.Status}}" spv-booking-app'
 
 Erwartet: dreimal `200`, `0 running`. In den ersten etwa 30 Sekunden antworten `/healthcheck` und `/auth/login` mit `502`, weil `start-docker.sh` zuerst migriert und die Marken seedet. Nach etwa 45 Sekunden erneut prüfen, erst dann über einen Rollback entscheiden.
 
-Eingeloggte Plan-Seite ohne Passwort und ohne Formular: über `bin/tymeslot rpc` eine kurze Sitzung für den Testnutzer anlegen (`Tymeslot.Auth.Session.create_session/2`), das signierte Session-Cookie nur in eine Datei im Container schreiben, auf dem Server `curl -H "Cookie: _tymeslot_key=..." https://book.scalepoint-ventures.com/dashboard/plan` aufrufen, danach `Tymeslot.Auth.Session.delete_session/1` und die temporären Dateien löschen. Cookie und Token verlassen den Server nicht und werden nicht ausgegeben.
+Eingeloggte Plan-Seite ohne Passwort und ohne Formular: über `bin/tymeslot rpc` eine kurze Sitzung für den Testnutzer anlegen (`Tymeslot.Auth.Session.create_session/2`), das signierte Session-Cookie nur in eine Datei im Container schreiben, auf dem Server `curl -H "Cookie: _bookdesk_key=..." https://book.scalepoint-ventures.com/dashboard/plan` aufrufen, danach `Tymeslot.Auth.Session.delete_session/1` und die temporären Dateien löschen. Cookie und Token verlassen den Server nicht und werden nicht ausgegeben.
 
 ### 5. Zurück
 

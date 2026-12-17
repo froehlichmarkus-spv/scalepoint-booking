@@ -110,7 +110,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Select do
 
       <p
         :if={@description != []}
-        class="text-token-xs text-tymeslot-500 font-medium normal-case tracking-normal -mt-1 mb-2"
+        class="text-token-xs text-bookdesk-500 font-medium normal-case tracking-normal -mt-1 mb-2"
       >
         {render_slot(@description)}
       </p>
@@ -118,7 +118,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Select do
       <div class="relative group">
         <div
           :if={@icon}
-          class="select-icon absolute left-4 top-1/2 -translate-y-1/2 text-tymeslot-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none"
+          class="select-icon absolute left-4 top-1/2 -translate-y-1/2 text-bookdesk-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none"
         >
           <.icon name={@icon} class="w-5 h-5" />
         </div>
@@ -179,7 +179,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Select do
 
         <.icon
           name="hero-chevron-down"
-          class="select-chevron absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 stroke-[2.5] text-tymeslot-500 pointer-events-none"
+          class="select-chevron absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 stroke-[2.5] text-bookdesk-500 pointer-events-none"
         />
 
         <.dropdown_panel

@@ -36,7 +36,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.CustomQuestionsS
     ~H"""
     <section>
       <.card class="text-center">
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_meeting_questions",
             "Custom booking questions are not available on your current plan."
@@ -119,16 +119,16 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.CustomQuestionsS
               draggable="true"
             >
               <%!-- Drag handle --%>
-              <span class="drag-handle cursor-grab active:cursor-grabbing text-tymeslot-400 shrink-0">
+              <span class="drag-handle cursor-grab active:cursor-grabbing text-bookdesk-400 shrink-0">
                 <.icon name="hero-bars-2" class="w-4 h-4" />
               </span>
 
               <%!-- Question info --%>
               <div class="flex-1 min-w-0">
-                <span class="text-token-sm font-medium text-tymeslot-800 truncate block">
+                <span class="text-token-sm font-medium text-bookdesk-800 truncate block">
                   {q.label}
                 </span>
-                <span class="text-token-xs text-tymeslot-500">
+                <span class="text-token-xs text-bookdesk-500">
                   {human_type(q.type)}
                   <%= if q.required do %>
                     <span class="ml-1 text-token-xs text-turquoise-600 font-medium">

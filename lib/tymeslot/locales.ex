@@ -140,6 +140,45 @@ defmodule Tymeslot.Locales do
   end
 
   @doc """
+  The interface language a browser asks for on a first visit.
+
+  `tags` are `Accept-Language` or `navigator.languages` entries, highest
+  preference first. The first tag decides: a primary language of `de`
+  (`de`, `de-DE`, `de-AT`) resolves to `"de"`, and every other tag resolves
+  to `"en"`. A later `de` tag does not override a browser that asked for
+  something else first. Callers pass an empty list only when the browser
+  sent no language at all; that is not a signal, and this function then
+  returns `"en"` as well, so a caller that still has a configured fallback
+  should skip the call.
+
+      iex> Tymeslot.Locales.interface_locale(["de-AT", "en-US"])
+      "de"
+
+      iex> Tymeslot.Locales.interface_locale(["fr-FR", "en"])
+      "en"
+
+      iex> Tymeslot.Locales.interface_locale(["ja", "de"])
+      "en"
+  """
+  @spec interface_locale([term()]) :: String.t()
+  def interface_locale([first | _rest]),
+    do: if(primary_subtag(first) == "de", do: "de", else: "en")
+
+  def interface_locale(_tags), do: "en"
+
+  @doc "The primary language subtag of a BCP 47 tag, lowercased (`de-AT` → `de`)."
+  @spec primary_subtag(term()) :: String.t()
+  def primary_subtag(tag) when is_binary(tag) do
+    tag
+    |> String.trim()
+    |> String.downcase()
+    |> String.split(["-", "_", ";"], parts: 2)
+    |> hd()
+  end
+
+  def primary_subtag(_tag), do: ""
+
+  @doc """
   Returns the full list of supported locales from application configuration,
   each a `%{code:, name:, country_code:}` map. Returns an empty list if the
   configuration key is absent.

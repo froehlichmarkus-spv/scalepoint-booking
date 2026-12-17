@@ -227,7 +227,7 @@ defmodule TymeslotWeb.OnboardingLive.MeetingStep do
                 "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400",
                 if(day in @hours_form.days,
                   do: "bg-turquoise-700 border-turquoise-700 text-white",
-                  else: "bg-white border-tymeslot-200 text-tymeslot-500 hover:bg-tymeslot-50"
+                  else: "bg-white border-bookdesk-200 text-bookdesk-500 hover:bg-bookdesk-50"
                 )
               ]}
             >

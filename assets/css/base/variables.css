@@ -322,7 +322,7 @@
   --cal-surface: #ffffff;
   --cal-ink: #18181b;
   --cal-text: var(--color-neutral-900);
-  --cal-text-muted: var(--color-neutral-600);
+  --cal-text-muted: #3f4a5c;
   --cal-text-past: var(--color-neutral-700);
   --cal-line: var(--color-neutral-200);
   --cal-line-strong: var(--color-neutral-300);

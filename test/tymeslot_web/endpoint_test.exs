@@ -130,10 +130,10 @@ defmodule TymeslotWeb.EndpointTest do
   end
 
   describe "session cookie" do
-    test "response sets _tymeslot_key cookie", %{conn: conn} do
+    test "response sets _bookdesk_key cookie", %{conn: conn} do
       conn = get(conn, ~p"/auth/login")
 
-      assert %{"_tymeslot_key" => cookie} = conn.resp_cookies
+      assert %{"_bookdesk_key" => cookie} = conn.resp_cookies
 
       # The session cookie must stay unreadable to scripts and same-site.
       assert cookie.http_only

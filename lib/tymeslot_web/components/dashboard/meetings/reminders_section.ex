@@ -58,22 +58,22 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.RemindersSection do
             left: their reminders were dropped with the booking. --%>
       <div
         :if={@reminders != []}
-        class="mt-8 p-5 bg-tymeslot-50/50 rounded-token-2xl border-2 border-tymeslot-50"
+        class="mt-8 p-5 bg-bookdesk-50/50 rounded-token-2xl border-2 border-bookdesk-50"
       >
         <div class="flex gap-4 items-start mb-4">
-          <div class="w-8 h-8 rounded-token-lg bg-white shadow-sm flex items-center justify-center shrink-0 border border-tymeslot-100">
-            <Icons.icon name="hero-bell" class="w-4 h-4 text-tymeslot-400" />
+          <div class="w-8 h-8 rounded-token-lg bg-white shadow-sm flex items-center justify-center shrink-0 border border-bookdesk-100">
+            <Icons.icon name="hero-bell" class="w-4 h-4 text-bookdesk-400" />
           </div>
-          <p class="text-token-xs font-black text-tymeslot-400 uppercase tracking-widest mt-2">
+          <p class="text-token-xs font-black text-bookdesk-400 uppercase tracking-widest mt-2">
             {dgettext("dashboard_bookings", "Reminders")}
           </p>
         </div>
         <ul class="space-y-2.5">
           <li :for={reminder <- @reminders} class="flex items-center justify-between gap-3">
-            <span class="text-token-sm font-medium text-tymeslot-700">
+            <span class="text-token-sm font-medium text-bookdesk-700">
               {reminder_label(reminder)}
             </span>
-            <span class="text-token-xs font-bold text-tymeslot-500">
+            <span class="text-token-xs font-bold text-bookdesk-500">
               {reminder_status_label(reminder.status)}
             </span>
           </li>

@@ -26,7 +26,7 @@ defmodule TymeslotWeb.Dashboard.Automation.DeliveriesModal do
       <:header>
         <div class="flex flex-col">
           <span>{@webhook.name}</span>
-          <span class="text-tymeslot-500 font-medium font-mono text-token-xs mt-1">{@webhook.url}</span>
+          <span class="text-bookdesk-500 font-medium font-mono text-token-xs mt-1">{@webhook.url}</span>
         </div>
       </:header>
 
@@ -40,7 +40,7 @@ defmodule TymeslotWeb.Dashboard.Automation.DeliveriesModal do
             class="mb-4"
           >
             <:actions>
-              <div class="flex items-center gap-1.5 text-token-xs text-tymeslot-500 font-medium bg-tymeslot-50 px-2 py-1 rounded-token-lg border border-tymeslot-100">
+              <div class="flex items-center gap-1.5 text-token-xs text-bookdesk-500 font-medium bg-bookdesk-50 px-2 py-1 rounded-token-lg border border-bookdesk-100">
                 <.icon name="hero-information-circle" class="w-3.5 h-3.5" />
                 {dgettext("dashboard_automation", "Test calls are not logged")}
               </div>

@@ -44,7 +44,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
       <ul :if={@guests != []} id="calendar-panel-guest-list" class="space-y-1">
         <li
           :for={{guest, reply} <- @rows}
-          class="flex min-h-11 items-center gap-2 text-token-sm text-tymeslot-800 sm:min-h-8"
+          class="flex min-h-11 items-center gap-2 text-token-sm text-bookdesk-800 sm:min-h-8"
         >
           <span class="min-w-0 flex-1 truncate">{guest.display_name || guest.email}</span>
           <GuestStatusPill.guest_status_pill :if={reply} status={reply} />
@@ -59,7 +59,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
                 guest: guest.display_name || guest.email
               )
             }
-            class="shrink-0 rounded-token-full p-0.5 text-tymeslot-500 hover:bg-tymeslot-200 hover:text-tymeslot-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
+            class="shrink-0 rounded-token-full p-0.5 text-bookdesk-500 hover:bg-bookdesk-200 hover:text-bookdesk-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
           >
             <.icon name="hero-x-mark-micro" class="h-4 w-4" />
           </button>
@@ -92,11 +92,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
       <p
         :if={!@organiser}
         id="calendar-panel-guests-not-organiser"
-        class="text-token-xs text-tymeslot-500"
+        class="text-token-xs text-bookdesk-500"
       >
         {PanelGuests.not_organiser_message()}
       </p>
-      <p :if={@organiser} class="text-token-xs text-tymeslot-500">
+      <p :if={@organiser} class="text-token-xs text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "Invite emails them now.")}
         <span :if={@repeating}>
           {dgettext("dashboard_calendar_editing", "Guests change for this event only.")}
@@ -123,7 +123,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
       <ul :if={@guests != []} class="flex flex-wrap gap-1.5">
         <li
           :for={email <- @guests}
-          class="inline-flex max-w-full items-center gap-1 rounded-token-full bg-tymeslot-100 py-0.5 pl-2.5 pr-1 text-token-sm text-tymeslot-800"
+          class="inline-flex max-w-full items-center gap-1 rounded-token-full bg-bookdesk-100 py-0.5 pl-2.5 pr-1 text-token-sm text-bookdesk-800"
         >
           <input type="hidden" name="guests[]" value={email} />
           <span class="truncate">{email}</span>
@@ -131,13 +131,13 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
             type="button"
             phx-click={JS.push("panel:draft_drop_guest", value: %{email: email}, target: @surface)}
             aria-label={dgettext("dashboard_calendar_editing", "Remove %{guest}", guest: email)}
-            class="shrink-0 rounded-token-full p-0.5 text-tymeslot-500 hover:bg-tymeslot-200 hover:text-tymeslot-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
+            class="shrink-0 rounded-token-full p-0.5 text-bookdesk-500 hover:bg-bookdesk-200 hover:text-bookdesk-800 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
           >
             <.icon name="hero-x-mark-micro" class="h-4 w-4" />
           </button>
         </li>
       </ul>
-      <p :if={@full} id="calendar-panel-guests-full" class="text-token-xs text-tymeslot-500">
+      <p :if={@full} id="calendar-panel-guests-full" class="text-token-xs text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "No more guests can be added to this meeting.")}
       </p>
       <div :if={!@full} class="flex items-end gap-2">
@@ -163,7 +163,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGuestsField do
           {dgettext("dashboard_calendar_editing", "Add")}
         </.action_button>
       </div>
-      <p :if={@guests != []} class="text-token-xs text-tymeslot-500">
+      <p :if={@guests != []} class="text-token-xs text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "They'll be invited when you create the event.")}
       </p>
     </section>

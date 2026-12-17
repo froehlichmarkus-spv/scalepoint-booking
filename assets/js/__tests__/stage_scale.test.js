@@ -69,7 +69,7 @@ describe('focusShift', () => {
 describe('prefitStages', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    delete window.__tymeslotStagePrefits;
+    delete window.__bookdeskStagePrefits;
   });
 
   function stubMedia(wide, listeners) {

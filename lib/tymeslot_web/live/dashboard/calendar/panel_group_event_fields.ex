@@ -27,7 +27,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGroupEventFields do
     ~H"""
     <section
       id="calendar-panel-group-event"
-      class="space-y-3 rounded-token-lg border border-tymeslot-200 p-3"
+      class="space-y-3 rounded-token-lg border border-bookdesk-200 p-3"
     >
       <div
         id="calendar-panel-group-event-row"
@@ -41,7 +41,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGroupEventFields do
           label={dgettext("dashboard_group_events", "Group event")}
         />
       </div>
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_group_events",
           "Creates a one-off event with its own booking link. People sign up until registration closes, and it is on your calendar at once."
@@ -69,7 +69,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelGroupEventFields do
           />
           <p
             :if={@venues == [] and @video_integrations == []}
-            class="mt-1 text-token-xs text-tymeslot-500"
+            class="mt-1 text-token-xs text-bookdesk-500"
           >
             {dgettext(
               "dashboard_group_events",

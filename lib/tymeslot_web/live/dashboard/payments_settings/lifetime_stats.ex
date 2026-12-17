@@ -45,7 +45,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.LifetimeStats do
     ~H"""
     <p
       :for={row <- @rows}
-      class="text-token-2xl font-black text-tymeslot-900"
+      class="text-token-2xl font-black text-bookdesk-900"
       data-currency={row.currency}
     >
       {format_amount(Map.fetch!(row, @field), row.currency)}

@@ -115,7 +115,7 @@ defmodule TymeslotWeb.OnboardingLive.ProfileStep do
             phx-click={JS.focus(to: "#username")}
           >
             <span
-              class="shrink-0 max-w-[60%] truncate text-tymeslot-500"
+              class="shrink-0 max-w-[60%] truncate text-bookdesk-500"
               data-role="link-prefix"
             >
               {@link_host}/
@@ -128,7 +128,7 @@ defmodule TymeslotWeb.OnboardingLive.ProfileStep do
               value={@link_input || Map.get(@form_data, "username", "")}
               phx-patch-focused={@link_suggested}
               phx-blur="link_blur"
-              class="flex-1 min-w-0 p-0 bg-transparent border-0 text-tymeslot-900 placeholder:text-tymeslot-400 focus:outline-hidden"
+              class="flex-1 min-w-0 p-0 bg-transparent border-0 text-bookdesk-900 placeholder:text-bookdesk-400 focus:outline-hidden"
               placeholder={dgettext("onboarding_wizard", "yourname")}
               autocomplete="username"
               autocapitalize="none"
@@ -160,7 +160,7 @@ defmodule TymeslotWeb.OnboardingLive.ProfileStep do
         >
           <div
             :if={@profile && @profile.avatar}
-            class="w-12 h-12 rounded-token-xl overflow-hidden bg-tymeslot-100 border border-tymeslot-200 shrink-0"
+            class="w-12 h-12 rounded-token-xl overflow-hidden bg-bookdesk-100 border border-bookdesk-200 shrink-0"
           >
             <img src={@avatar_url} alt="" class="w-full h-full object-cover" />
           </div>
@@ -188,7 +188,7 @@ defmodule TymeslotWeb.OnboardingLive.ProfileStep do
           </label>
         </form>
         <%= for entry <- @uploads.avatar.entries do %>
-          <p class="mt-2 text-token-sm text-tymeslot-500 font-medium">
+          <p class="mt-2 text-token-sm text-bookdesk-500 font-medium">
             {if entry.progress == 100,
               do: dgettext("onboarding_wizard", "Processing…"),
               else: dgettext("onboarding_wizard", "Uploading… %{percent}%", percent: entry.progress)}
@@ -206,9 +206,9 @@ defmodule TymeslotWeb.OnboardingLive.ProfileStep do
         <p
           :if={!@timezone_editing}
           data-role="timezone-line"
-          class="flex flex-wrap items-center gap-x-2 gap-y-1 text-token-sm text-tymeslot-600"
+          class="flex flex-wrap items-center gap-x-2 gap-y-1 text-token-sm text-bookdesk-600"
         >
-          <.icon name="hero-clock" class="w-4 h-4 shrink-0 text-tymeslot-400" />
+          <.icon name="hero-clock" class="w-4 h-4 shrink-0 text-bookdesk-400" />
           <span>
             {dgettext("onboarding_wizard", "Times shown in %{zone}",
               zone: Timezones.format(Profiles.timezone(@profile))

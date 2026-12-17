@@ -140,7 +140,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
         ></span>
         <h2
           id="calendar-preview-title"
-          class="min-w-0 flex-1 break-words text-token-base font-semibold text-tymeslot-900"
+          class="min-w-0 flex-1 break-words text-token-base font-semibold text-bookdesk-900"
         >
           {@preview.title}
         </h2>
@@ -157,10 +157,10 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
         emails={@preview.undelivered}
         target={@target}
       />
-      <div class="mt-3 space-y-2 text-token-sm text-tymeslot-700">
+      <div class="mt-3 space-y-2 text-token-sm text-bookdesk-700">
         <.row :if={@preview.source} icon="hero-calendar">{@preview.source}</.row>
         <.row icon="hero-clock">
-          {@preview.when}<span :if={@preview.relative} class="text-tymeslot-500"> · {@preview.relative}</span>
+          {@preview.when}<span :if={@preview.relative} class="text-bookdesk-500"> · {@preview.relative}</span>
         </.row>
         <.row :if={@preview.repeats} icon="hero-arrow-path">
           {dgettext("dashboard_calendar", "Repeats")}
@@ -191,7 +191,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
         <.row :if={@preview.availability} icon="hero-shield-check">
           <div :if={@preview.free_busy == :editable} class="flex flex-wrap items-center gap-2">
             <div
-              class="inline-flex rounded-token-lg border border-tymeslot-200 p-0.5"
+              class="inline-flex rounded-token-lg border border-bookdesk-200 p-0.5"
               role="group"
               aria-label={dgettext("dashboard_calendar", "Show as")}
             >
@@ -208,7 +208,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
                   "rounded-token-md px-2.5 py-0.5 text-token-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400",
                   if(@preview.free == free,
                     do: "bg-turquoise-50 font-semibold text-turquoise-800",
-                    else: "text-tymeslot-600 hover:bg-tymeslot-50"
+                    else: "text-bookdesk-600 hover:bg-bookdesk-50"
                   )
                 ]}
               >
@@ -222,12 +222,12 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
             <strong class="font-semibold">{@preview.availability.label}</strong>
             · {@preview.availability.note}
           </span>
-          <span :if={@preview.free_busy == :booking} class="block text-tymeslot-500">
+          <span :if={@preview.free_busy == :booking} class="block text-bookdesk-500">
             {dgettext("dashboard_calendar", "Set in the meeting type")}
           </span>
         </.row>
         <.row :if={@preview.locked} icon="hero-lock-closed">
-          <span id="calendar-preview-locked" class="text-tymeslot-600">
+          <span id="calendar-preview-locked" class="text-bookdesk-600">
             {CalendarEditMessages.seat_lock_message()}
           </span>
         </.row>
@@ -254,7 +254,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
       />
       <div
         :if={@preview.editable}
-        class="mt-4 flex justify-end gap-2 border-t border-tymeslot-100 pt-3"
+        class="mt-4 flex justify-end gap-2 border-t border-bookdesk-100 pt-3"
       >
         <.action_button
           id="calendar-preview-edit"
@@ -290,7 +290,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Preview do
   defp row(assigns) do
     ~H"""
     <div class="flex items-start gap-2">
-      <.icon name={@icon} class="mt-0.5 h-4 w-4 shrink-0 text-tymeslot-400" />
+      <.icon name={@icon} class="mt-0.5 h-4 w-4 shrink-0 text-bookdesk-400" />
       <div class="min-w-0">{render_slot(@inner_block)}</div>
     </div>
     """

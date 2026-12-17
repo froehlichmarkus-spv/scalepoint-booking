@@ -28,20 +28,20 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.LivePreview do
   @spec live_preview(map()) :: Phoenix.LiveView.Rendered.t()
   def live_preview(assigns) do
     ~H"""
-    <div class="bg-linear-to-br from-tymeslot-50 to-tymeslot-100 rounded-token-2xl border-2 border-tymeslot-200 p-8">
+    <div class="bg-linear-to-br from-bookdesk-50 to-bookdesk-100 rounded-token-2xl border-2 border-bookdesk-200 p-8">
       <div class="flex items-center mb-6">
         <div>
-          <h2 class="text-token-lg font-semibold text-tymeslot-900">
+          <h2 class="text-token-lg font-semibold text-bookdesk-900">
             {dgettext("dashboard_embed", "Test It Live")}
           </h2>
-          <p class="text-tymeslot-600 mt-1">
+          <p class="text-bookdesk-600 mt-1">
             {dgettext("dashboard_embed", "Try your booking widget in action")}
           </p>
         </div>
       </div>
 
-      <div class="bg-white rounded-token-xl p-6 border-2 border-tymeslot-300 shadow-xl">
-        <div class="text-center text-tymeslot-600 mb-4">
+      <div class="bg-white rounded-token-xl p-6 border-2 border-bookdesk-300 shadow-xl">
+        <div class="text-center text-bookdesk-600 mb-4">
           <p class="font-semibold text-turquoise-700">
             {dgettext("dashboard_embed", "Previewing: %{type} Mode",
               type: String.capitalize(@selected_embed_type)
@@ -110,7 +110,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.LivePreview do
             )
           }
           data-iframe-title={dgettext("dashboard_embed", "Booking Preview")}
-          class="min-h-[400px] border-2 border-dashed border-tymeslot-200 rounded-token-lg flex items-center justify-center bg-tymeslot-50 overflow-hidden"
+          class="min-h-[400px] border-2 border-dashed border-bookdesk-200 rounded-token-lg flex items-center justify-center bg-bookdesk-50 overflow-hidden"
         >
         </div>
       </div>

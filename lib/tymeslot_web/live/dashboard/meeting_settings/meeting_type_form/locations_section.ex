@@ -88,7 +88,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.LocationsSection
             data-testid="location-row"
             draggable="true"
           >
-            <span class="drag-handle cursor-grab active:cursor-grabbing text-tymeslot-400 shrink-0">
+            <span class="drag-handle cursor-grab active:cursor-grabbing text-bookdesk-400 shrink-0">
               <.icon name="hero-bars-2" class="w-4 h-4" />
             </span>
 
@@ -98,10 +98,10 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.LocationsSection
             />
 
             <div class="flex-1 min-w-0">
-              <span class="text-token-sm font-medium text-tymeslot-800 truncate block">
+              <span class="text-token-sm font-medium text-bookdesk-800 truncate block">
                 {location.label}
               </span>
-              <span class="text-token-xs text-tymeslot-500 truncate block">
+              <span class="text-token-xs text-bookdesk-500 truncate block">
                 {summary(location, @video_integrations, @venues)}
               </span>
             </div>

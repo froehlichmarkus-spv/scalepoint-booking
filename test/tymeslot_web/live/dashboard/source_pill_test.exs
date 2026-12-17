@@ -30,6 +30,6 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.SourcePillTest do
     {label, class} = render_source(:external)
 
     assert label == "Calendar"
-    assert class =~ "bg-tymeslot-100"
+    assert class =~ "bg-bookdesk-100"
   end
 end

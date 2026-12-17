@@ -32,7 +32,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollInvite do
         placeholder={dgettext("dashboard_polls", "ada@example.com, Grace Hopper <grace@example.com>")}
         errors={@errors}
       />
-      <p class="text-token-xs text-tymeslot-500 mt-1">
+      <p class="text-token-xs text-bookdesk-500 mt-1">
         {dgettext(
           "dashboard_polls",
           "One address per line or separated by commas. Each person gets an email with their own voting link."
@@ -67,7 +67,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollInvite do
       id={"poll-invite-form-#{@poll.id}"}
       phx-submit="invite_participants"
       phx-target={@myself}
-      class="space-y-3 pt-2 border-t border-tymeslot-100"
+      class="space-y-3 pt-2 border-t border-bookdesk-100"
       data-testid="poll-invite-form"
       novalidate
     >
@@ -86,7 +86,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollInvite do
 
     ~H"""
     <p
-      class="text-token-sm text-tymeslot-600 pt-2 border-t border-tymeslot-100"
+      class="text-token-sm text-bookdesk-600 pt-2 border-t border-bookdesk-100"
       data-testid="poll-invite-closed"
     >
       {error_message(@reason)}
@@ -111,7 +111,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollInvite do
       )
 
     ~H"""
-    <p :if={@names != []} class="text-token-xs text-tymeslot-500" data-testid="poll-waiting-for">
+    <p :if={@names != []} class="text-token-xs text-bookdesk-500" data-testid="poll-waiting-for">
       {dgettext("dashboard_polls", "Waiting for: %{names}", names: Enum.join(@names, ", "))}
     </p>
     """

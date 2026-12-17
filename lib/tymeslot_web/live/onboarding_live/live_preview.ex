@@ -223,14 +223,14 @@ defmodule TymeslotWeb.OnboardingLive.LivePreview do
     ~H"""
     <div class="w-[400px] p-6">
       <div class="rounded-token-3xl p-5 bg-white/95 flex flex-col items-center gap-3 motion-safe:animate-pulse">
-        <div class="w-16 h-16 rounded-full bg-tymeslot-200" />
-        <div class="h-3 w-1/2 rounded-full bg-tymeslot-200" />
-        <div class="h-2 w-2/3 rounded-full bg-tymeslot-100" />
-        <div class="w-full h-px my-1 bg-tymeslot-100" />
+        <div class="w-16 h-16 rounded-full bg-bookdesk-200" />
+        <div class="h-3 w-1/2 rounded-full bg-bookdesk-200" />
+        <div class="h-2 w-2/3 rounded-full bg-bookdesk-100" />
+        <div class="w-full h-px my-1 bg-bookdesk-100" />
         <div class="grid grid-cols-2 gap-1.5 w-full">
-          <div :for={_n <- 1..4} class="h-7 rounded-token-md bg-tymeslot-100" />
+          <div :for={_n <- 1..4} class="h-7 rounded-token-md bg-bookdesk-100" />
         </div>
-        <div class="w-full h-8 rounded-token-xl bg-tymeslot-200 mt-1" />
+        <div class="w-full h-8 rounded-token-xl bg-bookdesk-200 mt-1" />
       </div>
     </div>
     """

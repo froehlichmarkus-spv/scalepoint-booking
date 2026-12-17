@@ -129,7 +129,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.DetailsPanel do
           icon="hero-adjustments-horizontal"
         />
       </div>
-      <p class="mt-1 text-token-sm text-tymeslot-600">
+      <p class="mt-1 text-token-sm text-bookdesk-600">
         {SlotIntervalField.hint(
           slot_interval_value,
           Map.get(@form_data, "duration"),

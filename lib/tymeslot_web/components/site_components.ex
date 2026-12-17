@@ -58,7 +58,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
       <div class="container mx-auto flex justify-between items-center gap-2 2xl:gap-4 px-6 xl:px-4 2xl:px-6 py-5">
         <.nav_sublink
           url={logo_link(@current_user)}
-          class="flex items-center shrink-0 text-tymeslot-900 hover:text-turquoise-600 transition-all hover:scale-105"
+          class="flex items-center shrink-0 text-bookdesk-900 hover:text-turquoise-600 transition-all hover:scale-105"
         >
           <.logo mode={:full} img_class="h-12 xl:h-10 2xl:h-12 shrink-0" />
         </.nav_sublink>
@@ -76,27 +76,27 @@ defmodule TymeslotWeb.Components.SiteComponents do
           <%= if @current_user do %>
             <.link
               navigate={~p"/dashboard"}
-              data-tymeslot-suppress-lv-disconnect
-              class="px-4 py-2 whitespace-nowrap font-semibold text-tymeslot-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl"
+              data-bookdesk-suppress-lv-disconnect
+              class="px-4 py-2 whitespace-nowrap font-semibold text-bookdesk-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl"
             >
               {dgettext("common", "Dashboard")}
             </.link>
-            <div class="h-6 w-px bg-tymeslot-200" aria-hidden="true"></div>
+            <div class="h-6 w-px bg-bookdesk-200" aria-hidden="true"></div>
             <.link
               href={~p"/auth/logout"}
               method="delete"
-              class="px-4 py-2 whitespace-nowrap font-semibold text-tymeslot-700 hover:text-red-600 hover:bg-red-50 transition-all rounded-2xl"
+              class="px-4 py-2 whitespace-nowrap font-semibold text-bookdesk-700 hover:text-red-600 hover:bg-red-50 transition-all rounded-2xl"
             >
               {dgettext("common", "Logout")}
             </.link>
           <% else %>
             <.link
               href={~p"/auth/login"}
-              class="px-4 py-2 whitespace-nowrap font-semibold text-tymeslot-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl"
+              class="px-4 py-2 whitespace-nowrap font-semibold text-bookdesk-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl"
             >
               {dgettext("common", "Login")}
             </.link>
-            <div class="h-6 w-px bg-tymeslot-200" aria-hidden="true"></div>
+            <div class="h-6 w-px bg-bookdesk-200" aria-hidden="true"></div>
             <.link
               href={~p"/auth/signup"}
               data-analytics-event="signup_started"
@@ -130,7 +130,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
         <%!-- Mobile Menu --%>
         <div
           id="mobile-menu"
-          class="mobile-menu xl:hidden absolute top-full left-0 right-0 bg-white border-t border-tymeslot-200 shadow-lg hidden"
+          class="mobile-menu xl:hidden absolute top-full left-0 right-0 bg-white border-t border-bookdesk-200 shadow-lg hidden"
         >
           <div class="container mx-auto px-4 py-4 space-y-3">
             <.nav_section_mobile :for={section <- @menu_sections} section={section} />
@@ -138,22 +138,22 @@ defmodule TymeslotWeb.Components.SiteComponents do
             <%= if @current_user do %>
               <.link
                 navigate={~p"/dashboard"}
-                data-tymeslot-suppress-lv-disconnect
-                class="mobile-nav-link block px-4 py-3 text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
+                data-bookdesk-suppress-lv-disconnect
+                class="mobile-nav-link block px-4 py-3 text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
               >
                 {dgettext("common", "Dashboard")}
               </.link>
               <.link
                 href={~p"/auth/logout"}
                 method="delete"
-                class="mobile-nav-link block px-4 py-3 text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
+                class="mobile-nav-link block px-4 py-3 text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
               >
                 {dgettext("common", "Logout")}
               </.link>
             <% else %>
               <.link
                 href={~p"/auth/login"}
-                class="mobile-nav-link block px-4 py-3 text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
+                class="mobile-nav-link block px-4 py-3 text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
               >
                 {dgettext("common", "Login")}
               </.link>
@@ -177,8 +177,8 @@ defmodule TymeslotWeb.Components.SiteComponents do
 
   # Desktop menu items. Between xl and 2xl the menu, the account actions and
   # longer translations only fit without the icons and with tighter padding.
-  @nav_item_class "px-3 2xl:px-4 py-2 whitespace-nowrap font-semibold text-tymeslot-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl inline-flex items-center gap-2"
-  @nav_icon_class "hidden 2xl:block w-4 h-4 shrink-0 text-tymeslot-400 group-hover:text-turquoise-600 transition-colors"
+  @nav_item_class "px-3 2xl:px-4 py-2 whitespace-nowrap font-semibold text-bookdesk-700 hover:text-turquoise-600 hover:bg-turquoise-50 transition-all rounded-2xl inline-flex items-center gap-2"
+  @nav_icon_class "hidden 2xl:block w-4 h-4 shrink-0 text-bookdesk-400 group-hover:text-turquoise-600 transition-colors"
 
   # Desktop navigation entry. A `:link` renders as a flat top-level link; a
   # `:menu` with no sub-pages collapses to a plain link to its landing page;
@@ -233,21 +233,21 @@ defmodule TymeslotWeb.Components.SiteComponents do
       </button>
       <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 absolute left-0 top-full pt-3 z-50">
         <div class={[
-          "bg-white rounded-2xl shadow-xl border border-tymeslot-100 p-2",
+          "bg-white rounded-2xl shadow-xl border border-bookdesk-100 p-2",
           if(@section.overview, do: "w-80", else: "w-72")
         ]}>
           <.nav_sublink
             :if={@section.overview}
             url={@section.overview.url}
-            class="group/feat flex items-center gap-3 px-3 py-2.5 rounded-xl text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-700 font-bold transition-colors"
+            class="group/feat flex items-center gap-3 px-3 py-2.5 rounded-xl text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-700 font-bold transition-colors"
           >
             <.nav_icon_tile name={@section.overview.icon} variant={:solid} /> {@section.overview.label}
           </.nav_sublink>
-          <div :if={@section.overview} class="my-1 h-px bg-tymeslot-100" aria-hidden="true"></div>
+          <div :if={@section.overview} class="my-1 h-px bg-bookdesk-100" aria-hidden="true"></div>
           <.nav_sublink
             :for={page <- @section.pages}
             url={page.url}
-            class="group/feat flex items-center gap-3 px-3 py-2.5 rounded-xl text-tymeslot-700 hover:bg-turquoise-50 hover:text-turquoise-700 font-medium transition-colors"
+            class="group/feat flex items-center gap-3 px-3 py-2.5 rounded-xl text-bookdesk-700 hover:bg-turquoise-50 hover:text-turquoise-700 font-medium transition-colors"
           >
             <.nav_icon_tile :if={page[:icon]} name={page.icon} />
             {page.label}
@@ -268,11 +268,11 @@ defmodule TymeslotWeb.Components.SiteComponents do
     ~H"""
     <.nav_sublink
       url={@section.url}
-      class="group mobile-nav-link flex items-center gap-2.5 px-4 py-3 text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
+      class="group mobile-nav-link flex items-center gap-2.5 px-4 py-3 text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
     >
       <.icon
         name={@section.icon}
-        class="w-5 h-5 shrink-0 text-tymeslot-400 group-hover:text-turquoise-600 transition-colors"
+        class="w-5 h-5 shrink-0 text-bookdesk-400 group-hover:text-turquoise-600 transition-colors"
       /> {@section.label}
     </.nav_sublink>
     """
@@ -285,7 +285,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
     <div>
       <button
         type="button"
-        class="group/acc w-full mobile-nav-link flex items-center gap-2.5 px-4 py-3 text-tymeslot-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
+        class="group/acc w-full mobile-nav-link flex items-center gap-2.5 px-4 py-3 text-bookdesk-800 hover:bg-turquoise-50 hover:text-turquoise-600 rounded-lg transition-colors"
         aria-controls={@panel_id}
         phx-click={
           JS.toggle(to: "##{@panel_id}")
@@ -294,7 +294,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
       >
         <.icon
           name={@section.icon}
-          class="w-5 h-5 shrink-0 text-tymeslot-400 group-hover/acc:text-turquoise-600 transition-colors"
+          class="w-5 h-5 shrink-0 text-bookdesk-400 group-hover/acc:text-turquoise-600 transition-colors"
         />
         <span class="flex-1 text-left">{@section.label}</span>
         <.nav_chevron id={"#{@panel_id}-chevron"} />
@@ -303,7 +303,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
         <.nav_sublink
           :if={@section.overview}
           url={@section.overview.url}
-          class="group/feat mobile-nav-link flex items-center gap-3 px-4 py-2.5 text-tymeslot-700 hover:bg-turquoise-50 hover:text-turquoise-700 font-bold rounded-lg transition-colors"
+          class="group/feat mobile-nav-link flex items-center gap-3 px-4 py-2.5 text-bookdesk-700 hover:bg-turquoise-50 hover:text-turquoise-700 font-bold rounded-lg transition-colors"
         >
           <.nav_icon_tile
             name={@section.overview.icon}
@@ -316,7 +316,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
         <.nav_sublink
           :for={page <- @section.pages}
           url={page.url}
-          class="group/feat mobile-nav-link flex items-center gap-3 px-4 py-2.5 text-token-sm text-tymeslot-600 hover:bg-turquoise-50 hover:text-turquoise-700 rounded-lg transition-colors"
+          class="group/feat mobile-nav-link flex items-center gap-3 px-4 py-2.5 text-token-sm text-bookdesk-600 hover:bg-turquoise-50 hover:text-turquoise-700 rounded-lg transition-colors"
         >
           <.nav_icon_tile :if={page[:icon]} name={page.icon} class="w-8 h-8" icon_class="w-4 h-4" />
           {page.label}
@@ -382,7 +382,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
   @spec site_footer(map()) :: Phoenix.LiveView.Rendered.t()
   def site_footer(assigns) do
     ~H"""
-    <footer class="mt-auto bg-linear-to-r from-tymeslot-900 to-tymeslot-800">
+    <footer class="mt-auto bg-linear-to-r from-bookdesk-900 to-bookdesk-800">
       <div class="container mx-auto px-6 py-16 max-w-7xl">
         <div class="flex flex-col lg:flex-row gap-12 mb-12">
           <%!-- Brand column --%>
@@ -390,7 +390,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
             <.link href={~p"/"} class="inline-block mb-5">
               <.logo mode={:full} img_class="h-10" />
             </.link>
-            <p class="text-tymeslot-400 text-token-sm leading-relaxed mb-6 max-w-xs">
+            <p class="text-bookdesk-400 text-token-sm leading-relaxed mb-6 max-w-xs">
               {dgettext("common", "Beautiful, on-brand meeting scheduling. No ads, no tracking.")}
             </p>
             <a
@@ -413,8 +413,8 @@ defmodule TymeslotWeb.Components.SiteComponents do
         </div>
 
         <%!-- Bottom bar --%>
-        <div class="border-t border-tymeslot-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p class="text-tymeslot-500 text-token-xs">
+        <div class="border-t border-bookdesk-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p class="text-bookdesk-500 text-token-xs">
             {dgettext("common", "© %{year} Tymeslot. All rights reserved.",
               year: DateTime.utc_now().year
             )} · v{to_string(Application.spec(:tymeslot, :vsn))}
@@ -441,7 +441,7 @@ defmodule TymeslotWeb.Components.SiteComponents do
         <li :for={link <- @links}>
           <.nav_sublink
             url={link.url}
-            class="text-tymeslot-400 hover:text-turquoise-400 transition-colors text-token-sm hyphens-auto wrap-break-word"
+            class="text-bookdesk-400 hover:text-turquoise-400 transition-colors text-token-sm hyphens-auto wrap-break-word"
           >
             {link.label}
           </.nav_sublink>

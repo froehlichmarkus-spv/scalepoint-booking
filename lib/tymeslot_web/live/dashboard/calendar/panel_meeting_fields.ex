@@ -50,7 +50,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelMeetingFields do
     <section
       :if={PanelMeeting.guests?(@values)}
       id="calendar-panel-meeting"
-      class="space-y-3 rounded-token-lg border border-tymeslot-200 p-3"
+      class="space-y-3 rounded-token-lg border border-bookdesk-200 p-3"
     >
       <div
         id="calendar-panel-meeting-row"
@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelMeetingFields do
           label={dgettext("dashboard_calendar_power", "Send as a Tymeslot meeting")}
         />
       </div>
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_events",
           "Books the slot, emails the guest an invitation, and adds it to your calendar."
@@ -81,7 +81,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelMeetingFields do
               label={dgettext("dashboard_calendar_events", "Main participant")}
             />
           </div>
-          <p id="calendar-panel-meeting-main-participant-hint" class="text-token-xs text-tymeslot-500">
+          <p id="calendar-panel-meeting-main-participant-hint" class="text-token-xs text-bookdesk-500">
             {if @values["main_participant"],
               do:
                 dgettext(
@@ -124,7 +124,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelMeetingFields do
             }
             aria-label={dgettext("dashboard_calendar_events", "Custom location")}
           />
-          <p class="mt-1 text-token-xs text-tymeslot-500">
+          <p class="mt-1 text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_events",
               "Shown on the calendar entry and in every invitation."
@@ -139,7 +139,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelMeetingFields do
             label={dgettext("dashboard_calendar_events", "Language of the invitation")}
             options={Enum.map(Locales.supported(), &{&1.name, &1.code})}
           />
-          <p class="mt-1 text-token-xs text-tymeslot-500">
+          <p class="mt-1 text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_events",
               "The language every email about this meeting is written in, for the guest and anyone else invited."

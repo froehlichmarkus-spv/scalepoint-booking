@@ -5,7 +5,7 @@ defmodule TymeslotWeb.EmbedBlockedHTML do
   Deliberately self-contained: a full HTML document with inline styles and no
   app chrome, so it stays tiny and renders the same inside any embedding site.
   When a `parent_origin` is known, a small inline script posts
-  `tymeslot-embed-blocked` to the embedder; the message type is a public
+  `bookdesk-embed-blocked` to the embedder; the message type is a public
   cross-repo contract (see the WordPress plugin's `embed-detect.js`). The script
   is static and reads the origin from a `data-` attribute, so nothing is
   interpolated into JavaScript.
@@ -60,7 +60,7 @@ defmodule TymeslotWeb.EmbedBlockedHTML do
             try {
               var origin = document.body.getAttribute("data-parent-origin");
               if (origin) {
-                window.parent.postMessage({ type: "tymeslot-embed-blocked" }, origin);
+                window.parent.postMessage({ type: "bookdesk-embed-blocked" }, origin);
               }
             } catch (e) {}
           })();

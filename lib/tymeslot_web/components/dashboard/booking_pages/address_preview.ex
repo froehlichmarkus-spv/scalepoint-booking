@@ -22,7 +22,7 @@ defmodule TymeslotWeb.Components.Dashboard.BookingPages.AddressPreview do
     ~H"""
     <span id={@id} class="flex items-start gap-1 break-all">
       <.icon name="hero-link-mini" class="w-3.5 h-3.5 mt-px shrink-0" />
-      <span>{@prefix}<span class="font-bold text-tymeslot-700">{@slug}</span></span>
+      <span>{@prefix}<span class="font-bold text-bookdesk-700">{@slug}</span></span>
     </span>
     """
   end

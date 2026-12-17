@@ -21,7 +21,7 @@ defmodule TymeslotWeb.AccountRestoreHTML do
     <.auth_card_layout title={dgettext("auth", "Your account is being deleted")} video={false}>
       <:heading><.clock_badge /></:heading>
       <:form>
-        <p class="text-center text-token-base text-tymeslot-600">
+        <p class="text-center text-token-base text-bookdesk-600">
           {dgettext(
             "auth",
             "Your account is in the process of being deleted (scheduled for %{date}). If you want to keep it, restore it here.",
@@ -50,7 +50,7 @@ defmodule TymeslotWeb.AccountRestoreHTML do
     <.auth_card_layout title={dgettext("auth", "Your account is being deleted")} video={false}>
       <:heading><.clock_badge /></:heading>
       <:form>
-        <p class="text-center text-token-base text-tymeslot-600">
+        <p class="text-center text-token-base text-bookdesk-600">
           {dgettext("auth", "Your account is being deleted and can no longer be restored.")}
         </p>
 

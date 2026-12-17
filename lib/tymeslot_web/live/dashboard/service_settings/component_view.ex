@@ -107,7 +107,7 @@ defmodule TymeslotWeb.Dashboard.ServiceSettings.ComponentView do
                     {dgettext("dashboard_integrations", "Change link")}
                   </.action_button>
                 </div>
-                <p class="text-token-sm text-tymeslot-500">
+                <p class="text-token-sm text-bookdesk-500">
                   {dgettext(
                     "dashboard_integrations",
                     "Anyone with this link can book this meeting type directly, without seeing your other meeting types."

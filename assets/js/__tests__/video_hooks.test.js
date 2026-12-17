@@ -159,7 +159,7 @@ describe('background motion preference', () => {
   });
 
   test('reports stopped when the visitor stopped the background before', () => {
-    window.localStorage.setItem('tymeslot:background-motion', 'stopped');
+    window.localStorage.setItem('bookdesk:background-motion', 'stopped');
 
     expect(backgroundMotionStopped()).toBe(true);
   });
@@ -202,18 +202,18 @@ describe('background motion preference', () => {
   test('a click broadcasts the change so the video hooks can react', () => {
     const { el } = mountToggle();
     const listener = vi.fn();
-    window.addEventListener('tymeslot:background-motion', listener);
+    window.addEventListener('bookdesk:background-motion', listener);
 
     el.click();
 
     expect(listener).toHaveBeenCalledTimes(1);
     expect(listener.mock.calls[0][0].detail).toEqual({ stopped: true });
 
-    window.removeEventListener('tymeslot:background-motion', listener);
+    window.removeEventListener('bookdesk:background-motion', listener);
   });
 
   test('renders the stored state on mount, not the server-rendered default', () => {
-    window.localStorage.setItem('tymeslot:background-motion', 'stopped');
+    window.localStorage.setItem('bookdesk:background-motion', 'stopped');
 
     const { el } = mountToggle();
 
@@ -289,7 +289,7 @@ describe('video hooks honour a stopped background', () => {
   });
 
   test('Quill pauses the background when the visitor has stopped it', () => {
-    window.localStorage.setItem('tymeslot:background-motion', 'stopped');
+    window.localStorage.setItem('bookdesk:background-motion', 'stopped');
     document.body.innerHTML = '<div id="quill"><video></video></div>';
 
     const container = document.getElementById('quill');
@@ -315,7 +315,7 @@ describe('video hooks honour a stopped background', () => {
   });
 
   test('Rhythm never starts its crossfade when the visitor has stopped it', () => {
-    window.localStorage.setItem('tymeslot:background-motion', 'stopped');
+    window.localStorage.setItem('bookdesk:background-motion', 'stopped');
     document.body.innerHTML = rhythmMarkup;
 
     const video1 = stubVideo(document.getElementById('rhythm-background-video-1'));
@@ -346,7 +346,7 @@ describe('video hooks honour a stopped background', () => {
   `;
 
   test('Auth never starts its crossfade when the visitor has stopped it', () => {
-    window.localStorage.setItem('tymeslot:background-motion', 'stopped');
+    window.localStorage.setItem('bookdesk:background-motion', 'stopped');
     document.body.innerHTML = authMarkup;
 
     const video1 = stubVideo(document.getElementById('auth-background-video-1'));
@@ -367,7 +367,7 @@ describe('video hooks honour a stopped background', () => {
     mount(AuthVideo, document.getElementById('auth-video-container'));
 
     window.dispatchEvent(
-      new CustomEvent('tymeslot:background-motion', { detail: { stopped: true } })
+      new CustomEvent('bookdesk:background-motion', { detail: { stopped: true } })
     );
 
     expect(video1.pause).toHaveBeenCalled();

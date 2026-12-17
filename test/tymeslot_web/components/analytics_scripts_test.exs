@@ -65,7 +65,7 @@ defmodule TymeslotWeb.AnalyticsScriptsTest do
     test "announces arrival so buffered events can be flushed" do
       configure_umami()
 
-      assert render_scripts() =~ "tymeslot:analytics-ready"
+      assert render_scripts() =~ "bookdesk:analytics-ready"
     end
 
     test "hands the tracker the URL scrubber and refuses to load it without one" do

@@ -129,7 +129,7 @@ defmodule TymeslotWeb.Dashboard.Automation.PausedCardsTest do
           |> LazyHTML.query("span.rounded-token-full")
           |> Enum.filter(&(&1 |> LazyHTML.text() |> String.trim() == "Pausiert"))
 
-        assert pill |> LazyHTML.attribute("class") |> hd() =~ "bg-tymeslot-100"
+        assert pill |> LazyHTML.attribute("class") |> hd() =~ "bg-bookdesk-100"
 
         notice = one!(doc, "[data-part='notice']")
         assert notice |> LazyHTML.text() |> String.trim() == card.notice

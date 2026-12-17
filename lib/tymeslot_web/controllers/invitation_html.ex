@@ -59,10 +59,10 @@ defmodule TymeslotWeb.InvitationHTML do
             <.icon name="hero-envelope-open" class="h-9 w-9" />
           </div>
 
-          <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+          <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
             {dgettext("auth_invitation", "Accept your invitation")}
           </h1>
-          <p class="mt-2 text-token-base text-tymeslot-600">
+          <p class="mt-2 text-token-base text-bookdesk-600">
             {dgettext(
               "auth_invitation",
               "Choose how you'll sign in as %{email} to finish setting up your account.",
@@ -117,7 +117,7 @@ defmodule TymeslotWeb.InvitationHTML do
         </form>
 
         <div class="mt-6 space-y-4" data-testid="invitation-social-sign-in">
-          <p :if={@password_enabled} class="text-center text-token-sm text-tymeslot-500">
+          <p :if={@password_enabled} class="text-center text-token-sm text-bookdesk-500">
             {dgettext("auth_invitation", "Or sign in with")}
           </p>
           <.social_auth_buttons post_prefix={@social_path} />

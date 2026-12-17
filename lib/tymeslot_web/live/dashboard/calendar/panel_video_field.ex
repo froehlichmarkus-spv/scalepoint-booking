@@ -33,7 +33,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelVideoField do
       <h3 class="label mb-0">
         {dgettext("dashboard_calendar_editing", "Video call")}
       </h3>
-      <p :if={@booking_copy} class="text-token-sm text-tymeslot-500">
+      <p :if={@booking_copy} class="text-token-sm text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "The video call belongs to the booking.")}
       </p>
       <div :if={@link} class="flex flex-wrap items-center gap-2">
@@ -59,11 +59,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelVideoField do
           {dgettext("dashboard_calendar_editing", "Remove link")}
         </.action_button>
       </div>
-      <p :if={@editable && !@booking_copy && @creating} class="text-token-sm text-tymeslot-500">
+      <p :if={@editable && !@booking_copy && @creating} class="text-token-sm text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "Creating the video call…")}
       </p>
       <div :if={@editable && !@booking_copy && !@link && !@creating}>
-        <p :if={@video_integrations == []} class="text-token-sm text-tymeslot-500">
+        <p :if={@video_integrations == []} class="text-token-sm text-bookdesk-500">
           {dgettext("dashboard_calendar_editing", "No video integration connected.")}
         </p>
         <.action_button

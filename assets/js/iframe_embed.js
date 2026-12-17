@@ -73,7 +73,7 @@
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             try {
-              window.parent.postMessage({ type: "tymeslot-stage-ready" }, window.location.origin);
+              window.parent.postMessage({ type: "bookdesk-stage-ready" }, window.location.origin);
             } catch (_) {
               // The stage went away; it switches itself on after a delay.
             }
@@ -179,16 +179,11 @@
     const isFirstTime = !hasPosted;
     hasPosted = true;
     try {
-      // PUBLIC EMBED PROTOCOL — do not rename without updating consumers.
-      // The "tymeslot-resize" message type is a stable public contract:
-      //   - embed.js (this repo) keys off it to size every embed, and
-      //   - the official WordPress plugin uses the first such message as the
-      //     signal that framing succeeded (its "is this domain allow-listed?"
-      //     check). See that plugin's admin/js/admin.js (TS_READY_MESSAGE).
-      // Renaming it breaks every embed in the wild and the WP integration, so
-      // treat it as versioned API, not an internal detail.
+      // The frame posts `bookdesk-resize`. embed.js also accepts the previous
+      // `tymeslot-resize` type so an older framed page still sizes. A parent
+      // that only listens for the previous type needs the new name.
       window.parent.postMessage(
-        { type: "tymeslot-resize", height: height, isFirstTime: isFirstTime },
+        { type: "bookdesk-resize", height: height, isFirstTime: isFirstTime },
         targetOrigin
       );
     } catch (_) {

@@ -42,7 +42,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameChangeModal do
           <div class="w-10 h-10 rounded-token-xl flex items-center justify-center border bg-amber-50 border-amber-100">
             <.icon name="hero-exclamation-triangle" class="w-6 h-6 text-amber-500" />
           </div>
-          <span class="text-token-xl font-black text-tymeslot-900 tracking-tight">
+          <span class="text-token-xl font-black text-bookdesk-900 tracking-tight">
             {dgettext("dashboard_profile", "Change your URL to %{username}?",
               username: @pending_username
             )}
@@ -59,11 +59,11 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameChangeModal do
           )}
         </.info_box>
 
-        <p class="text-tymeslot-700 font-medium">
+        <p class="text-bookdesk-700 font-medium">
           {dgettext("dashboard_profile", "This breaks:")}
         </p>
 
-        <ul class="space-y-2 text-tymeslot-600">
+        <ul class="space-y-2 text-bookdesk-600">
           <li class="flex items-start gap-2">
             <.icon name="hero-x-mark-mini" class="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
             <span>
@@ -92,7 +92,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameChangeModal do
           </li>
         </ul>
 
-        <p class="text-token-sm text-tymeslot-500 font-medium">
+        <p class="text-token-sm text-bookdesk-500 font-medium">
           {dgettext(
             "dashboard_profile",
             "Once released, %{username} can be claimed by anyone else.",

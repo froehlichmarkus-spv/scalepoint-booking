@@ -31,18 +31,18 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CurrentIndicato
       "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 rounded-token-2xl border shadow-inner sm:px-4",
       if(@highlighted,
         do: "bg-turquoise-50 border-turquoise-300",
-        else: "bg-tymeslot-50 border-tymeslot-100"
+        else: "bg-bookdesk-50 border-bookdesk-100"
       )
     ]}>
       <span class={[
         "text-token-2xs font-black uppercase tracking-widest",
-        if(@highlighted, do: "text-turquoise-500", else: "text-tymeslot-400")
+        if(@highlighted, do: "text-turquoise-500", else: "text-bookdesk-400")
       ]}>
         {dgettext("dashboard_appearance", "Current")}
       </span>
       <div class={[
         "flex items-center gap-1.5 bg-white p-1 rounded-token-lg border",
-        if(@highlighted, do: "border-turquoise-200", else: "border-tymeslot-100")
+        if(@highlighted, do: "border-turquoise-200", else: "border-bookdesk-100")
       ]}>
         <%= for swatch <- @swatches do %>
           <div class="w-3 h-3 rounded-token-full" style={"background: #{swatch}"}></div>
@@ -50,14 +50,14 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.CurrentIndicato
       </div>
       <span class={[
         "text-token-sm font-black",
-        if(@highlighted, do: "text-turquoise-700", else: "text-tymeslot-700")
+        if(@highlighted, do: "text-turquoise-700", else: "text-bookdesk-700")
       ]}>
         {@label}
       </span>
       <%= if @code do %>
         <span class={[
           "font-mono text-token-2xs font-bold",
-          if(@highlighted, do: "text-turquoise-500", else: "text-tymeslot-500")
+          if(@highlighted, do: "text-turquoise-500", else: "text-bookdesk-500")
         ]}>
           {@code}
         </span>

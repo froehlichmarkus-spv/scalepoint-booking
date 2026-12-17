@@ -31,9 +31,9 @@ defmodule TymeslotWeb.Dashboard.Calendar.PreviewGuests do
 
     ~H"""
     <div id="calendar-preview-guests" class="flex items-start gap-2">
-      <.icon name="hero-user-group" class="mt-0.5 h-4 w-4 shrink-0 text-tymeslot-400" />
+      <.icon name="hero-user-group" class="mt-0.5 h-4 w-4 shrink-0 text-bookdesk-400" />
       <div class="min-w-0 flex-1 space-y-1">
-        <p :if={@summary} id="calendar-preview-guest-summary" class="text-tymeslot-500">
+        <p :if={@summary} id="calendar-preview-guest-summary" class="text-bookdesk-500">
           {GuestReplies.summary_text(@summary)}
         </p>
         <ul class="space-y-1">
@@ -42,7 +42,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PreviewGuests do
             <GuestStatusPill.guest_status_pill :if={guest.reply} status={guest.reply} />
           </li>
         </ul>
-        <p :if={@rest > 0} class="text-tymeslot-500">
+        <p :if={@rest > 0} class="text-bookdesk-500">
           {dngettext("dashboard_calendar_power", "%{count} more guest", "%{count} more guests", @rest)}
         </p>
       </div>

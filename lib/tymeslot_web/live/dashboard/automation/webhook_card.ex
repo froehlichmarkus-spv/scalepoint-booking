@@ -133,7 +133,7 @@ defmodule TymeslotWeb.Dashboard.Automation.WebhookCard do
     case DeliveryStatus.state(last_status) do
       :success -> "text-green-600 font-bold"
       :failed -> "text-red-600 font-bold"
-      :unknown -> "text-tymeslot-600 font-medium"
+      :unknown -> "text-bookdesk-600 font-medium"
     end
   end
 

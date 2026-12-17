@@ -90,7 +90,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.ApprovalSection 
             phx-target={@myself}
             data-testid="approval-window-hours"
           />
-          <span class="text-token-sm text-tymeslot-600">
+          <span class="text-token-sm text-bookdesk-600">
             {dngettext(
               "dashboard_meeting_form",
               "hour",
@@ -102,7 +102,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.ApprovalSection 
 
         <p :for={error <- @errors} class="text-token-sm text-red-600">{error}</p>
 
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_meeting_form",
             "If you don't answer in time the request lapses, the slot is released, and the invitee is told. Silence never confirms a booking. Leave blank to use %{default} hours.",

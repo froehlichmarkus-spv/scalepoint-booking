@@ -325,7 +325,7 @@ defmodule TymeslotWeb.Dashboard.LanguagesComponent do
     ~H"""
     <div>
       <.dashboard_page icon="hero-language" title={dgettext("dashboard_languages", "Languages")}>
-        <p class="text-tymeslot-600 max-w-2xl">
+        <p class="text-bookdesk-600 max-w-2xl">
           {dgettext(
             "dashboard_languages",
             "Choose which languages invitees can see your booking pages in, then translate your texts into them. This applies to every booking page."
@@ -339,7 +339,7 @@ defmodule TymeslotWeb.Dashboard.LanguagesComponent do
           target={@myself}
           aria_label={dgettext("dashboard_languages", "Languages")}
         />
-        <p :if={@all_locales == []} id="translations-tab-hint" class="text-token-sm text-tymeslot-500">
+        <p :if={@all_locales == []} id="translations-tab-hint" class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_languages",
             "Tick a language under Booking page languages to translate your texts into it."

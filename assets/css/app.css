@@ -114,7 +114,7 @@
    scanner does not extract class names from Elixir string literals — three of
    the four only resolved because unrelated templates happened to use the same
    shades. Listed here so the bar owns its own colours. */
-@source inline("bg-green-500 bg-amber-400 bg-red-400 bg-tymeslot-200");
+@source inline("bg-green-500 bg-amber-400 bg-red-400 bg-bookdesk-200");
 
 @theme {
   /* --- Brand + extended palette (formerly theme.extend.colors) --- */
@@ -144,17 +144,17 @@
   --color-cyan-900: #164e63;
   --color-cyan-950: #083344;
 
-  --color-tymeslot-50: var(--spv-text-light);
-  --color-tymeslot-100: color-mix(in srgb, var(--spv-muted) 18%, var(--spv-white));
-  --color-tymeslot-200: color-mix(in srgb, var(--spv-muted) 32%, var(--spv-white));
-  --color-tymeslot-300: color-mix(in srgb, var(--spv-muted) 55%, var(--spv-white));
-  --color-tymeslot-400: var(--spv-muted);
-  --color-tymeslot-500: var(--spv-muted);
-  --color-tymeslot-600: var(--spv-navy-light);
-  --color-tymeslot-700: var(--spv-navy);
-  --color-tymeslot-800: var(--spv-navy-light);
-  --color-tymeslot-900: var(--spv-navy);
-  --color-tymeslot-950: var(--spv-navy-dark);
+  --color-bookdesk-50: var(--spv-text-light);
+  --color-bookdesk-100: color-mix(in srgb, var(--spv-muted) 18%, var(--spv-white));
+  --color-bookdesk-200: color-mix(in srgb, var(--spv-muted) 32%, var(--spv-white));
+  --color-bookdesk-300: color-mix(in srgb, var(--spv-muted) 55%, var(--spv-white));
+  --color-bookdesk-400: var(--spv-muted);
+  --color-bookdesk-500: #3c4a5e;
+  --color-bookdesk-600: var(--spv-navy-light);
+  --color-bookdesk-700: var(--spv-navy);
+  --color-bookdesk-800: var(--spv-navy-light);
+  --color-bookdesk-900: var(--spv-navy);
+  --color-bookdesk-950: var(--spv-navy-dark);
 
   /* Glass background colours reference the design tokens (distinct names, so no
      self-reference). Enables bg-glass-light, bg-glass-card, etc. */

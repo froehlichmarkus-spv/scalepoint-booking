@@ -26,12 +26,12 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.PaymentsTable do
   def payments_table(assigns) do
     ~H"""
     <.detail_card title={dgettext("dashboard_payments", "Recent payments")}>
-      <p :if={@payments == []} class="text-tymeslot-500">
+      <p :if={@payments == []} class="text-bookdesk-500">
         {dgettext("dashboard_payments", "No payments yet.")}
       </p>
       <div :if={@payments != []} class="overflow-x-auto">
         <table class="w-full" data-testid="payments-table">
-          <thead class="text-left text-token-sm text-tymeslot-500 border-b border-tymeslot-100">
+          <thead class="text-left text-token-sm text-bookdesk-500 border-b border-bookdesk-100">
             <tr>
               <th class="p-2">{dgettext("dashboard_payments", "Date")}</th>
               <th class="p-2">{dgettext("dashboard_payments", "Attendee")}</th>
@@ -42,7 +42,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettings.PaymentsTable do
             </tr>
           </thead>
           <tbody>
-            <tr :for={p <- @payments} class="border-b border-tymeslot-50">
+            <tr :for={p <- @payments} class="border-b border-bookdesk-50">
               <td class="p-2 text-token-sm">{format_payment_date(p.inserted_at)}</td>
               <td class="p-2 text-token-sm">{p.attendee_email}</td>
               <td class="p-2 text-token-sm">{p.meeting_type_name}</td>

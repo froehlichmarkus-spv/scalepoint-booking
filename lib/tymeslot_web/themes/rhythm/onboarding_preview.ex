@@ -40,7 +40,7 @@ defmodule TymeslotWeb.Themes.Rhythm.OnboardingPreview do
 
     ~H"""
     <div
-      class="aspect-[4/3] w-full rounded-token-lg p-2 flex items-center justify-center overflow-hidden bg-tymeslot-900 bg-cover bg-center"
+      class="aspect-[4/3] w-full rounded-token-lg p-2 flex items-center justify-center overflow-hidden bg-bookdesk-900 bg-cover bg-center"
       style={"background-image: url('#{@poster}');"}
       data-preview="rhythm"
       data-preview-part="backdrop"

@@ -12,7 +12,7 @@
 //                                the clipboard is unavailable (an insecure
 //                                context has no navigator.clipboard)
 //
-// Feedback goes through the `tymeslot:clip-copy` toast that every other copy
+// Feedback goes through the `bookdesk:clip-copy` toast that every other copy
 // action uses (listener in bundles/core.js).
 
 const LABEL_MS = 2000
@@ -20,7 +20,7 @@ const SUCCESS = "Copied to clipboard!"
 const FAILURE = "Could not copy to clipboard"
 
 function announce(message, kind) {
-  window.dispatchEvent(new CustomEvent("tymeslot:clip-copy", { detail: { message, kind } }))
+  window.dispatchEvent(new CustomEvent("bookdesk:clip-copy", { detail: { message, kind } }))
 }
 
 function showCopied(trigger) {

@@ -173,7 +173,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelNewReminders do
           {dgettext("dashboard_calendar_editing", "Add reminder")}
         </.action_button>
       </div>
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_editing",
           "Reminders are synced to your calendar so it can alert you on your own devices."

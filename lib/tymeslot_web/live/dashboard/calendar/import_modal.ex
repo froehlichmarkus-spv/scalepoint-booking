@@ -55,7 +55,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
           role="status"
           data-testid="calendar-import-progress"
         >
-          <div class="flex items-center gap-2 text-token-sm text-tymeslot-700">
+          <div class="flex items-center gap-2 text-token-sm text-bookdesk-700">
             <.spinner />
             <span>
               {dgettext("dashboard_calendar_import", "Importing %{done} of %{total} events...",
@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
               )}
             </span>
           </div>
-          <p class="text-token-xs text-tymeslot-500">
+          <p class="text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_import",
               "You can close this window; the import carries on."
@@ -90,14 +90,14 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
             type="button"
             id="calendar-import-choose"
             phx-click={JS.dispatch("click", to: "##{@upload.ref}")}
-            class="flex min-h-11 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-token-lg border-2 border-dashed border-tymeslot-200 px-4 py-6 transition-colors hover:border-turquoise-300 hover:bg-tymeslot-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-500 motion-reduce:transition-none"
+            class="flex min-h-11 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-token-lg border-2 border-dashed border-bookdesk-200 px-4 py-6 transition-colors hover:border-turquoise-300 hover:bg-bookdesk-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-500 motion-reduce:transition-none"
           >
-            <.icon name="hero-arrow-up-tray" class="h-6 w-6 text-tymeslot-400" />
-            <span class="text-token-sm font-semibold text-tymeslot-700">
+            <.icon name="hero-arrow-up-tray" class="h-6 w-6 text-bookdesk-400" />
+            <span class="text-token-sm font-semibold text-bookdesk-700">
               {@ics_import.file_name ||
                 dgettext("dashboard_calendar_import", "Choose or drop an .ics file")}
             </span>
-            <span class="text-token-xs text-tymeslot-500">
+            <span class="text-token-xs text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_import",
                 "Exported from Google Calendar, Outlook, Apple Calendar or any other calendar app."
@@ -107,7 +107,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
 
           <div
             :if={@ics_import.stage == :reading or @upload.entries != []}
-            class="flex items-center gap-2 text-token-sm text-tymeslot-600"
+            class="flex items-center gap-2 text-token-sm text-bookdesk-600"
             role="status"
           >
             <.spinner />
@@ -126,7 +126,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
           />
 
           <div :if={@ics_import.summary} data-testid="calendar-import-summary">
-            <p class="text-token-sm text-tymeslot-700">
+            <p class="text-token-sm text-bookdesk-700">
               {dngettext(
                 "dashboard_calendar_import",
                 "Found 1 event.",
@@ -151,7 +151,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
                 )}
               </span>
             </p>
-            <p class="mt-1 text-token-xs text-tymeslot-500">
+            <p class="mt-1 text-token-xs text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_import",
                 "Guests are not imported, and nobody is sent an invitation."
@@ -226,7 +226,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
 
     ~H"""
     <div id="calendar-import-too-many" class="space-y-3">
-      <p class="text-token-sm text-tymeslot-700">
+      <p class="text-token-sm text-bookdesk-700">
         {dgettext(
           "dashboard_calendar_import",
           "This file holds %{count} events, from %{first} to %{last}. One import can copy up to %{max}.",
@@ -236,7 +236,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
           max: @max
         )}
       </p>
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_import",
           "Past events are rarely needed for scheduling, so you can leave them out. A repeating event counts once, however often it repeats."
@@ -250,12 +250,12 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
         phx-target={@target}
       >
         <fieldset class="space-y-2">
-          <legend class="mb-2 text-token-sm font-semibold text-tymeslot-800">
+          <legend class="mb-2 text-token-sm font-semibold text-bookdesk-800">
             {dgettext("dashboard_calendar_import", "Import events from")}
           </legend>
           <label
             :for={suggestion <- @overview.suggestions}
-            class="flex min-h-11 items-start gap-2 text-token-sm text-tymeslot-800"
+            class="flex min-h-11 items-start gap-2 text-token-sm text-bookdesk-800"
             data-testid="calendar-import-cutoff-option"
           >
             <.input
@@ -272,7 +272,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
                   date: long_date(suggestion.from)
                 )}
               </span>
-              <span class="block text-token-xs text-tymeslot-500">
+              <span class="block text-token-xs text-bookdesk-500">
                 {suggestion_note(suggestion, @max)}
               </span>
             </span>
@@ -287,7 +287,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ImportModal do
         )}
       </.info_box>
 
-      <p class="text-token-xs text-tymeslot-500">
+      <p class="text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_import",
           "To keep a whole calendar, with no limit and in step with its changes, subscribe to it by URL instead."

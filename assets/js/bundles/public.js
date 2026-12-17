@@ -13,7 +13,7 @@ import { WeekGridScroll } from "../hooks/week_grid_scroll"
 import { ClampedText } from "../hooks/clamped_text"
 import { installRevealIntoView } from "../reveal_into_view"
 
-// `JS.dispatch("tymeslot:reveal", ...)` from a booking page's templates.
+// `JS.dispatch("bookdesk:reveal", ...)` from a booking page's templates.
 installRevealIntoView()
 
 // Define public-specific hooks

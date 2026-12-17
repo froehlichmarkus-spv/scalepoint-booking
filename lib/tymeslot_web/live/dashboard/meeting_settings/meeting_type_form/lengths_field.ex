@@ -96,7 +96,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.LengthsField do
               phx-click="remove_length"
               phx-value-index={index}
               phx-target={@myself}
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-token-full border border-tymeslot-200 bg-white text-tymeslot-500 hover:text-red-600 hover:border-red-300"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-token-full border border-bookdesk-200 bg-white text-bookdesk-500 hover:text-red-600 hover:border-red-300"
               aria-label={dgettext("dashboard_meeting_lengths", "Remove this duration")}
               data-testid="remove-length"
             >
@@ -134,7 +134,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.LengthsField do
       >
         {Helpers.format_errors(message)}
       </p>
-      <p class="mt-1 text-token-sm text-tymeslot-600">
+      <p class="mt-1 text-token-sm text-bookdesk-600">
         {dgettext(
           "dashboard_meeting_form",
           "Enter a duration between %{min} and %{max} minutes",

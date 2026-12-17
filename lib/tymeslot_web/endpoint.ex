@@ -19,7 +19,7 @@ defmodule TymeslotWeb.Endpoint do
   # Set :encryption_salt if you would also like to encrypt it.
   @session_options [
     store: :cookie,
-    key: "_tymeslot_key",
+    key: "_bookdesk_key",
     # Use a stable, non-secret salt. secret_key_base is the actual secret.
     signing_salt:
       Application.compile_env(:tymeslot, [TymeslotWeb.Endpoint, :session_signing_salt]),

@@ -55,7 +55,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.DeleteBreakModal do
             label: format_break_label(@break_data)
           )}
         </p>
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext("dashboard_availability", "This action cannot be undone.")}
         </p>
       <% end %>

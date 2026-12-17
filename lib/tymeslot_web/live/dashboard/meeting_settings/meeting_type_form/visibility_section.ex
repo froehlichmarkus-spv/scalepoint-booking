@@ -51,7 +51,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.VisibilitySectio
 
       <p
         :if={@username in [nil, ""] and not @type.invitation_only}
-        class="text-token-sm text-tymeslot-600"
+        class="text-token-sm text-bookdesk-600"
         data-testid="visibility-needs-username"
       >
         {dgettext(
@@ -98,7 +98,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.VisibilitySectio
 
       <p
         :if={not @type.invitation_only and @pages != [] and Enum.all?(@pages, &(not &1.checked))}
-        class="text-token-sm text-tymeslot-500"
+        class="text-token-sm text-bookdesk-500"
         data-testid="unlisted-note"
       >
         {dgettext(

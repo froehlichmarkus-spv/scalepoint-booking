@@ -39,6 +39,12 @@
   --theme-text-secondary: var(--gos-muted);
   --theme-canvas: var(--gos-bg);
   --theme-surface: var(--gos-surface);
+  /* The switcher tokens are resolved on :root against the scheme. This page
+     remaps the theme colours, so the chip has to follow the page, not the
+     scheme surface it inherited already substituted. */
+  --lang-switcher-surface: var(--theme-surface);
+  --lang-switcher-surface-hover: color-mix(in srgb, var(--theme-text) 6%, var(--theme-surface));
+  --lang-switcher-panel-surface: var(--theme-surface);
   --theme-font-family: var(--gos-font-sans);
   --theme-font-heading: var(--gos-font-sans);
   --radius-control: var(--gos-radius-md);
