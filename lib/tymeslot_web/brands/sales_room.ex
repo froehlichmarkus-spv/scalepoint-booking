@@ -27,7 +27,7 @@ defmodule TymeslotWeb.Brands.SalesRoom do
     <div :if={@brand} class="room">
       <img :if={@brand.logo} class="room__logo" src={@brand.logo} alt={@brand.name} />
       <p :if={@brand.role != ""} class="room__role">{@brand.role}</p>
-      <p :if={@copy["hero"]} class="room__hero">{@copy["hero"]}</p>
+      <h2 :if={@copy["hero"]} class="room__hero">{@copy["hero"]}</h2>
       <p :if={@copy["bio"]} class="room__bio">{@copy["bio"]}</p>
       <ul :if={@services != []} class="room__services">
         <li :for={service <- @services}>
