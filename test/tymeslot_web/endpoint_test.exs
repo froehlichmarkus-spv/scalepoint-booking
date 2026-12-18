@@ -129,6 +129,32 @@ defmodule TymeslotWeb.EndpointTest do
     end
   end
 
+  describe "fingerprinted locale detection script" do
+    test "serves locale_detect-<hash>.js", %{conn: conn} do
+      filename = "locale_detect-77f8e1a81d47c7a5f0ed947d3d44a0e7.js"
+      directory = Path.join(:code.priv_dir(:tymeslot), "static")
+      dest = Path.join(directory, filename)
+      File.cp!(Path.join(directory, "locale_detect.js"), dest)
+      on_exit(fn -> File.rm(dest) end)
+
+      conn = get(conn, "/#{filename}")
+
+      assert conn.status == 200
+      assert hd(get_resp_header(conn, "content-type")) =~ "javascript"
+      assert conn.resp_body =~ "navigator.languages"
+    end
+  end
+
+  describe "language variance" do
+    test "an HTML page varies on Accept-Language", %{conn: conn} do
+      conn = get(conn, ~p"/auth/login")
+
+      vary = conn |> get_resp_header("vary") |> Enum.join(",")
+
+      assert vary =~ "Accept-Language"
+    end
+  end
+
   describe "session cookie" do
     test "response sets _bookdesk_key cookie", %{conn: conn} do
       conn = get(conn, ~p"/auth/login")

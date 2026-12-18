@@ -124,6 +124,7 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
 
   @spec call(Plug.Conn.t(), keyword()) :: Plug.Conn.t()
   def call(conn, opts) do
+    conn = register_before_send(conn, &vary_accept_language/1)
     session? = Keyword.get(opts, :session, true)
     surface = Keyword.get(opts, :surface, :booking)
     conn = fetch_cookies(conn)
@@ -158,6 +159,32 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
       browser_locales: List.wrap(interface),
       visitor_week_start: WeekStart.from_language_tags(tags)
     )
+  end
+
+  # Caches and proxies must not reuse one language's HTML for another
+  # visitor. Static assets never reach this plug. A response that already
+  # names Accept-Language keeps its other Vary tokens.
+  defp vary_accept_language(conn) do
+    if html_response?(conn), do: append_vary(conn, "Accept-Language"), else: conn
+  end
+
+  defp html_response?(conn) do
+    Enum.any?(get_resp_header(conn, "content-type"), &String.contains?(&1, "text/html"))
+  end
+
+  defp append_vary(conn, token) do
+    values =
+      conn
+      |> get_resp_header("vary")
+      |> Enum.flat_map(&String.split(&1, ","))
+      |> Enum.map(&String.trim/1)
+      |> Enum.reject(&(&1 == ""))
+
+    if Enum.any?(values, &(String.downcase(&1) == String.downcase(token))) do
+      conn
+    else
+      put_resp_header(conn, "vary", Enum.join(values ++ [token], ", "))
+    end
   end
 
   defp store_choice(conn, choice, surface, session?, opts) do

@@ -243,7 +243,7 @@ msgstr "Beschriftung der Schaltfläche"
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Choose a file first."
-msgstr "Wählen Sie zuerst eine Datei."
+msgstr "Wähle zuerst eine Datei."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
@@ -253,7 +253,7 @@ msgstr "Button am Ende"
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Describe the file before adding it."
-msgstr "Beschreiben Sie die Datei, bevor Sie sie hinzufügen."
+msgstr "Beschreibe die Datei, bevor du sie hinzufügst."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
@@ -398,7 +398,7 @@ msgstr "Die Datei ist zu groß."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "These blocks stay on your account. Pro publishes them beside the calendar."
-msgstr "Diese Blöcke bleiben in Ihrem Konto. Pro veröffentlicht sie neben dem Kalender."
+msgstr "Diese Blöcke bleiben in deinem Konto. Pro veröffentlicht sie neben dem Kalender."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format

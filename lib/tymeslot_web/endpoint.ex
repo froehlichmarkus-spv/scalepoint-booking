@@ -108,12 +108,13 @@ defmodule TymeslotWeb.Endpoint do
     # freshness would let a reload run yesterday's CSS and JS against a fresh
     # build.
     cache_control_for_etags: @unversioned_cache_control,
-    only: TymeslotWeb.static_paths() ++ ["embed.js"],
-    # embed.js is a standalone file at the root (not under /assets/).
-    # `only` handles the canonical /embed.js path.
-    # `only_matching: ["embed-"]` covers digested /embed-<hash>.js variants
-    # without over-matching unrelated paths like /embeddings/... or /embed-anything.
-    only_matching: ["embed-"]
+    only: TymeslotWeb.static_paths(),
+    # Root files are fingerprinted as `<name>-<hash>.<ext>`. `only` matches
+    # the plain name; `only_matching` matches the digested name. A digested
+    # URL that matches neither falls through to `/:username` and 404s.
+    # The prefixes keep the hyphen so `/embeddings` and `/sitemap.xml` stay
+    # out of the static plug.
+    only_matching: ["embed-", "locale_detect-", "site-"]
 
   # Static sources contributed by external layers via the
   # :extra_static_sources config key. Empty by default — see the plug.

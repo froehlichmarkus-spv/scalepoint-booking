@@ -24,7 +24,8 @@ defmodule TymeslotWeb do
   # those without SVG favicon support, which look there by default.
   @spec static_paths() :: [String.t()]
   def static_paths,
-    do: ~w(assets css fonts icons images uploads videos embed.js locale_detect.js favicon.ico)
+    do:
+      ~w(assets css fonts icons images uploads videos embed.js locale_detect.js favicon.ico site.webmanifest)
 
   @spec router() :: Macro.t()
   # The router macro is a declarative list of HTTP/LiveView pipelines; ABC
