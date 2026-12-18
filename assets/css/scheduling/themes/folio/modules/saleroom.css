@@ -617,3 +617,16 @@
   background: transparent;
   box-shadow: none;
 }
+
+/* Keyboard focus (WCAG 2.4.7). A brand page sets --theme-primary from
+   --room-accent-strong; when that variable has not resolved, the ring still
+   paints. The offset sits outside the control so a filled slot and a
+   borderless meeting row stay readable. Pointer clicks use :focus, not
+   :focus-visible, and keep the resting look. */
+.folio-theme-wrapper .folio-meeting:focus-visible,
+.folio-theme-wrapper .folio-pick:focus-visible,
+.folio-theme-wrapper .calendar-day:focus-visible,
+.folio-theme-wrapper .slot-list__slot:focus-visible {
+  outline: var(--border-width-medium) solid var(--room-accent-strong, var(--theme-text, currentColor));
+  outline-offset: var(--border-width-medium);
+}

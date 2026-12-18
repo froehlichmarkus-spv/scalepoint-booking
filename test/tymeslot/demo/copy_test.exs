@@ -17,6 +17,11 @@ defmodule Tymeslot.Demo.CopyTest do
              "Ein längeres Folgegespräch, nur per Link."
 
     assert Copy.translate("What should we pick up?") == "Woran sollen wir anknüpfen?"
+
+    assert Copy.translate("A short first conversation. See how a guest picks a time.") ==
+             "Ein kurzes erstes Gespräch. Schau dir an, wie ein Gast eine Zeit wählt."
+
+    assert Copy.translate("What would you like to talk about?") == "Worüber möchtest du sprechen?"
   end
 
   test "English stays the source string" do
@@ -24,6 +29,12 @@ defmodule Tymeslot.Demo.CopyTest do
     assert Copy.translate("Intro call") == "Intro call"
     assert Copy.translate("Video call") == "Video call"
     assert Copy.translate("A note the host wrote") == "A note the host wrote"
+
+    assert Copy.translate("A short first conversation. See how a guest picks a time.") ==
+             "A short first conversation. See how a guest picks a time."
+
+    assert Copy.translate("What would you like to talk about?") ==
+             "What would you like to talk about?"
   end
 
   test "a page that is not the demo keeps the stored wording" do

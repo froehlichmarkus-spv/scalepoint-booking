@@ -148,10 +148,36 @@ defmodule TymeslotWeb.Plugs.LocalePlugSurfaceTest do
         |> put_req_header("accept-language", "en")
         |> LocalePlug.call(@app)
 
-      # The browser's en, not the booking page's de.
+      # The session alone keeps the browser's en. The booking pick is not
+      # copied into `:chosen_locale`. The `bd_locale` cookie, which this
+      # request does not send, is what carries that pick to the app.
       assert app.assigns.locale == "en"
       assert app.assigns.ambient_locale == "en"
       assert app.assigns.locale_choice == nil
+    end
+
+    test "a booking page's pick is stored in the cookie the app reads" do
+      booking = call(%{}, [surface: :booking], %{"locale" => "de"})
+      cookie = booking.resp_cookies["bd_locale"]
+      assert cookie.value == "de"
+      assert cookie.path == "/"
+      assert cookie.http_only == false
+      assert cookie.same_site == "Lax"
+      assert cookie.max_age == 60 * 60 * 24 * 400
+
+      app =
+        build_conn()
+        |> put_req_cookie("bd_locale", "en")
+        |> init_test_session(%{})
+        |> Map.put(:params, %{})
+        |> fetch_session()
+        |> fetch_cookies()
+        |> assign(:current_user, %{locale: nil})
+        |> put_req_header("accept-language", "de-DE")
+        |> LocalePlug.call(@app)
+
+      assert app.assigns.locale == "en"
+      assert app.assigns.locale_choice == "en"
     end
 
     test "a booking page remembers its own pick on the next visit" do

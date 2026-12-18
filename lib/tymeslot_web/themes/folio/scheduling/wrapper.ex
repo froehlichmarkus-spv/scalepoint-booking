@@ -74,9 +74,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Wrapper do
         data-copy="1"
         data-branded={if(@should_show_branding == true, do: "on", else: "off")}
       >
-        <style>
-          {@brand_style}
-        </style>
+        <style :if={@brand_style != ""} type="text/css" phx-no-format><%= Phoenix.HTML.raw(@brand_style) %></style>
         <div class="content-area">
           <ThemeShell.chrome
             locales={@language_locales}

@@ -39,10 +39,17 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
   dashboard, sign-in and marketing pages) keeps it under `:chosen_locale`, a
   booking page under `:booking_chosen_locale`, so a language an organiser
   picks while looking at their own booking page never re-languages their
-  dashboard: that follows their saved language, then a choice made in the
-  app itself, then the browser. A booking page reads its own key first, then
-  `:chosen_locale`, so a language picked in the app, or on a booking page
-  before the keys were split, still carries over to booking pages.
+  dashboard through the session: that follows their saved language, then a
+  choice made in the app itself, then the browser. A booking page reads its
+  own key first, then `:chosen_locale`, so a language picked in the app, or
+  on a booking page before the keys were split, still carries over to
+  booking pages.
+
+  The same explicit choice is also written to the `bd_locale` cookie, on a
+  booking page as well as in the app. Sign-in, sign-up and the marketing
+  page read that cookie, so a language picked on a public booking page
+  (`/studio`, `/markus`) follows the visitor there. The booking session key
+  is still not copied into `:chosen_locale`.
 
   The session key used to be `:locale`, which held derived values as well.
   That key is no longer read, so a derived locale stored before this change
@@ -196,15 +203,10 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
         |> clear_profile_locale(opts)
 
       session? and choice ->
-        conn = put_session(conn, session_key(surface), choice)
-
-        if surface == :admin do
-          conn
-          |> put_resp_cookie(@choice_cookie, choice, locale_cookie_opts(conn))
-          |> persist_profile_locale(choice, opts)
-        else
-          conn
-        end
+        conn
+        |> put_session(session_key(surface), choice)
+        |> put_resp_cookie(@choice_cookie, choice, locale_cookie_opts(conn))
+        |> maybe_persist_profile_locale(choice, surface, opts)
 
       true ->
         conn
@@ -294,6 +296,11 @@ defmodule TymeslotWeb.Plugs.LocalePlug do
       secure: conn.scheme == :https
     ]
   end
+
+  defp maybe_persist_profile_locale(conn, choice, :admin, opts),
+    do: persist_profile_locale(conn, choice, opts)
+
+  defp maybe_persist_profile_locale(conn, _choice, _surface, _opts), do: conn
 
   defp persist_profile_locale(conn, choice, opts) do
     user = conn.assigns[:current_user]
