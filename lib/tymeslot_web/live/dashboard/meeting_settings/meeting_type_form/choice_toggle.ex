@@ -40,12 +40,12 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.ChoiceToggle do
       </legend>
       <p
         :if={@description != []}
-        class="text-token-xs text-tymeslot-500 font-medium normal-case tracking-normal -mt-1 mb-2"
+        class="text-token-xs text-bookdesk-500 font-medium normal-case tracking-normal -mt-1 mb-2"
       >
         {render_slot(@description)}
       </p>
       <input :if={@multiple} type="hidden" name={@name} value="" />
-      <div class="inline-flex flex-wrap items-center max-w-full p-1 bg-white border-2 border-tymeslot-100 rounded-token-xl shadow-sm gap-1">
+      <div class="inline-flex flex-wrap items-center max-w-full p-1 bg-white border-2 border-bookdesk-100 rounded-token-xl shadow-sm gap-1">
         <Tooltip.tooltip
           :let={tip}
           :for={option <- @options}
@@ -60,7 +60,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.ChoiceToggle do
               "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-turquoise-400 has-[:focus-visible]:ring-offset-1",
               if(selected?(option.value, @value, @multiple),
                 do: "bg-turquoise-700 text-white shadow-md shadow-turquoise-200/40",
-                else: "text-tymeslot-500 hover:bg-tymeslot-50 hover:text-tymeslot-900"
+                else: "text-bookdesk-500 hover:bg-bookdesk-50 hover:text-bookdesk-900"
               )
             ]}
           >

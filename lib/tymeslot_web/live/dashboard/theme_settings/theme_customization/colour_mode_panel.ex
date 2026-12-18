@@ -35,7 +35,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.ColourModePanel
             "flex flex-col items-center gap-3 p-5 rounded-token-2xl border-2 transition-all duration-300",
             if(@mode == mode,
               do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -47,11 +47,11 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.ColourModePanel
         >
           <.icon
             name={mode_icon(mode)}
-            class={"w-6 h-6 #{if @mode == mode, do: "text-turquoise-600", else: "text-tymeslot-400"}"}
+            class={"w-6 h-6 #{if @mode == mode, do: "text-turquoise-600", else: "text-bookdesk-400"}"}
           />
           <span class={[
             "text-token-sm font-black uppercase tracking-widest",
-            if(@mode == mode, do: "text-turquoise-700", else: "text-tymeslot-500")
+            if(@mode == mode, do: "text-turquoise-700", else: "text-bookdesk-500")
           ]}>
             {label(mode)}
           </span>

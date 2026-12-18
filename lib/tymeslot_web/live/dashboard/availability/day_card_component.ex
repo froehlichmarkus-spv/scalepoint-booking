@@ -48,7 +48,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
     <div class={[
       "rounded-token-xl border-2 transition-colors duration-200",
       if(@day_availability.is_available,
-        do: "border-tymeslot-100 bg-white",
+        do: "border-bookdesk-100 bg-white",
         else: "border-transparent bg-white/40"
       )
     ]}>
@@ -66,8 +66,8 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
         <span class={[
           "w-24 shrink-0 font-bold text-token-sm",
           if(@day_availability.is_available,
-            do: "text-tymeslot-900",
-            else: "text-tymeslot-500"
+            do: "text-bookdesk-900",
+            else: "text-bookdesk-500"
           )
         ]}>
           {@day_name}
@@ -90,7 +90,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
               value={@start_value}
               aria-label={dgettext("dashboard_availability", "Start Time")}
             />
-            <span class="text-tymeslot-400">–</span>
+            <span class="text-bookdesk-400">–</span>
             <.select
               id={"day-hours-end-#{@day}"}
               name="end"
@@ -104,7 +104,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
           <span
             :if={runs_past_midnight?(@day_availability)}
             id={"day-end-hint-#{@day}"}
-            class="text-token-xs text-tymeslot-500 shrink-0"
+            class="text-token-xs text-bookdesk-500 shrink-0"
           >
             {dgettext("dashboard_availability", "Ends the next day")}
           </span>
@@ -112,7 +112,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
           <div class="flex flex-wrap items-center gap-2 grow">
             <span
               :for={break <- @breaks}
-              class="inline-flex items-center gap-2 rounded-token-lg bg-tymeslot-50 border border-tymeslot-100 px-2 py-1 text-token-xs font-bold text-tymeslot-600"
+              class="inline-flex items-center gap-2 rounded-token-lg bg-bookdesk-50 border border-bookdesk-100 px-2 py-1 text-token-xs font-bold text-bookdesk-600"
             >
               {break.label || dgettext("dashboard_availability", "Break")}
               <span class="text-turquoise-600 font-medium">
@@ -148,9 +148,9 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
             on_toggle="toggle_day_menu"
             on_close="close_day_menu"
             target={@myself}
-            trigger_class="flex items-center justify-center w-8 h-8 shrink-0 rounded-token-lg text-tymeslot-500 hover:bg-tymeslot-50 hover:text-turquoise-700 transition-colors focus:outline-hidden focus:ring-2 focus:ring-turquoise-400"
+            trigger_class="flex items-center justify-center w-8 h-8 shrink-0 rounded-token-lg text-bookdesk-500 hover:bg-bookdesk-50 hover:text-turquoise-700 transition-colors focus:outline-hidden focus:ring-2 focus:ring-turquoise-400"
             trigger_attrs={[{"phx-value-day", @day}]}
-            class="bg-white border-2 border-tymeslot-100 rounded-token-xl shadow-lg py-1 w-56"
+            class="bg-white border-2 border-bookdesk-100 rounded-token-xl shadow-lg py-1 w-56"
             aria-label={day_menu_label(@day_name)}
           >
             <:trigger>
@@ -185,7 +185,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
             </:panel>
           </.dropdown>
         <% else %>
-          <span class="text-token-sm text-tymeslot-500 font-medium">
+          <span class="text-token-sm text-bookdesk-500 font-medium">
             {dgettext("dashboard_availability", "Unavailable")}
           </span>
         <% end %>
@@ -213,7 +213,7 @@ defmodule TymeslotWeb.Dashboard.Availability.DayCardComponent do
         phx-submit="add_break"
         phx-change="validate_break"
         phx-target={@myself}
-        class="flex flex-wrap items-start gap-3 border-t-2 border-tymeslot-50 bg-tymeslot-50/40 px-4 py-3"
+        class="flex flex-wrap items-start gap-3 border-t-2 border-bookdesk-50 bg-bookdesk-50/40 px-4 py-3"
       >
         <input type="hidden" name="day" value={@day} />
         <div class="w-40">

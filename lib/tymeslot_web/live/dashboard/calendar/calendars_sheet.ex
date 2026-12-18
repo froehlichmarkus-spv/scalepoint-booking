@@ -96,11 +96,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.CalendarsSheet do
         <section
           id="calendar-sheet-display"
           aria-labelledby="calendar-sheet-display-heading"
-          class="space-y-4 border-t border-tymeslot-100 pt-4"
+          class="space-y-4 border-t border-bookdesk-100 pt-4"
         >
           <h2
             id="calendar-sheet-display-heading"
-            class="text-token-xs font-semibold uppercase tracking-wide text-tymeslot-500"
+            class="text-token-xs font-semibold uppercase tracking-wide text-bookdesk-500"
           >
             {dgettext("dashboard_calendar", "Display options")}
           </h2>

@@ -90,7 +90,7 @@ export function focusShift({ viewport, top, bottom, pageHeight, margin = 12 }) {
   return Math.round(Math.min(furthest, Math.max(0, wanted)))
 }
 
-const PREFITS = "__tymeslotStagePrefits"
+const PREFITS = "__bookdeskStagePrefits"
 
 function prefits() {
   window[PREFITS] = window[PREFITS] || []

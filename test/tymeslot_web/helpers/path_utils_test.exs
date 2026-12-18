@@ -49,7 +49,9 @@ defmodule TymeslotWeb.Helpers.PathUtilsTest do
         "/hero.jpg",
         "/avatar.webp",
         "/font.woff2",
-        "/icon.ico"
+        "/icon.ico",
+        "/site-77f8e1a81d47c7a5f0ed947d3d44a0e7.webmanifest",
+        "/locale_detect-77f8e1a81d47c7a5f0ed947d3d44a0e7.js"
       ]
 
       for path <- static_files do

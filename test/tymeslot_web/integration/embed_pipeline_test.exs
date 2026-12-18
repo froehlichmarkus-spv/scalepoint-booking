@@ -132,7 +132,7 @@ defmodule TymeslotWeb.Integration.EmbedPipelineTest do
 
       assert html_response(conn, 200)
       refute conn.assigns[:embed_token]
-      assert Map.has_key?(conn.resp_cookies, "_tymeslot_key")
+      assert Map.has_key?(conn.resp_cookies, "_bookdesk_key")
     end
 
     test "?embed=1 loaded in an iframe gets an embed token and no session cookie", %{conn: conn} do
@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Integration.EmbedPipelineTest do
 
       assert html_response(conn, 200)
       assert {:ok, {"framed", _parent_origin}} = Token.verify(conn.assigns.embed_token)
-      refute Map.has_key?(conn.resp_cookies, "_tymeslot_key")
+      refute Map.has_key?(conn.resp_cookies, "_bookdesk_key")
     end
 
     test "scheduling_session/1 passes embed_token from conn.assigns to session map", %{

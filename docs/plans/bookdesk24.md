@@ -2,7 +2,7 @@
 
 Stand 24. November 2026. Das ist ein Plan, keine Schaltung. Die Domain `bookdesk24.com` ist nicht gekauft. Es wird hier nichts deployt, nichts auf dem Server geändert und keine Domain oder kein Abo bestellt.
 
-BookDesk24 ersetzt MeetDesk24 als Name der neutralen Standalone-Vorlage. Scheduler 24 und MeetDesk24 bleiben nur als gesperrte Alt-Adressen, damit keine Mail mehr dorthin geht.
+BookDesk24 ist der Name der neutralen Standalone-Vorlage. Die früheren Produktnamen bleiben nur als gesperrte Alt-Adressen, damit keine Mail mehr dorthin geht.
 
 ## Was der Code jetzt tut
 
@@ -61,7 +61,7 @@ Erledigt in diesem Branch, der Mandant bleibt aus:
 - Name, Absender, Host und Besitzer in beiden JSON-Dateien
 - Wortmarke `priv/static/images/brand/neutral-mark.svg` und `neutral-mark.png`
 - Voreinstellungen in `deploy/compose.yml` und `deploy/compose.local.yml`
-- Tests, die den alten Namen MeetDesk24 erwartet haben
+- Tests, die den früheren Produktnamen erwartet haben
 
 Nicht anfassen, bis die Checkliste unten durch ist: `enabled` nicht auf `true` setzen, `SEED_NEUTRAL_TENANT` in der Produktion nicht einschalten.
 
@@ -74,7 +74,7 @@ Erst wenn Domain, DNS, Zertifikat, Postfächer und SPF/DKIM stehen.
 3. `SEED_NEUTRAL_TENANT=true` nur für den Boot, der den Benutzer `host@bookdesk24.com` anlegen soll. Danach kann es wieder aus, der Benutzer bleibt.
 4. `NEUTRAL_SENDER_EMAIL` und `NEUTRAL_SENDER_NAME` wie oben.
 5. Einmal starten und prüfen, dass die Seite unter `book.bookdesk24.com` die BookDesk24-Vorlage zeigt und keine ScalePoint-Namen.
-6. Eine Testmail an eine echte Adresse schicken, nicht an `host@scheduler24.io` oder `host@meetdesk24.com`.
+6. Eine Testmail an eine echte Adresse schicken, nicht an eine zurückgezogene Platzhalter-Adresse.
 
 Der Seed verschickt keine Verifikationsmail. Der Besitzer wird als verifiziert markiert. Eine „Verify your email“ an diese Adresse ist ein Fehler.
 
@@ -84,7 +84,7 @@ Drei Sperren, alle im Code, keine davon löscht Daten:
 
 - Provisioning (`via: :provisioning`) stellt keine Verifikationsmail ein.
 - Ein Verifikationsjob für ein Konto mit `verified_at` wird verworfen.
-- `Tymeslot.Emails.SeedRecipients` unterdrückt jede Mail an `scheduler24.io`, `meetdesk24.com` und an Besitzer, Notify und Absender eines deaktivierten Mandanten. Der Job endet als zugestellt-unterdrückt und wird nicht erneut versucht.
+- `Tymeslot.Emails.SeedRecipients` unterdrückt jede Mail an die zurückgezogenen Platzhalter-Domains und an Besitzer, Notify und Absender eines deaktivierten Mandanten. Der Job endet als zugestellt-unterdrückt und wird nicht erneut versucht.
 
 Wartende Jobs in Oban bleiben liegen, bis jemand das abbricht. Das Skript löscht keine Benutzer und keine Job-Zeilen. Es setzt passende E-Mail-Jobs nur auf `cancelled`, und nur mit der Variable:
 

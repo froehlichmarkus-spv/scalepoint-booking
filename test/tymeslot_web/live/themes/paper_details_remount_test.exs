@@ -57,7 +57,7 @@ defmodule TymeslotWeb.Live.Themes.PaperDetailsRemountTest do
     # that a patch would keep.
     assert has_element?(view, "##{second}[phx-mounted*='paper-card--booking']")
     assert has_element?(view, "##{second}[phx-mounted*='paper-book-heading']")
-    assert has_element?(view, "##{second}[phx-mounted*='tymeslot:reveal']")
+    assert has_element?(view, "##{second}[phx-mounted*='bookdesk:reveal']")
     refute has_element?(view, "##{second} [phx-mounted]")
   end
 

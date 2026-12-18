@@ -265,7 +265,6 @@ defmodule TymeslotWeb.Themes.Shared.Components.SlotList do
       phx-click="select_time"
       phx-value-time={@slot.time}
       phx-target={@target}
-      onclick="var root=this.closest('#slots-container'); if(root){root.querySelectorAll('.slot-list__slot--selected').forEach(function(el){el.classList.remove('slot-list__slot--selected')})} this.classList.add('slot-list__slot--selected')"
     >
       <span class="slot-list__time">
         {LocalizationHelpers.format_slot_time(CalendarHelpers.parse_slot_time(@slot.time))}

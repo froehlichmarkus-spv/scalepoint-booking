@@ -147,7 +147,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Forms do
       )
 
     ~H"""
-    <label :if={@label} class={["flex items-center gap-2 text-token-sm text-tymeslot-800", @class]}>
+    <label :if={@label} class={["flex items-center gap-2 text-token-sm text-bookdesk-800", @class]}>
       <.radio_element id={@id} name={@name} value={@value} checked={@checked} rest={@rest} />
       {@label}
     </label>
@@ -209,14 +209,14 @@ defmodule TymeslotWeb.Components.CoreComponents.Forms do
       <% end %>
 
       <%= if @description != [] do %>
-        <p class="text-token-xs text-tymeslot-500 font-medium normal-case tracking-normal -mt-1 mb-2">
+        <p class="text-token-xs text-bookdesk-500 font-medium normal-case tracking-normal -mt-1 mb-2">
           {render_slot(@description)}
         </p>
       <% end %>
 
       <div class="relative group">
         <%= if @icon || render_slot(@leading_icon) do %>
-          <div class="absolute left-4 top-1/2 -translate-y-1/2 text-tymeslot-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none">
+          <div class="absolute left-4 top-1/2 -translate-y-1/2 text-bookdesk-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none">
             <%= if @icon do %>
               <TymeslotWeb.Components.CoreComponents.Icons.icon name={@icon} class="w-5 h-5" />
             <% else %>
@@ -243,7 +243,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Forms do
         />
 
         <%= if render_slot(@trailing_icon) do %>
-          <div class="absolute right-4 top-1/2 -translate-y-1/2 text-tymeslot-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none">
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 text-bookdesk-400 group-hover:text-turquoise-600 transition-colors duration-300 pointer-events-none">
             {render_slot(@trailing_icon)}
           </div>
         <% end %>
@@ -506,7 +506,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Forms do
 
     ~H"""
     <div id="password-requirements" class={["mt-2 text-xs sm:text-sm space-y-1.5", @class]}>
-      <p class="text-tymeslot-500 font-bold uppercase tracking-wider text-token-2xs">
+      <p class="text-bookdesk-500 font-bold uppercase tracking-wider text-token-2xs">
         {dgettext("common", "Password must contain:")}
       </p>
       <p
@@ -530,7 +530,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Forms do
           data-password-rule={rule.key}
           data-password-pattern={rule.pattern}
           data-password-max-bytes={rule[:max_bytes]}
-          class="flex items-center text-tymeslot-600 font-medium"
+          class="flex items-center text-bookdesk-600 font-medium"
         >
           <%!-- Both states are rendered; password_toggle.js shows one as the rule is met --%>
           <TymeslotWeb.Components.CoreComponents.Icons.icon

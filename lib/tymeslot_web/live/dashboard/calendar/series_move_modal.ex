@@ -41,7 +41,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.SeriesMoveModal do
       >
         <li :for={note <- @prompt.notes}>{SeriesNotes.text(note)}</li>
       </ul>
-      <p class="text-tymeslot-500">
+      <p class="text-bookdesk-500">
         {dgettext("dashboard_calendar_editing", "Moving a series can't be undone here.")}
       </p>
       <:actions>

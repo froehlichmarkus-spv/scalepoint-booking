@@ -73,7 +73,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.TimeFormatFormComponent do
         <:option value="12h" label={dgettext("dashboard_profile", "12h (AM/PM)")} />
         <:option value="24h" label={dgettext("dashboard_profile", "24h")} />
       </.segmented_control>
-      <p class="mt-2 text-token-sm text-tymeslot-500 font-bold">
+      <p class="mt-2 text-token-sm text-bookdesk-500 font-bold">
         {dgettext(
           "dashboard_profile",
           "Controls how times are shown on your dashboard and in the emails you receive. Your booking page follows each visitor's own language."

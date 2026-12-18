@@ -87,15 +87,15 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
               title and progress count that voice control users will say. --%>
         <summary class="flex cursor-pointer list-none items-center gap-2 text-token-sm">
           <.pill tone={:brand}>{@done_count}/{@total}</.pill>
-          <span class="font-bold text-tymeslot-800">
+          <span class="font-bold text-bookdesk-800">
             {dgettext("dashboard_home", "Finish setting up")}
           </span>
-          <span :if={@next_item} class="hidden truncate text-tymeslot-500 sm:inline">
+          <span :if={@next_item} class="hidden truncate text-bookdesk-500 sm:inline">
             · {@next_item.title}
           </span>
           <.icon
             name="hero-chevron-down"
-            class="ml-auto h-4 w-4 shrink-0 text-tymeslot-400 transition-transform group-open:rotate-180"
+            class="ml-auto h-4 w-4 shrink-0 text-bookdesk-400 transition-transform group-open:rotate-180"
           />
         </summary>
 
@@ -144,7 +144,7 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
         />
       </:actions>
 
-      <div class="h-2 w-full rounded-token-full bg-tymeslot-100 overflow-hidden mb-6">
+      <div class="h-2 w-full rounded-token-full bg-bookdesk-100 overflow-hidden mb-6">
         <div
           class="h-full rounded-token-full bg-linear-to-r from-turquoise-500 to-cyan-500 transition-all duration-500"
           style={"width: #{round(@done_count / @total * 100)}%"}
@@ -170,7 +170,7 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
       class={[
         "flex flex-wrap items-center gap-3 sm:gap-4 p-4 rounded-token-2xl border-2 transition-all",
         if(@item.done,
-          do: "bg-tymeslot-50/50 border-tymeslot-50",
+          do: "bg-bookdesk-50/50 border-bookdesk-50",
           else:
             "bg-white border-turquoise-100 hover:border-turquoise-200 hover:shadow-lg hover:shadow-turquoise-500/5"
         )
@@ -196,7 +196,7 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
       <div class={[
         "shrink-0 w-11 h-11 rounded-token-xl flex items-center justify-center shadow-sm transition-colors",
         if(@item.done,
-          do: "bg-tymeslot-100 text-tymeslot-400",
+          do: "bg-bookdesk-100 text-bookdesk-400",
           else: "bg-turquoise-50 text-turquoise-600"
         )
       ]}>
@@ -209,7 +209,7 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
       <div class="flex-1 basis-0 min-w-0">
         <div class={[
           "font-black tracking-tight text-balance",
-          if(@item.done, do: "text-tymeslot-400", else: "text-tymeslot-900")
+          if(@item.done, do: "text-bookdesk-400", else: "text-bookdesk-900")
         ]}>
           {@item.title}
         </div>
@@ -218,7 +218,7 @@ defmodule TymeslotWeb.Dashboard.OnboardingChecklist do
              so let it wrap rather than ellipsis away half the sentence. --%>
         <div class={[
           "text-token-sm font-bold sm:truncate",
-          if(@item.done, do: "text-tymeslot-400", else: "text-tymeslot-500")
+          if(@item.done, do: "text-bookdesk-400", else: "text-bookdesk-500")
         ]}>
           {@item.description}
         </div>

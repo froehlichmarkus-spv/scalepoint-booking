@@ -318,7 +318,7 @@ defmodule TymeslotWeb.Themes.Folio.Scheduling.Components.WhenMoment do
   defp select_date(target) do
     "select_date"
     |> JS.push(target: target)
-    |> JS.dispatch("tymeslot:reveal", to: "#slots-container .slot-list__heading")
+    |> JS.dispatch("bookdesk:reveal", to: "#slots-container .slot-list__heading")
   end
 
   # The button's click: back to the landing's month and week, then its day

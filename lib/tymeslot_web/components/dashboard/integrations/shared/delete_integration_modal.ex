@@ -178,7 +178,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.DeleteIntegration
             type: format_integration_type(@integration_type) |> String.downcase()
           )}
         </p>
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext(
             "dashboard_integrations",
             "This action cannot be undone and will remove all associated %{data}.",
@@ -188,10 +188,10 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.DeleteIntegration
         <%!-- Only video integrations own provider-side rooms, and only the
               rooms the disconnect would actually delete are worth asking about. --%>
         <:extra :if={@integration_type == :video and @rooms_to_delete.count > 0}>
-          <p class="text-tymeslot-500">
+          <p class="text-bookdesk-500">
             {rooms_summary(@rooms_to_delete)}
           </p>
-          <label class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-tymeslot-100 hover:border-turquoise-200 cursor-pointer transition-colors">
+          <label class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-bookdesk-100 hover:border-turquoise-200 cursor-pointer transition-colors">
             <%!-- For a non-array name the input component derives its checked
                   state by comparing value against checked_value ("true"), so
                   the state has to be passed as value; a `checked` attribute is

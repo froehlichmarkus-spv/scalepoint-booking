@@ -30,7 +30,7 @@ defmodule TymeslotWeb.AdminLive.Components.LocaleSetting do
     <div
       role="group"
       aria-label={dgettext("dashboard_admin", "Set %{name}", name: Formatters.humanise(@key))}
-      class="inline-flex flex-wrap items-center justify-end p-1 bg-white border-2 border-tymeslot-100 rounded-token-xl shadow-sm gap-1 shrink-0 max-w-full"
+      class="inline-flex flex-wrap items-center justify-end p-1 bg-white border-2 border-bookdesk-100 rounded-token-xl shadow-sm gap-1 shrink-0 max-w-full"
     >
       <.locale_button
         locale={%{code: "", name: Formatters.unset_locale_label()}}

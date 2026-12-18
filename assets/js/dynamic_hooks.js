@@ -120,7 +120,7 @@ export function lazyHook(name, loader) {
         }
 
         // Emit success telemetry
-        window.dispatchEvent(new CustomEvent('tymeslot:hook:loaded', {
+        window.dispatchEvent(new CustomEvent('bookdesk:hook:loaded', {
           detail: { hook: name, success: true }
         }));
       } catch (error) {
@@ -128,7 +128,7 @@ export function lazyHook(name, loader) {
         console.error(`Failed to initialize lazy hook "${name}":`, error);
 
         // Emit failure telemetry
-        window.dispatchEvent(new CustomEvent('tymeslot:hook:loaded', {
+        window.dispatchEvent(new CustomEvent('bookdesk:hook:loaded', {
           detail: { hook: name, success: false, error: error.message }
         }));
 

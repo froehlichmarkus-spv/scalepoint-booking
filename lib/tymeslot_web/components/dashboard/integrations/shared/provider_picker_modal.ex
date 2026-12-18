@@ -76,12 +76,12 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.ProviderPickerMod
               phx-target={@target}
             />
             <div>
-              <h2 class="text-token-lg font-semibold text-tymeslot-800">{@title}</h2>
+              <h2 class="text-token-lg font-semibold text-bookdesk-800">{@title}</h2>
               <%!-- The modal renders its :header slot inside the .modal-title heading, so the
                    subtitle has to reset the heading's weight and tracking explicitly. --%>
               <p
                 :if={@subtitle && !@config_active}
-                class="mt-1 text-token-sm font-normal tracking-normal text-tymeslot-500"
+                class="mt-1 text-token-sm font-normal tracking-normal text-bookdesk-500"
               >
                 {@subtitle}
               </p>
@@ -97,7 +97,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.ProviderPickerMod
           <div :for={group <- @groups} :if={group.providers != []} class="space-y-3">
             <h3
               :if={group.label}
-              class="text-token-2xs font-black uppercase tracking-widest text-tymeslot-400"
+              class="text-token-2xs font-black uppercase tracking-widest text-bookdesk-400"
             >
               {group.label}
             </h3>
@@ -127,7 +127,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.ProviderPickerMod
       phx-value-provider={@provider.provider}
       phx-target={@target}
       class={[
-        "group flex items-center gap-3 rounded-token-xl border-2 border-tymeslot-50 bg-white p-3 text-left transition-all",
+        "group flex items-center gap-3 rounded-token-xl border-2 border-bookdesk-50 bg-white p-3 text-left transition-all",
         (@provider.click_event && "hover:border-turquoise-200 hover:bg-turquoise-50/40") ||
           "opacity-60 cursor-not-allowed"
       ]}
@@ -137,7 +137,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.ProviderPickerMod
         <%!-- The title wraps rather than truncates, and the badge wraps onto
              its own line when the two do not fit side by side. --%>
         <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-          <h4 class="min-w-0 break-words text-token-sm font-semibold text-tymeslot-800">
+          <h4 class="min-w-0 break-words text-token-sm font-semibold text-bookdesk-800">
             {@provider.title}
           </h4>
           <span
@@ -149,7 +149,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.ProviderPickerMod
         </div>
         <p
           :if={@provider.description}
-          class="line-clamp-2 text-token-xs leading-relaxed text-tymeslot-500"
+          class="line-clamp-2 text-token-xs leading-relaxed text-bookdesk-500"
         >
           {@provider.description}
         </p>

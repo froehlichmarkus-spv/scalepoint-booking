@@ -18,7 +18,7 @@ defmodule TymeslotWeb.Registration.VerifyEmailComponent do
     ~H"""
     <.auth_card_layout title={dgettext("auth", "Verify Your Email")}>
       <:heading>
-        <h2 class="text-xl font-bold text-tymeslot-900 mb-6 tracking-tight text-center">
+        <h2 class="text-xl font-bold text-bookdesk-900 mb-6 tracking-tight text-center">
           {dgettext("auth", "Almost There!")}
         </h2>
       </:heading>
@@ -34,10 +34,10 @@ defmodule TymeslotWeb.Registration.VerifyEmailComponent do
           />
           <div class="relative py-2">
             <div class="absolute inset-0 flex items-center" aria-hidden="true">
-              <div class="w-full border-t border-tymeslot-100"></div>
+              <div class="w-full border-t border-bookdesk-100"></div>
             </div>
             <div class="relative flex justify-center text-token-2xs font-black uppercase tracking-[0.2em]">
-              <span class="bg-transparent px-4 text-tymeslot-400">{dgettext("auth", "or")}</span>
+              <span class="bg-transparent px-4 text-bookdesk-400">{dgettext("auth", "or")}</span>
             </div>
           </div>
           <button
@@ -59,18 +59,18 @@ defmodule TymeslotWeb.Registration.VerifyEmailComponent do
   defp email_verification_message(assigns) do
     ~H"""
     <div class="text-center mb-8">
-      <p class="text-base text-tymeslot-600 font-medium max-w-md mx-auto leading-relaxed">
+      <p class="text-base text-bookdesk-600 font-medium max-w-md mx-auto leading-relaxed">
         {dgettext(
           "auth",
           "We sent a verification link. It works once, for 30 minutes."
         )}
       </p>
       <%= if @email do %>
-        <div class="mt-6 p-4 bg-tymeslot-50/50 border-2 border-tymeslot-100/50 rounded-2xl inline-block">
-          <p class="text-token-2xs font-black text-tymeslot-400 uppercase tracking-widest mb-1">
+        <div class="mt-6 p-4 bg-bookdesk-50/50 border-2 border-bookdesk-100/50 rounded-2xl inline-block">
+          <p class="text-token-2xs font-black text-bookdesk-400 uppercase tracking-widest mb-1">
             {dgettext("auth", "Sent to")}
           </p>
-          <p class="text-tymeslot-900 font-bold text-base">{@email}</p>
+          <p class="text-bookdesk-900 font-bold text-base">{@email}</p>
         </div>
       <% end %>
     </div>

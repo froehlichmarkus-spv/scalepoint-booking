@@ -26,12 +26,12 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailLayers do
     <section id={"#{@id_prefix}-layers"} aria-labelledby={"#{@id_prefix}-layers-heading"}>
       <h2
         id={"#{@id_prefix}-layers-heading"}
-        class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-tymeslot-500"
+        class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-bookdesk-500"
       >
         {dgettext("dashboard_calendar_booking", "Layers")}
       </h2>
       <div :if={@bookable.meeting_types == []} class="space-y-1">
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           {dgettext(
             "dashboard_calendar_booking",
             "No active meeting types, so there are no bookable times to show."
@@ -48,7 +48,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailLayers do
         <div class="flex items-center gap-2">
           <span
             id={"#{@id_prefix}-bookable-label"}
-            class="min-w-0 flex-1 text-token-sm font-semibold text-tymeslot-800"
+            class="min-w-0 flex-1 text-token-sm font-semibold text-bookdesk-800"
           >
             {dgettext("dashboard_calendar_booking", "Bookable times")}
           </span>
@@ -77,7 +77,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RailLayers do
             options={Enum.map(@bookable.meeting_types, &{&1.name, &1.id})}
           />
         </form>
-        <p class="text-token-xs text-tymeslot-500">
+        <p class="text-token-xs text-bookdesk-500">
           {dgettext(
             "dashboard_calendar_booking",
             "The hatched times are when guests can book this meeting type. Press B to hide them."

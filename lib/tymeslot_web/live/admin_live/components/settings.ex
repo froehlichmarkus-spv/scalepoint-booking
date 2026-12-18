@@ -106,11 +106,11 @@ defmodule TymeslotWeb.AdminLive.Components.Settings do
   defp settings_section(assigns) do
     ~H"""
     <section>
-      <h3 class="text-token-sm font-black uppercase tracking-wider text-tymeslot-500 mb-3 px-1">
+      <h3 class="text-token-sm font-black uppercase tracking-wider text-bookdesk-500 mb-3 px-1">
         {Formatters.section_label(@section)}
       </h3>
 
-      <.card padding={:none} class="overflow-hidden divide-y divide-tymeslot-100">
+      <.card padding={:none} class="overflow-hidden divide-y divide-bookdesk-100">
         <.admin_setting_row
           :for={key <- @keys}
           key={key}
@@ -142,11 +142,11 @@ defmodule TymeslotWeb.AdminLive.Components.Settings do
   defp email_branding_section(assigns) do
     ~H"""
     <section>
-      <h3 class="text-token-sm font-black uppercase tracking-wider text-tymeslot-500 mb-3 px-1">
+      <h3 class="text-token-sm font-black uppercase tracking-wider text-bookdesk-500 mb-3 px-1">
         {Formatters.section_label(:email_branding)}
       </h3>
 
-      <.card padding={:none} class="overflow-hidden divide-y divide-tymeslot-100">
+      <.card padding={:none} class="overflow-hidden divide-y divide-bookdesk-100">
         <.admin_setting_row
           key={:email_brand_name}
           effective_values={@effective_values}
@@ -257,7 +257,7 @@ defmodule TymeslotWeb.AdminLive.Components.Settings do
     <div
       role="group"
       aria-label={dgettext("dashboard_admin", "Set %{name}", name: Formatters.humanise(@key))}
-      class="inline-flex p-1 bg-white border-2 border-tymeslot-100 rounded-token-xl shadow-sm gap-1 shrink-0"
+      class="inline-flex p-1 bg-white border-2 border-bookdesk-100 rounded-token-xl shadow-sm gap-1 shrink-0"
     >
       <.setting_tag
         key={@key}
@@ -379,8 +379,8 @@ defmodule TymeslotWeb.AdminLive.Components.Settings do
           "px-3 py-1.5 rounded-token-lg text-token-xs font-black uppercase tracking-wider transition-all",
           cond do
             @active -> "bg-turquoise-700 text-white shadow-md shadow-turquoise-200/40 cursor-default"
-            @locked -> "bg-tymeslot-50 text-tymeslot-300 cursor-not-allowed opacity-60"
-            true -> "text-tymeslot-500 hover:bg-tymeslot-50 hover:text-tymeslot-900 cursor-pointer"
+            @locked -> "bg-bookdesk-50 text-bookdesk-300 cursor-not-allowed opacity-60"
+            true -> "text-bookdesk-500 hover:bg-bookdesk-50 hover:text-bookdesk-900 cursor-pointer"
           end
         ]}
       >

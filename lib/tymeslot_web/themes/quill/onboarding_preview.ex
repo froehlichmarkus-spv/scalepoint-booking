@@ -29,7 +29,7 @@ defmodule TymeslotWeb.Themes.Quill.OnboardingPreview do
   @spec thumbnail(map()) :: Phoenix.LiveView.Rendered.t()
   def thumbnail(assigns) do
     ~H"""
-    <div class="aspect-[4/3] w-full rounded-token-lg bg-tymeslot-900 p-2 flex flex-col gap-1.5 overflow-hidden">
+    <div class="aspect-[4/3] w-full rounded-token-lg bg-bookdesk-900 p-2 flex flex-col gap-1.5 overflow-hidden">
       <div class="flex items-center justify-center gap-1">
         <span
           :for={n <- 1..4}

@@ -242,7 +242,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameFormComponent do
                 style={input_padding}
               >
                 <:leading_icon>
-                  <span class="text-tymeslot-400 font-bold text-token-sm tracking-tight whitespace-nowrap">{@display_url}/</span>
+                  <span class="text-bookdesk-400 font-bold text-token-sm tracking-tight whitespace-nowrap">{@display_url}/</span>
                 </:leading_icon>
 
                 <%= if @username_check && (!@profile || @username_check != @profile.username) do %>
@@ -281,7 +281,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameFormComponent do
 
           <div class="mt-4">
             <%= if @profile && @profile.username do %>
-              <div class="flex items-center gap-2 text-token-sm font-bold text-tymeslot-500">
+              <div class="flex items-center gap-2 text-token-sm font-bold text-bookdesk-500">
                 <.icon name="hero-check" class="w-4 h-4 text-green-500" />
                 {dgettext("dashboard_profile", "Live at:")}
                 <a
@@ -293,7 +293,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.UsernameFormComponent do
                 </a>
               </div>
             <% else %>
-              <p class="text-token-sm text-tymeslot-500 font-medium">
+              <p class="text-token-sm text-bookdesk-500 font-medium">
                 {dgettext(
                   "dashboard_profile",
                   "Choose a unique username for your personal booking page."

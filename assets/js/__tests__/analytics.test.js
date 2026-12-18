@@ -47,7 +47,7 @@ describe("installAnalytics", () => {
 
     const calls = [];
     target.umami = { track: (e, p) => calls.push([e, p]) };
-    listeners["tymeslot:analytics-ready"]();
+    listeners["bookdesk:analytics-ready"]();
 
     expect(calls).toEqual([
       ["booking_page_viewed", { tier: "free" }],

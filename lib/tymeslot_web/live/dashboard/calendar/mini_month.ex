@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.MiniMonth do
         <span
           id={"#{@id}-label"}
           aria-live="polite"
-          class="text-token-sm font-semibold text-tymeslot-800"
+          class="text-token-sm font-semibold text-bookdesk-800"
         >
           {LocaleFormat.format_month_year(@cursor.month, @cursor.year, @locale)}
         </span>
@@ -78,7 +78,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.MiniMonth do
         </div>
       </div>
       <div
-        class={[@columns, "text-center text-token-2xs font-semibold text-tymeslot-500"]}
+        class={[@columns, "text-center text-token-2xs font-semibold text-bookdesk-500"]}
         aria-hidden="true"
       >
         <span :if={@week_numbers}></span>
@@ -121,8 +121,8 @@ defmodule TymeslotWeb.Dashboard.Calendar.MiniMonth do
       cond do
         day == today -> "bg-turquoise-700 font-semibold text-white"
         day in days -> "bg-turquoise-50 font-semibold text-turquoise-800"
-        day.month != cursor.month -> "text-tymeslot-500 hover:bg-tymeslot-50"
-        true -> "text-tymeslot-700 hover:bg-tymeslot-50"
+        day.month != cursor.month -> "text-bookdesk-500 hover:bg-bookdesk-50"
+        true -> "text-bookdesk-700 hover:bg-bookdesk-50"
       end
     ]
   end

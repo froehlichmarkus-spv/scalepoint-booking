@@ -45,13 +45,13 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                   do:
                     "bg-linear-to-br from-turquoise-50 to-turquoise-100 border-turquoise-500 shadow-md",
                   else:
-                    "bg-white/50 border-tymeslot-300/50 hover:border-turquoise-400/50 hover:bg-white/70"
+                    "bg-white/50 border-bookdesk-300/50 hover:border-turquoise-400/50 hover:bg-white/70"
                 )
               ]}
               style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; max-width: 40px; max-height: 40px;"
             >
               <%= if icon_value == "none" do %>
-                <.icon name="hero-x-mark" class="w-6 h-6 text-tymeslot-400" />
+                <.icon name="hero-x-mark" class="w-6 h-6 text-bookdesk-400" />
               <% else %>
                 <.icon
                   name={icon_value}
@@ -59,7 +59,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                   "w-8 h-8 block " <>
                     if(@selected_icon == icon_value,
                       do: "text-turquoise-600",
-                      else: "text-tymeslot-500 group-hover:text-turquoise-500"
+                      else: "text-bookdesk-500 group-hover:text-turquoise-500"
                     )
                 }
                 />
@@ -68,7 +68,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
           </.tooltip>
         <% end %>
       </div>
-      <p class="mt-2 text-token-sm text-tymeslot-600">
+      <p class="mt-2 text-token-sm text-bookdesk-600">
         {dgettext(
           "dashboard_meeting_form",
           "Choose an icon to represent this meeting type, or select \"No Icon\" for no visual indicator."
@@ -98,7 +98,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
   @spec booking_destination_section(map()) :: Phoenix.LiveView.Rendered.t()
   def booking_destination_section(assigns) do
     ~H"""
-    <section class="pt-4 border-t border-tymeslot-100">
+    <section class="pt-4 border-t border-bookdesk-100">
       <.subsection_header
         icon="hero-calendar-days"
         title={dgettext("dashboard_meeting_form", "Booking Destination")}
@@ -197,9 +197,9 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
               </p>
             </div>
             <%= if @refreshing_calendars do %>
-              <div class="flex items-center space-x-2 p-4 bg-tymeslot-50 rounded-token-lg">
+              <div class="flex items-center space-x-2 p-4 bg-bookdesk-50 rounded-token-lg">
                 <.spinner class="h-4 w-4 text-turquoise-600" />
-                <span class="text-token-sm text-tymeslot-600 font-medium italic">
+                <span class="text-token-sm text-bookdesk-600 font-medium italic">
                   {dgettext("dashboard_meeting_form", "Refreshing calendars...")}
                 </span>
               </div>
@@ -222,7 +222,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                     </p>
                   </div>
                 <% else %>
-                  <p class="text-token-sm text-tymeslot-500 italic">
+                  <p class="text-token-sm text-bookdesk-500 italic">
                     {dgettext("dashboard_meeting_form", "No calendars found for this account.")}
                   </p>
                 <% end %>
@@ -241,7 +241,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                         "flex items-center p-3 rounded-token-lg border-2 transition-all text-left",
                         if(@selected_target_calendar_id == cal.id,
                           do: "bg-turquoise-50 border-turquoise-500 shadow-sm",
-                          else: "bg-white border-tymeslot-100 hover:border-turquoise-200"
+                          else: "bg-white border-bookdesk-100 hover:border-turquoise-200"
                         )
                       ]}
                     >
@@ -249,7 +249,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                         "w-4 h-4 rounded-token-full border-2 mr-3 flex items-center justify-center",
                         if(@selected_target_calendar_id == cal.id,
                           do: "border-turquoise-50 bg-turquoise-500",
-                          else: "border-tymeslot-300"
+                          else: "border-bookdesk-300"
                         )
                       ]}>
                         <%= if @selected_target_calendar_id == (cal.id) do %>
@@ -260,7 +260,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingComponents do
                         "text-token-sm font-medium truncate",
                         if(@selected_target_calendar_id == cal.id,
                           do: "text-turquoise-900",
-                          else: "text-tymeslot-700"
+                          else: "text-bookdesk-700"
                         )
                       ]}>
                         {DisplayHelpers.extract_calendar_display_name(cal)}

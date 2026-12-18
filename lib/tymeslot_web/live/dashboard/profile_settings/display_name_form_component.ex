@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettings.DisplayNameFormComponent do
           errors={FormValidationHelpers.field_errors(@form_errors, :full_name)}
           phx-debounce="blur"
         />
-        <p class="mt-2 text-sm text-tymeslot-500 font-bold">
+        <p class="mt-2 text-sm text-bookdesk-500 font-bold">
           {dgettext(
             "dashboard_profile",
             "This name will appear to visitors when they book meetings with you."

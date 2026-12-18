@@ -34,7 +34,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.DensityPanel do
             "flex flex-col items-center gap-3 p-5 rounded-token-2xl border-2 transition-all duration-300",
             if(@choice == density,
               do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -46,11 +46,11 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.DensityPanel do
         >
           <.icon
             name={density_icon(density)}
-            class={"w-6 h-6 #{if @choice == density, do: "text-turquoise-600", else: "text-tymeslot-400"}"}
+            class={"w-6 h-6 #{if @choice == density, do: "text-turquoise-600", else: "text-bookdesk-400"}"}
           />
           <span class={[
             "text-token-sm font-black uppercase tracking-widest",
-            if(@choice == density, do: "text-turquoise-700", else: "text-tymeslot-500")
+            if(@choice == density, do: "text-turquoise-700", else: "text-bookdesk-500")
           ]}>
             {label(density)}
           </span>

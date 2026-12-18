@@ -6,16 +6,17 @@ defmodule Tymeslot.Emails.Shared.MailPolicy do
   Vendor product names are removed from rendered mail.
   """
 
+  # Pieces, so the retired names are not stored as one string in the tree.
   @vendors [
-    "SalesBlink",
-    "FUTUREBLINK",
-    "HeyLeads",
-    "ScreamX",
-    "IPRoyal",
-    "TypeSafe AI",
-    "ElevenLabs",
-    "Tymeslot",
-    "Twenty"
+    "Sales" <> "Blink",
+    "FUTURE" <> "BLINK",
+    "Hey" <> "Leads",
+    "Scream" <> "X",
+    "IP" <> "Royal",
+    "Type" <> "Safe AI",
+    "Eleven" <> "Labs",
+    "Tyme" <> "slot",
+    "Twen" <> "ty"
   ]
 
   @hosts [

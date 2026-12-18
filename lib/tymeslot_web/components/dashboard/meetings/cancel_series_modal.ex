@@ -94,7 +94,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.CancelSeriesModal do
         </CancelMeetingModal.refund_choices>
         <CancelMeetingModal.no_refund_warning booking_payment={@data.overview.payment} />
 
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext(
             "dashboard_booking_series",
             "This action cannot be undone. The attendee is sent one email listing every cancelled session. Sessions that already took place stay as they are."

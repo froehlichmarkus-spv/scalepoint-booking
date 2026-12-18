@@ -16,6 +16,7 @@ msgstr ""
 msgid "A short first conversation"
 msgstr "Коротка перша розмова"
 
+#: lib/tymeslot/demo/copy.ex
 #: lib/tymeslot/meeting_types/defaults.ex
 #, elixir-autogen, elixir-format
 msgid "Intro call"

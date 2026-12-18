@@ -15,7 +15,7 @@ defmodule TymeslotWeb.Plugs.EmbedTokenPlug do
   cookie untouched, while `:drop` deletes the cookie the caller already has.
   Because the booking page is public and same-origin with the dashboard, the
   live preview's iframe sends the organiser's session cookie with the request,
-  so `:drop` answered it with a site-wide `Set-Cookie: _tymeslot_key=;
+  so `:drop` answered it with a site-wide `Set-Cookie: _bookdesk_key=;
   expires=1970; path=/` and logged the organiser out of their own dashboard on
   the next navigation (issue #96).
 

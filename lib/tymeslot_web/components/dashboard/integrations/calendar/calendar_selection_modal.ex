@@ -111,7 +111,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
             <p class="label">
               {dgettext("dashboard_calendar_providers", "Colour")}
             </p>
-            <p class="mb-2 text-token-sm text-tymeslot-500">
+            <p class="mb-2 text-token-sm text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_providers",
                 "How this calendar's events are shown in your Tymeslot calendar."
@@ -126,7 +126,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
             />
           </div>
 
-          <p class="mb-4 text-token-sm text-tymeslot-500">
+          <p class="mb-4 text-token-sm text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_providers",
               "Choose which calendars Tymeslot uses, and which of them block times on your booking page."
@@ -136,7 +136,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
           <div class="mb-3 flex items-center gap-2">
             <span
               id={"#{@id}-count"}
-              class="text-token-2xs font-black uppercase tracking-widest text-tymeslot-400"
+              class="text-token-2xs font-black uppercase tracking-widest text-bookdesk-400"
             >
               {dngettext(
                 "dashboard_calendar_providers",
@@ -148,23 +148,23 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
                 blocking: @blocking_count
               )}
             </span>
-            <div class="h-px flex-1 bg-tymeslot-100"></div>
+            <div class="h-px flex-1 bg-bookdesk-100"></div>
           </div>
 
           <div
             :if={@whole_mailbox?}
             id={"#{@id}-mailbox"}
-            class="mb-2.5 flex flex-col gap-2 rounded-token-xl border border-tymeslot-100 bg-white px-3.5 py-3"
+            class="mb-2.5 flex flex-col gap-2 rounded-token-xl border border-bookdesk-100 bg-white px-3.5 py-3"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-token-sm font-bold text-tymeslot-800">
+              <span class="text-token-sm font-bold text-bookdesk-800">
                 {dgettext("dashboard_calendar_providers", "Whole mailbox")}
               </span>
               <.calendar_badge>
                 {dgettext("dashboard_calendar_providers", "Busy times block")}
               </.calendar_badge>
             </div>
-            <p class="text-token-xs text-tymeslot-500">
+            <p class="text-token-xs text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_providers",
                 "Exchange reports busy times for your whole mailbox, and they block your booking page. Refresh this connection to list your main calendar and choose there whether they do."
@@ -177,7 +177,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
               :for={{{calendar, kind}, index} <- @rows}
               id={"#{@id}-calendar-#{index}"}
               data-calendar-id={calendar.id}
-              class="flex flex-col gap-2 rounded-token-xl border border-tymeslot-100 bg-white px-3.5 py-3"
+              class="flex flex-col gap-2 rounded-token-xl border border-bookdesk-100 bg-white px-3.5 py-3"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex min-w-0 flex-wrap items-center gap-2">
@@ -186,7 +186,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
                     class="h-2.5 w-2.5 shrink-0 rounded-token-full ring-2 ring-white"
                     style={"background-color: #{calendar.color}"}
                   />
-                  <span class="truncate text-token-sm font-bold text-tymeslot-800">
+                  <span class="truncate text-token-sm font-bold text-bookdesk-800">
                     {DisplayHelpers.extract_calendar_display_name(calendar)}
                   </span>
                   <.calendar_badge :if={calendar.primary}>
@@ -213,14 +213,14 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
                 />
               </div>
 
-              <p :if={helper(kind, @whole_mailbox?)} class="text-token-xs text-tymeslot-500">
+              <p :if={helper(kind, @whole_mailbox?)} class="text-token-xs text-bookdesk-500">
                 {helper(kind, @whole_mailbox?)}
               </p>
             </li>
           </ul>
 
           <div class="flex flex-wrap gap-2.5">
-            <div :if={@total_count == 0} class="flex items-center gap-2 py-2 text-tymeslot-400">
+            <div :if={@total_count == 0} class="flex items-center gap-2 py-2 text-bookdesk-400">
               <.icon name="hero-information-circle" class="h-4 w-4" />
               <span class="text-token-xs font-medium italic">
                 {dgettext(
@@ -251,7 +251,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CalendarSelecti
 
   defp calendar_badge(assigns) do
     ~H"""
-    <span class="rounded-token-sm bg-tymeslot-100 px-1.5 py-0.5 text-token-2xs font-black uppercase tracking-tighter text-tymeslot-600">
+    <span class="rounded-token-sm bg-bookdesk-100 px-1.5 py-0.5 text-token-2xs font-black uppercase tracking-tighter text-bookdesk-600">
       {render_slot(@inner_block)}
     </span>
     """

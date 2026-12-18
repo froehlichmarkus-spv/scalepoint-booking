@@ -45,7 +45,7 @@ defmodule TymeslotWeb.OnboardingLive.StagePreviewModal do
         {dgettext("onboarding_wizard", "Your booking page")}
         <span
           :if={@iframe_src}
-          class="block text-token-sm font-normal text-tymeslot-500"
+          class="block text-token-sm font-normal text-bookdesk-500"
           data-role="stage-preview-note"
         >
           {dgettext("onboarding_wizard", "Test bookings don't create meetings or send emails.")}

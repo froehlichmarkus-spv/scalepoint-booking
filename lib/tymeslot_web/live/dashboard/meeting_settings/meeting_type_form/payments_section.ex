@@ -105,7 +105,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.PaymentsSection 
             no way to see what is still stored. --%>
       <p
         :if={not @charges_enabled and @payment_required}
-        class="text-token-sm text-tymeslot-600"
+        class="text-token-sm text-bookdesk-600"
       >
         {stored_price_note(@currency_support, @stored_price)}
       </p>
@@ -133,17 +133,17 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.PaymentsSection 
         >
           <%!-- The tag sits on the side the locale writes the symbol. --%>
           <:leading_icon :if={!Money.symbol_after?(Gettext.get_locale(TymeslotWeb.Gettext))}>
-            <span class="text-tymeslot-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
+            <span class="text-bookdesk-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
               {Money.symbol(@currency)}
             </span>
           </:leading_icon>
           <:trailing_icon :if={Money.symbol_after?(Gettext.get_locale(TymeslotWeb.Gettext))}>
-            <span class="text-tymeslot-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
+            <span class="text-bookdesk-400 font-bold text-token-sm tracking-tight whitespace-nowrap">
               {String.trim(Money.symbol(@currency))}
             </span>
           </:trailing_icon>
         </.input>
-        <p class="mt-1 text-token-sm text-tymeslot-600">
+        <p class="mt-1 text-token-sm text-bookdesk-600">
           {dgettext("dashboard_meeting_form", "Minimum %{amount}.",
             amount: Money.format(@currency_minimum_cents, @currency)
           )}

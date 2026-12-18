@@ -4,7 +4,7 @@
  */
 
 .embed-option-card {
-  @apply bg-white rounded-token-2xl border-2 border-tymeslot-200 shadow-sm hover:shadow-lg transition-glass hover:border-turquoise-300;
+  @apply bg-white rounded-token-2xl border-2 border-bookdesk-200 shadow-sm hover:shadow-lg transition-glass hover:border-turquoise-300;
 }
 
 .embed-option-card:hover {
@@ -20,12 +20,12 @@
 
 /* Dark text for inline code in footer (general rule first) */
 .embed-option-card code {
-  @apply text-tymeslot-700 bg-tymeslot-100 px-1 rounded;
+  @apply text-bookdesk-700 bg-bookdesk-100 px-1 rounded;
 }
 
 /* Light text for code inside dark pre blocks (more specific rule last) */
 .embed-option-card pre code {
-  @apply text-tymeslot-200 bg-transparent px-0 rounded-none;
+  @apply text-bookdesk-200 bg-transparent px-0 rounded-none;
 }
 
 /* Animation for copy button. Scoped keyframe name (not the global `fadeIn`)
@@ -47,10 +47,10 @@
 }
 
 /* Hover effects for preview cards */
-.embed-option-card .bg-tymeslot-50 {
+.embed-option-card .bg-bookdesk-50 {
   transition: var(--transition-glass-smooth);
 }
 
-.embed-option-card:hover .bg-tymeslot-50 {
-  @apply bg-tymeslot-100;
+.embed-option-card:hover .bg-bookdesk-50 {
+  @apply bg-bookdesk-100;
 }

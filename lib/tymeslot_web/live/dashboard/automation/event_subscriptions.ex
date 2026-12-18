@@ -27,7 +27,7 @@ defmodule TymeslotWeb.Dashboard.Automation.EventSubscriptions do
       <div class="space-y-3">
         <label
           :for={event <- @events}
-          class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-tymeslot-100 hover:border-turquoise-200 cursor-pointer transition-colors"
+          class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-bookdesk-100 hover:border-turquoise-200 cursor-pointer transition-colors"
         >
           <.input
             type="checkbox"
@@ -37,8 +37,8 @@ defmodule TymeslotWeb.Dashboard.Automation.EventSubscriptions do
             phx-click={JS.push(@toggle_event, value: %{"event" => event.value}, target: @target)}
           />
           <div class="flex-1">
-            <div class="font-black text-tymeslot-900">{event.label}</div>
-            <div class="text-token-sm text-tymeslot-600 font-medium">{event.description}</div>
+            <div class="font-black text-bookdesk-900">{event.label}</div>
+            <div class="text-token-sm text-bookdesk-600 font-medium">{event.description}</div>
           </div>
         </label>
       </div>

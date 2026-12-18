@@ -43,12 +43,12 @@ export const EmbedPreview = {
     }
   },
   ensureEmbedScript() {
-    if (!window.TymeslotBooking && !document.getElementById('tymeslot-embed-script')) {
+    if (!window.TymeslotBooking && !document.getElementById('bookdesk-embed-script')) {
       const { embedScriptUrl } = this.el.dataset;
       if (!embedScriptUrl) return;
 
       const script = document.createElement('script');
-      script.id = 'tymeslot-embed-script';
+      script.id = 'bookdesk-embed-script';
       script.src = embedScriptUrl;
       script.async = true;
       document.head.appendChild(script);

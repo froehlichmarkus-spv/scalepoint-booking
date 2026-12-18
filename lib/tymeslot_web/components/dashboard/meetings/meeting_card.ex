@@ -73,12 +73,12 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-3 flex-wrap mb-6">
-            <h2 class="text-token-lg font-semibold text-tymeslot-900">
+            <h2 class="text-token-lg font-semibold text-bookdesk-900">
               {meeting_title(@meeting)}
             </h2>
             <span
               :if={@meeting.attendee_company}
-              class="text-token-sm font-bold text-tymeslot-400 bg-tymeslot-50 px-3 py-1 rounded-token-lg"
+              class="text-token-sm font-bold text-bookdesk-400 bg-bookdesk-50 px-3 py-1 rounded-token-lg"
             >
               {@meeting.attendee_company}
             </span>
@@ -215,7 +215,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
             <ol class="space-y-1.5">
               <li
                 :for={session <- @request_sessions}
-                class="text-token-sm font-medium text-tymeslot-700"
+                class="text-token-sm font-medium text-bookdesk-700"
               >
                 {Helpers.format_move_time(session, @timezone, @time_format)}
               </li>
@@ -240,7 +240,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
                   <span class="flex h-7 w-7 flex-none items-center justify-center rounded-token-full bg-turquoise-100 text-token-xs font-bold uppercase text-turquoise-700">
                     {person_initial(participant)}
                   </span>
-                  <span class="truncate text-token-sm font-medium text-tymeslot-700">
+                  <span class="truncate text-token-sm font-medium text-bookdesk-700">
                     {participant.name}
                   </span>
                   <Feedback.pill
@@ -254,7 +254,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
                 <span class="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
                   <a
                     href={"mailto:#{participant.email}"}
-                    class="truncate text-token-sm font-medium text-tymeslot-500 hover:text-turquoise-600 transition-colors"
+                    class="truncate text-token-sm font-medium text-bookdesk-500 hover:text-turquoise-600 transition-colors"
                   >
                     {participant.email}
                   </a>
@@ -295,7 +295,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
                   <span class="flex h-7 w-7 flex-none items-center justify-center rounded-token-full bg-turquoise-100 text-token-xs font-bold uppercase text-turquoise-700">
                     {person_initial(guest)}
                   </span>
-                  <span class="truncate text-token-sm font-medium text-tymeslot-700">
+                  <span class="truncate text-token-sm font-medium text-bookdesk-700">
                     {guest.name || guest.email}
                   </span>
                 </span>
@@ -309,7 +309,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
             icon="hero-pencil-square"
             title={dgettext("dashboard_bookings", "Meeting Notes")}
           >
-            <p class="text-tymeslot-600 font-medium leading-relaxed">{@meeting.attendee_message}</p>
+            <p class="text-bookdesk-600 font-medium leading-relaxed">{@meeting.attendee_message}</p>
           </.sub_panel>
 
           <.sub_panel
@@ -322,10 +322,10 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
                 :for={field <- @answered_fields}
                 class="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-x-6 gap-y-1"
               >
-                <dt class="text-token-sm font-semibold text-tymeslot-500">
+                <dt class="text-token-sm font-semibold text-bookdesk-500">
                   {field["label"]}
                 </dt>
-                <dd class="text-token-sm text-tymeslot-700 font-medium">
+                <dd class="text-token-sm text-bookdesk-700 font-medium">
                   {AnswerRenderer.render(field, @meeting.custom_field_answers[field["id"]])}
                 </dd>
               </div>
@@ -377,17 +377,17 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.MeetingCard do
   @spec sub_panel(map()) :: Phoenix.LiveView.Rendered.t()
   def sub_panel(assigns) do
     ~H"""
-    <section class="mt-8 p-5 bg-tymeslot-50/50 rounded-token-2xl border-2 border-tymeslot-50" {@rest}>
+    <section class="mt-8 p-5 bg-bookdesk-50/50 rounded-token-2xl border-2 border-bookdesk-50" {@rest}>
       <div class="flex items-center justify-between gap-4 mb-4">
         <div class="flex items-center gap-4">
-          <div class="w-8 h-8 rounded-token-lg bg-white shadow-sm flex items-center justify-center shrink-0 border border-tymeslot-100">
-            <Icons.icon name={@icon} class="w-4 h-4 text-tymeslot-400" />
+          <div class="w-8 h-8 rounded-token-lg bg-white shadow-sm flex items-center justify-center shrink-0 border border-bookdesk-100">
+            <Icons.icon name={@icon} class="w-4 h-4 text-bookdesk-400" />
           </div>
-          <h3 class="text-token-base font-semibold text-tymeslot-900">
+          <h3 class="text-token-base font-semibold text-bookdesk-900">
             {@title}
           </h3>
         </div>
-        <span :if={@aside != []} class="text-token-sm font-bold text-tymeslot-500">
+        <span :if={@aside != []} class="text-token-sm font-bold text-bookdesk-500">
           {render_slot(@aside)}
         </span>
       </div>

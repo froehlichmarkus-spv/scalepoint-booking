@@ -97,7 +97,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.SharedFormComponen
       <p
         :if={@errors == [] && @helper_text}
         id={"#{@id}-help"}
-        class="mt-2 text-token-xs text-tymeslot-500"
+        class="mt-2 text-token-xs text-bookdesk-500"
       >
         {@helper_text}
       </p>
@@ -147,7 +147,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.SharedFormComponen
           aria-describedby={@describedby}
         />
       </Tooltip.tooltip>
-      <p :if={@helper_text} id={"#{@id}-help"} class="mt-2 text-token-xs text-tymeslot-500">
+      <p :if={@helper_text} id={"#{@id}-help"} class="mt-2 text-token-xs text-bookdesk-500">
         {@helper_text}
       </p>
     </div>
@@ -195,7 +195,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.SharedFormComponen
         errors={@errors}
         placeholder={@placeholder || dgettext("dashboard_video", "Your API key")}
       />
-      <p :if={@errors == [] && @helper_text} class="mt-2 text-xs text-tymeslot-500">
+      <p :if={@errors == [] && @helper_text} class="mt-2 text-xs text-bookdesk-500">
         {@helper_text}
       </p>
     </div>

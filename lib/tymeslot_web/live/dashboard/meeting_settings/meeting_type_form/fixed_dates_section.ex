@@ -94,7 +94,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
 
       <p
         :if={@fixed_dates and not @is_edit}
-        class="text-token-sm text-tymeslot-600"
+        class="text-token-sm text-bookdesk-600"
         data-testid="fixed-dates-create-first"
       >
         {dgettext("dashboard_meeting_fixed_dates", "Create the meeting type to plan its dates.")}
@@ -112,7 +112,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
       />
 
       <div :if={@fixed_dates and @is_edit and @group} class="space-y-3">
-        <p class="text-token-sm text-tymeslot-600">
+        <p class="text-token-sm text-bookdesk-600">
           {dgettext("dashboard_meeting_fixed_dates", "Times are in your time zone, %{timezone}.",
             timezone: @timezone
           )}
@@ -120,7 +120,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
 
         <p
           :if={@sessions == []}
-          class="text-token-sm text-tymeslot-500 italic"
+          class="text-token-sm text-bookdesk-500 italic"
           data-testid="no-sessions"
         >
           {dgettext("dashboard_meeting_fixed_dates", "No dates planned yet.")}
@@ -130,15 +130,15 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
           <li
             :for={session <- @sessions}
             class={[
-              "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-token-xl border border-tymeslot-100 bg-white px-3 py-2 text-token-sm",
+              "flex flex-wrap items-center gap-x-3 gap-y-1 rounded-token-xl border border-bookdesk-100 bg-white px-3 py-2 text-token-sm",
               session.past? && "opacity-60"
             ]}
             data-testid="planned-session"
           >
-            <span class="font-semibold text-tymeslot-800">
+            <span class="font-semibold text-bookdesk-800">
               {LocalizationHelpers.format_meeting_datetime(session.start_time, @timezone)}
             </span>
-            <span class="text-tymeslot-600">
+            <span class="text-bookdesk-600">
               {dgettext("dashboard_meeting_fixed_dates", "%{taken} of %{capacity} seats taken",
                 taken: session.seats_taken,
                 capacity: session.capacity
@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
             </span>
             <span
               :if={session.registration_closes_at && session.open?}
-              class="text-tymeslot-600"
+              class="text-bookdesk-600"
             >
               {dgettext("dashboard_meeting_fixed_dates", "registration until %{datetime}",
                 datetime:
@@ -279,7 +279,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
   defp offered_times_editor(assigns) do
     ~H"""
     <div class="space-y-3" data-testid="offered-times">
-      <p class="text-token-sm text-tymeslot-600">
+      <p class="text-token-sm text-bookdesk-600">
         {dgettext(
           "dashboard_meeting_fixed_dates",
           "Times are in your time zone, %{timezone}. A booked time stops being offered, and is offered again if that booking is cancelled.",
@@ -289,7 +289,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
 
       <p
         :if={@offered_times == []}
-        class="text-token-sm text-tymeslot-500 italic"
+        class="text-token-sm text-bookdesk-500 italic"
         data-testid="no-offered-times"
       >
         {dgettext("dashboard_meeting_fixed_dates", "No times offered yet.")}
@@ -299,12 +299,12 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
         <li
           :for={offered_time <- @offered_times}
           class={[
-            "flex items-center gap-3 rounded-token-xl border border-tymeslot-100 bg-white px-3 py-2 text-token-sm",
+            "flex items-center gap-3 rounded-token-xl border border-bookdesk-100 bg-white px-3 py-2 text-token-sm",
             offered_time.past? && "opacity-60"
           ]}
           data-testid="offered-time"
         >
-          <span class="font-semibold text-tymeslot-800">
+          <span class="font-semibold text-bookdesk-800">
             {LocalizationHelpers.format_meeting_datetime(offered_time.starts_at, @timezone)}
           </span>
           <span
@@ -437,7 +437,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.FixedDatesSectio
       >
         {dgettext("dashboard_meeting_fixed_dates", "Cancel")}
       </.action_button>
-      <p class="w-full text-token-xs text-tymeslot-500">
+      <p class="w-full text-token-xs text-bookdesk-500">
         {dgettext(
           "dashboard_meeting_fixed_dates",
           "Leave the registration close empty to take sign-ups until the start. A time already past closes registration now."

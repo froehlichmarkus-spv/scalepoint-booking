@@ -28,20 +28,20 @@ defmodule TymeslotWeb.Themes.Paper.OnboardingPreview do
   def thumbnail(assigns) do
     ~H"""
     <div
-      class="aspect-[4/3] w-full rounded-token-lg bg-tymeslot-100 p-2 flex items-center justify-center overflow-hidden"
+      class="aspect-[4/3] w-full rounded-token-lg bg-bookdesk-100 p-2 flex items-center justify-center overflow-hidden"
       data-preview="paper"
     >
-      <div class="w-full h-full rounded-token-md bg-white border border-tymeslot-200 p-1.5 grid grid-cols-[2fr_3fr]">
-        <div class="flex flex-col items-start gap-1 pr-1.5 border-r border-tymeslot-200">
-          <span class="w-3 h-3 rounded-full bg-tymeslot-200" />
-          <span class="h-1.5 w-full rounded-full bg-tymeslot-300" />
-          <span class="h-1 w-2/3 rounded-full bg-tymeslot-200" />
+      <div class="w-full h-full rounded-token-md bg-white border border-bookdesk-200 p-1.5 grid grid-cols-[2fr_3fr]">
+        <div class="flex flex-col items-start gap-1 pr-1.5 border-r border-bookdesk-200">
+          <span class="w-3 h-3 rounded-full bg-bookdesk-200" />
+          <span class="h-1.5 w-full rounded-full bg-bookdesk-300" />
+          <span class="h-1 w-2/3 rounded-full bg-bookdesk-200" />
         </div>
         <div class="pl-1.5 flex flex-col gap-1">
-          <div class="flex flex-col rounded-token-sm border border-tymeslot-200 overflow-hidden">
+          <div class="flex flex-col rounded-token-sm border border-bookdesk-200 overflow-hidden">
             <span
               :for={row <- 0..2}
-              class={["h-2.5", row > 0 && "border-t border-tymeslot-200"]}
+              class={["h-2.5", row > 0 && "border-t border-bookdesk-200"]}
               style={
                 if(row == 0,
                   do: "border-left: 2px solid #{@primary}; background: #{tint(@primary, 8)};",

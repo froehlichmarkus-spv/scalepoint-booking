@@ -52,8 +52,8 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
               <div class="w-3 h-3 rounded-token-full bg-green-400"></div>
             </div>
             <div class="space-y-2">
-              <div class="h-2 bg-tymeslot-200 rounded w-3/4"></div>
-              <div class="h-2 bg-tymeslot-200 rounded w-1/2"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-3/4"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-1/2"></div>
               <div class="mt-4 p-3 bg-linear-to-br from-turquoise-50 to-cyan-50 border-2 border-turquoise-200 rounded-token-lg">
                 <div class="flex items-center space-x-2">
                   <.icon name="hero-calendar" class="w-4 h-4 text-turquoise-600" />
@@ -62,7 +62,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
                   </div>
                 </div>
               </div>
-              <div class="h-2 bg-tymeslot-200 rounded w-2/3"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-2/3"></div>
             </div>
           </div>
         </:preview>
@@ -95,14 +95,14 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
               <div class="w-3 h-3 rounded-token-full bg-green-400"></div>
             </div>
             <div class="space-y-2">
-              <div class="h-2 bg-tymeslot-200 rounded w-3/4"></div>
-              <div class="h-2 bg-tymeslot-200 rounded w-1/2"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-3/4"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-1/2"></div>
               <div class="mt-4 flex justify-center">
                 <div class="px-4 py-2 text-white text-token-xs font-bold rounded-token-lg shadow-lg bg-turquoise-600">
                   {dgettext("dashboard_embed", "Book a Meeting →")}
                 </div>
               </div>
-              <div class="h-2 bg-tymeslot-200 rounded w-2/3"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-2/3"></div>
             </div>
           </div>
         </:preview>
@@ -134,14 +134,14 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
               <div class="w-3 h-3 rounded-token-full bg-green-400"></div>
             </div>
             <div class="space-y-2">
-              <div class="h-2 bg-tymeslot-200 rounded w-3/4"></div>
-              <div class="h-2 bg-tymeslot-200 rounded w-1/2"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-3/4"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-1/2"></div>
               <div class="mt-4">
                 <div class="text-token-xs text-turquoise-600 underline font-medium">
                   {dgettext("dashboard_embed", "Schedule a meeting with me →")}
                 </div>
               </div>
-              <div class="h-2 bg-tymeslot-200 rounded w-2/3"></div>
+              <div class="h-2 bg-bookdesk-200 rounded w-2/3"></div>
             </div>
           </div>
         </:preview>
@@ -166,7 +166,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
         myself={@myself}
       >
         <:preview>
-          <div class="mb-0 bg-tymeslot-50 rounded-token-lg p-0 relative overflow-hidden">
+          <div class="mb-0 bg-bookdesk-50 rounded-token-lg p-0 relative overflow-hidden">
             <div class="bg-white rounded shadow-sm p-4">
               <div class="flex items-center space-x-2 mb-3">
                 <div class="w-3 h-3 rounded-token-full bg-red-400"></div>
@@ -174,9 +174,9 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
                 <div class="w-3 h-3 rounded-token-full bg-green-400"></div>
               </div>
               <div class="space-y-2">
-                <div class="h-2 bg-tymeslot-200 rounded w-3/4"></div>
-                <div class="h-2 bg-tymeslot-200 rounded w-1/2"></div>
-                <div class="h-2 bg-tymeslot-200 rounded w-2/3"></div>
+                <div class="h-2 bg-bookdesk-200 rounded w-3/4"></div>
+                <div class="h-2 bg-bookdesk-200 rounded w-1/2"></div>
+                <div class="h-2 bg-bookdesk-200 rounded w-2/3"></div>
               </div>
             </div>
             <%!-- Floating button preview --%>
@@ -237,7 +237,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
     </div>
 
     <%!-- Links to the docs hub; standalone Core does not serve /docs itself. --%>
-    <p class="mt-6 text-center text-token-sm text-tymeslot-500">
+    <p class="mt-6 text-center text-token-sm text-bookdesk-500">
       {raw(
         dgettext(
           "dashboard_embed",
@@ -263,13 +263,13 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
 
   defp customise_panel(assigns) do
     ~H"""
-    <div class="mb-6 bg-white border-2 border-tymeslot-200 rounded-token-lg p-6">
+    <div class="mb-6 bg-white border-2 border-bookdesk-200 rounded-token-lg p-6">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 class="text-token-lg font-semibold text-tymeslot-900">
+          <h2 class="text-token-lg font-semibold text-bookdesk-900">
             {dgettext("dashboard_embed", "Customise")}
           </h2>
-          <p class="text-token-sm text-tymeslot-600 mt-1">
+          <p class="text-token-sm text-bookdesk-600 mt-1">
             {dgettext(
               "dashboard_embed",
               "Updates every snippet below. Defaults work for most embeds - adjust when your site needs them."
@@ -405,21 +405,21 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
       <div class="p-6">
         <div class="flex items-start justify-between mb-4">
           <div>
-            <h2 class="text-token-lg font-semibold text-tymeslot-900">{@title}</h2>
-            <p class="text-token-sm text-tymeslot-600 mt-1">{@description}</p>
+            <h2 class="text-token-lg font-semibold text-bookdesk-900">{@title}</h2>
+            <p class="text-token-sm text-bookdesk-600 mt-1">{@description}</p>
           </div>
           <.pill :if={@badge} tone={@badge_tone} size={:sm} uppercase>{@badge}</.pill>
         </div>
 
         <%!-- Preview --%>
-        <div class="mb-4 bg-tymeslot-50 rounded-token-lg p-4 border-2 border-tymeslot-200">
+        <div class="mb-4 bg-bookdesk-50 rounded-token-lg p-4 border-2 border-bookdesk-200">
           {render_slot(@preview)}
         </div>
 
         <%!-- Code Snippet: lines keep their shape and scroll sideways inside
               the block rather than breaking mid-token. --%>
         <div class="relative">
-          <pre class="bg-tymeslot-900 text-tymeslot-100 rounded-token-lg p-4 pr-20 text-token-xs whitespace-pre overflow-x-auto"><code class="block"><%= @code |> render_slot() |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary() |> String.split("\n") |> Enum.map_join("\n", &String.trim/1) |> String.trim() |> Phoenix.HTML.raw() %></code></pre>
+          <pre class="bg-bookdesk-900 text-bookdesk-100 rounded-token-lg p-4 pr-20 text-token-xs whitespace-pre overflow-x-auto"><code class="block"><%= @code |> render_slot() |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary() |> String.split("\n") |> Enum.map_join("\n", &String.trim/1) |> String.trim() |> Phoenix.HTML.raw() %></code></pre>
           <.action_button
             size={:sm}
             class="absolute top-2 right-2"
@@ -431,7 +431,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettings.OptionsGrid do
           </.action_button>
         </div>
 
-        <div class="mt-4 flex items-start space-x-2 text-token-xs text-tymeslot-700">
+        <div class="mt-4 flex items-start space-x-2 text-token-xs text-bookdesk-700">
           <.icon name="hero-information-circle" class="w-4 h-4 text-turquoise-600 shrink-0 mt-0.5" />
           <span class="flex-1">{render_slot(@footer_info)}</span>
         </div>

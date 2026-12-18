@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollDuration do
     />
     <div :if={length(@lengths) <= 1}>
       <input type="hidden" name="poll[duration]" value={@duration} />
-      <p class="text-token-sm text-tymeslot-600 mt-8">
+      <p class="text-token-sm text-bookdesk-600 mt-8">
         {dgettext("dashboard_polls", "Duration: %{minutes} min (from meeting type)",
           minutes: @duration
         )}

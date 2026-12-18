@@ -26,10 +26,10 @@ defmodule TymeslotWeb.AdminLive.Components.SettingRow do
     ~H"""
     <div class="flex-1 basis-full sm:basis-0 min-w-0">
       <div class={["transition-opacity", @muted && "opacity-60"]}>
-        <h4 class="text-token-lg font-black text-tymeslot-900 tracking-tight">
+        <h4 class="text-token-lg font-black text-bookdesk-900 tracking-tight">
           {Formatters.humanise(@key)}
         </h4>
-        <p class="mt-1 text-token-sm text-tymeslot-600 font-medium leading-relaxed">
+        <p class="mt-1 text-token-sm text-bookdesk-600 font-medium leading-relaxed">
           {Formatters.describe(@key)}
         </p>
         <.recommended_chip
@@ -40,9 +40,9 @@ defmodule TymeslotWeb.AdminLive.Components.SettingRow do
       <p
         :if={@pinned_by}
         id={"setting-pinned-#{@key}"}
-        class="mt-3 flex items-start gap-1.5 text-token-xs font-bold text-tymeslot-700"
+        class="mt-3 flex items-start gap-1.5 text-token-xs font-bold text-bookdesk-700"
       >
-        <.icon name="hero-lock-closed-mini" class="w-4 h-4 mt-px shrink-0 text-tymeslot-500" />
+        <.icon name="hero-lock-closed-mini" class="w-4 h-4 mt-px shrink-0 text-bookdesk-500" />
         <span>{Formatters.pinned_reason(@pinned_by)}</span>
       </p>
     </div>
@@ -73,8 +73,8 @@ defmodule TymeslotWeb.AdminLive.Components.SettingRow do
       "px-3 py-1.5 rounded-token-lg border-2 text-token-sm font-bold focus:outline-hidden focus:ring-2 focus:ring-turquoise-500 focus:border-turquoise-500",
       size_classes,
       if(disabled?,
-        do: "bg-tymeslot-50 border-tymeslot-100 text-tymeslot-300 cursor-not-allowed",
-        else: "border-tymeslot-100 text-tymeslot-900"
+        do: "bg-bookdesk-50 border-bookdesk-100 text-bookdesk-300 cursor-not-allowed",
+        else: "border-bookdesk-100 text-bookdesk-900"
       )
     ]
   end

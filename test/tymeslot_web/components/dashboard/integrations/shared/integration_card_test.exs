@@ -119,7 +119,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCardTe
           {:warning, "bg-amber-100 text-amber-700", "bg-amber-500"},
           {:danger, "bg-red-100 text-red-700", "bg-red-500"},
           {:info, "bg-blue-100 text-blue-700", "bg-blue-500"},
-          {:neutral, "bg-tymeslot-100 text-tymeslot-600", "bg-tymeslot-400"}
+          {:neutral, "bg-bookdesk-100 text-bookdesk-600", "bg-bookdesk-400"}
         ] do
       test "shows a #{tone} status as a #{pill} pill and icon tile" do
         doc = [status: {unquote(tone), "Label"}] |> render_card() |> doc()
@@ -193,7 +193,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCardTe
         |> doc()
         |> classes("[data-part='tag']")
 
-      assert class =~ "bg-tymeslot-100"
+      assert class =~ "bg-bookdesk-100"
       refute class =~ "bg-turquoise-50"
     end
 
@@ -206,7 +206,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCardTe
       doc = doc(render_card(activity: "Never triggered", muted: true))
       assert [class] = classes(doc, "[data-part='last-activity'][data-muted='true']")
       assert class =~ "italic"
-      assert class =~ "text-tymeslot-400"
+      assert class =~ "text-bookdesk-400"
     end
 
     test "renders no activity line without the slot" do
@@ -214,7 +214,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCardTe
     end
 
     for {tone, colour} <- [
-          {:neutral, "text-tymeslot-600"},
+          {:neutral, "text-bookdesk-600"},
           {:warning, "text-amber-700"},
           {:danger, "text-red-600"}
         ] do

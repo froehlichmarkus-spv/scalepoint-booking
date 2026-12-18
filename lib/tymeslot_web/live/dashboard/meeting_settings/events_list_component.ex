@@ -128,19 +128,19 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.EventsListComponent do
         <div class="flex items-center gap-3">
           <.icon
             name={event_icon(event.type)}
-            class="w-5 h-5 text-tymeslot-600 shrink-0"
+            class="w-5 h-5 text-bookdesk-600 shrink-0"
           />
 
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 min-w-0">
-              <h2 class="text-token-lg font-semibold text-tymeslot-900 truncate">
+              <h2 class="text-token-lg font-semibold text-bookdesk-900 truncate">
                 {event.type.name}
               </h2>
               <.pill tone={tone(event.status)}>{label(event.status)}</.pill>
             </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-token-xs text-tymeslot-600">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-token-xs text-bookdesk-600">
               <span :if={event.starts_at} class="flex items-center shrink-0">
-                <.icon name="hero-calendar-days-mini" class="w-3.5 h-3.5 mr-1 text-tymeslot-500" />
+                <.icon name="hero-calendar-days-mini" class="w-3.5 h-3.5 mr-1 text-bookdesk-500" />
                 {when_label(event.starts_at, @timezone, @time_format)}
               </span>
               <span class="flex items-center shrink-0">
@@ -150,7 +150,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.EventsListComponent do
                 )}
               </span>
               <span class="flex items-center shrink-0">
-                <.icon name="hero-users-mini" class="w-3.5 h-3.5 mr-1 text-tymeslot-500" />
+                <.icon name="hero-users-mini" class="w-3.5 h-3.5 mr-1 text-bookdesk-500" />
                 {dgettext("dashboard_meeting_types", "%{count}/%{capacity} seats taken",
                   count: event.seats_taken,
                   capacity: event.capacity

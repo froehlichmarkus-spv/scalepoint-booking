@@ -60,8 +60,8 @@ defmodule TymeslotWeb.Components.CoreComponentsEmptyStateTest do
 
       assert LazyHTML.text(root(doc)) =~ "No saved locations yet"
       assert LazyHTML.text(root(doc)) =~ "Add an office or a studio."
-      assert count(doc, "p.text-tymeslot-900") == 1
-      assert count(doc, "p.text-tymeslot-500") == 1
+      assert count(doc, "p.text-bookdesk-900") == 1
+      assert count(doc, "p.text-bookdesk-500") == 1
       # The old component hardcoded white text, invisible on a white card.
       refute LazyHTML.to_html(doc) =~ "rgba(255"
     end
@@ -155,13 +155,13 @@ defmodule TymeslotWeb.Components.CoreComponentsEmptyStateTest do
       brand = render_empty_state(%{tone: :brand})
       warning = render_empty_state(%{tone: :warning})
 
-      assert tile_class(neutral) =~ "bg-tymeslot-50"
-      assert tile_class(neutral) =~ "text-tymeslot-400"
+      assert tile_class(neutral) =~ "bg-bookdesk-50"
+      assert tile_class(neutral) =~ "text-bookdesk-400"
       assert tile_class(brand) =~ "bg-turquoise-50"
-      refute tile_class(brand) =~ "bg-tymeslot-50"
+      refute tile_class(brand) =~ "bg-bookdesk-50"
       assert tile_class(warning) =~ "bg-amber-50"
       assert count(warning, "p.text-amber-700") == 1
-      assert count(neutral, "p.text-tymeslot-900") == 1
+      assert count(neutral, "p.text-bookdesk-900") == 1
     end
 
     test "draws only the graphic when given both a graphic and an icon" do

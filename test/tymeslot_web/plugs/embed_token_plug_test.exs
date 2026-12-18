@@ -9,7 +9,7 @@ defmodule TymeslotWeb.Plugs.EmbedTokenPlugTest do
   alias TymeslotWeb.Endpoint
   alias TymeslotWeb.Plugs.EmbedTokenPlug
 
-  @session_key "_tymeslot_key"
+  @session_key "_bookdesk_key"
   @session_opts Session.init(
                   store: :cookie,
                   key: @session_key,
@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Plugs.EmbedTokenPlugTest do
         |> Map.put(:query_string, "embed=1")
         |> run_session_pipeline()
 
-      # A deletion would appear here as `_tymeslot_key=` with a 1970 expiry.
+      # A deletion would appear here as `_bookdesk_key=` with a 1970 expiry.
       refute Map.has_key?(response.resp_cookies, @session_key)
 
       # And the cookie still resolves to the same logged-in session afterwards.

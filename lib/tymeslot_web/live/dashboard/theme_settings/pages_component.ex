@@ -97,8 +97,8 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PagesComponent do
           class={[
             "flex shrink-0 items-center gap-2 px-4 py-3 rounded-token-xl font-bold text-token-sm border-2 border-dashed transition-all duration-300",
             if(@can_create,
-              do: "text-tymeslot-600 border-tymeslot-300 hover:border-tymeslot-400 hover:bg-white",
-              else: "text-tymeslot-400 border-tymeslot-200 cursor-not-allowed"
+              do: "text-bookdesk-600 border-bookdesk-300 hover:border-bookdesk-400 hover:bg-white",
+              else: "text-bookdesk-400 border-bookdesk-200 cursor-not-allowed"
             )
           ]}
         >
@@ -113,7 +113,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.PagesComponent do
       <p
         :if={not @can_create}
         id="booking-page-limit-hint"
-        class="text-token-sm text-tymeslot-400 font-medium"
+        class="text-token-sm text-bookdesk-400 font-medium"
       >
         {limit_message()}
       </p>

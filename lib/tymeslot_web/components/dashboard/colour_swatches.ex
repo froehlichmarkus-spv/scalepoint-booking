@@ -52,7 +52,7 @@ defmodule TymeslotWeb.Components.Dashboard.ColourSwatches do
           class={[
             "w-6 h-6 rounded-token-full ring-2 ring-offset-1 transition-all",
             swatch_class,
-            (@selected == key && "ring-turquoise-500") || "ring-transparent hover:ring-tymeslot-300"
+            (@selected == key && "ring-turquoise-500") || "ring-transparent hover:ring-bookdesk-300"
           ]}
         ></button>
       </.tooltip>
@@ -67,9 +67,9 @@ defmodule TymeslotWeb.Components.Dashboard.ColourSwatches do
           {@values}
           class={[
             "w-6 h-6 rounded-token-full ring-2 ring-offset-1 transition-all",
-            "inline-flex items-center justify-center border border-tymeslot-300 bg-white",
+            "inline-flex items-center justify-center border border-bookdesk-300 bg-white",
             (is_nil(@selected) && "ring-turquoise-500 text-turquoise-700") ||
-              "ring-transparent text-tymeslot-500 hover:ring-tymeslot-300"
+              "ring-transparent text-bookdesk-500 hover:ring-bookdesk-300"
           ]}
         >
           <.icon name="hero-no-symbol-micro" class="w-3.5 h-3.5" />

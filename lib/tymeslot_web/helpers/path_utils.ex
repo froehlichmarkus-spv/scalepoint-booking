@@ -11,7 +11,7 @@ defmodule TymeslotWeb.Helpers.PathUtils do
   # File extensions that indicate a static asset, not a username.
   # Catches digested filenames like embed-<hash>.js that bypass the
   # exact-match reserved_paths list.
-  @static_extensions ~w(.js .css .json .map .gz .ico .svg .png .jpg .webp .woff .woff2 .ttf)
+  @static_extensions ~w(.js .css .json .map .gz .ico .svg .png .jpg .webp .woff .woff2 .ttf .webmanifest)
 
   @spec extract_username_from_path(String.t()) :: String.t() | nil
   def extract_username_from_path(path) do

@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
             />
 
             <%!-- Settings Forms Section --%>
-            <div class="lg:col-span-2 space-y-10 lg:border-l-2 lg:border-tymeslot-50 lg:pl-12 pt-4">
+            <div class="lg:col-span-2 space-y-10 lg:border-l-2 lg:border-bookdesk-50 lg:pl-12 pt-4">
               <.subsection_header
                 size={:lg}
                 level={2}
@@ -71,7 +71,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   profile={@profile}
                 />
 
-                <div class="border-t-2 border-tymeslot-50 pt-10">
+                <div class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={IntroFormComponent}
                     id="intro-form-component"
@@ -79,7 +79,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   />
                 </div>
 
-                <div class="border-t-2 border-tymeslot-50 pt-10">
+                <div class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={LegalLinksFormComponent}
                     id="legal-links-form-component"
@@ -87,7 +87,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   />
                 </div>
 
-                <div class="border-t-2 border-tymeslot-50 pt-10">
+                <div class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={UsernameFormComponent}
                     id="username-form"
@@ -96,7 +96,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   />
                 </div>
 
-                <div class="border-t-2 border-tymeslot-50 pt-10">
+                <div class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={TimezoneFormComponent}
                     id="timezone-form"
@@ -104,7 +104,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   />
                 </div>
 
-                <div class="border-t-2 border-tymeslot-50 pt-10">
+                <div class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={TimeFormatFormComponent}
                     id="time-format-form"
@@ -112,7 +112,7 @@ defmodule TymeslotWeb.Dashboard.ProfileSettingsComponent do
                   />
                 </div>
 
-                <div :for={module <- @section_components} class="border-t-2 border-tymeslot-50 pt-10">
+                <div :for={module <- @section_components} class="border-t-2 border-bookdesk-50 pt-10">
                   <.live_component
                     module={module}
                     id={"profile-section-#{inspect(module)}"}

@@ -106,7 +106,7 @@ defmodule TymeslotWeb.Themes.Folio.WhenMomentTest do
 
     assert [
              ["push", %{"event" => "select_date", "target" => _target}],
-             ["dispatch", %{"event" => "tymeslot:reveal", "to" => to}]
+             ["dispatch", %{"event" => "bookdesk:reveal", "to" => to}]
            ] = Jason.decode!(click)
 
     assert [_heading] = Floki.find(doc, to)

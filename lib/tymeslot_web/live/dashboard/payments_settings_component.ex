@@ -130,7 +130,7 @@ defmodule TymeslotWeb.Dashboard.PaymentsSettingsComponent do
   defp disconnect_zone(assigns) do
     ~H"""
     <.detail_card title={dgettext("dashboard_payments", "Disconnect Stripe")}>
-      <p class="text-token-sm text-tymeslot-700 mb-3">
+      <p class="text-token-sm text-bookdesk-700 mb-3">
         {dgettext(
           "dashboard_payments",
           "Disconnect your Stripe account from Tymeslot. Existing payments remain visible. New paid bookings will fail until you reconnect."

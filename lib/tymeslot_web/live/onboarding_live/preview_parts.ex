@@ -95,7 +95,7 @@ defmodule TymeslotWeb.OnboardingLive.PreviewParts do
   @spec generic(map()) :: Phoenix.LiveView.Rendered.t()
   def generic(%{variant: :thumbnail} = assigns) do
     ~H"""
-    <div class="aspect-[4/3] w-full rounded-token-lg bg-tymeslot-900 p-2 flex flex-col gap-1.5 overflow-hidden">
+    <div class="aspect-[4/3] w-full rounded-token-lg bg-bookdesk-900 p-2 flex flex-col gap-1.5 overflow-hidden">
       <div class="h-1.5 w-2/3 rounded-full bg-white/30" />
       <div class="grid grid-cols-2 gap-1">
         <span :for={_n <- 1..4} class="h-2.5 rounded-token-sm" style={"background: #{@primary};"} />

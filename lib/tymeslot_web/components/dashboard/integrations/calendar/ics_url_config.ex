@@ -48,7 +48,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.IcsUrlConfig do
       >
         <input type="hidden" name="integration[provider]" value="ics_url" />
 
-        <p class="text-sm text-tymeslot-500">
+        <p class="text-sm text-bookdesk-500">
           {dgettext(
             "dashboard_calendar_providers",
             "Paste the feed link your calendar gives you when you publish a calendar: Google's secret address in iCal format, Outlook's published calendar link, or any .ics URL. We check it for busy time only, and never write to it."
@@ -91,7 +91,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.IcsUrlConfig do
 
         <label
           for="subscription_all_events_busy"
-          class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-tymeslot-100 hover:border-turquoise-200 cursor-pointer transition-colors"
+          class="flex items-start gap-3 p-4 rounded-token-xl border-2 border-bookdesk-100 hover:border-turquoise-200 cursor-pointer transition-colors"
         >
           <.input
             type="checkbox"
@@ -100,10 +100,10 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.IcsUrlConfig do
             value={Map.get(@form_values, "all_events_busy", "false")}
           />
           <div class="flex-1">
-            <div class="font-bold text-tymeslot-900">
+            <div class="font-bold text-bookdesk-900">
               {dgettext("dashboard_calendar_providers", "Count every event as busy")}
             </div>
-            <div class="text-token-sm text-tymeslot-600 font-medium">
+            <div class="text-token-sm text-bookdesk-600 font-medium">
               {dgettext(
                 "dashboard_calendar_providers",
                 "Holiday and school-holiday calendars mark their events as free, so they would block nothing. With this on, every event in the feed blocks the time, however it is marked."

@@ -572,6 +572,7 @@ msgstr "Вкажіть номер, за яким ми маємо вам зате
 msgid "In person"
 msgstr "Особисто"
 
+#: lib/tymeslot/demo/copy.ex
 #: lib/tymeslot/meeting_types/location_selection.ex
 #: lib/tymeslot/onboarding/meeting_setup.ex
 #, elixir-autogen, elixir-format
@@ -856,11 +857,14 @@ msgstr[0] "Ваш календар %{names} потрібно підключит�
 msgstr[1] "Ваші календарі %{names} потрібно підключити знову. Доки цього не буде зроблено, відвідувачі можуть не бачити тут доступного часу."
 msgstr[2] "Ваші календарі %{names} потрібно підключити знову. Доки цього не буде зроблено, відвідувачі можуть не бачити тут доступного часу."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Legal notice"
 msgstr "Правова інформація"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/booking_form.ex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
@@ -913,11 +917,14 @@ msgstr "%{page} з %{name}"
 msgid "We'll email you a link to confirm this booking."
 msgstr "Ми надішлемо вам листом посилання для підтвердження цього бронювання."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Data processing agreement"
 msgstr "Data processing agreement"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Terms"
@@ -1072,3 +1079,28 @@ msgstr "Демонстраційні дані"
 #, elixir-autogen, elixir-format
 msgid "Pick a time"
 msgstr "Обрати час"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A longer follow-up, shared by link only."
+msgstr "Довше продовження, лише за посиланням."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A short first call."
+msgstr "Коротка перша розмова."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "Follow-up"
+msgstr "Продовження"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What is this about?"
+msgstr "Про що йдеться?"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What should we pick up?"
+msgstr "До чого нам повернутися?"

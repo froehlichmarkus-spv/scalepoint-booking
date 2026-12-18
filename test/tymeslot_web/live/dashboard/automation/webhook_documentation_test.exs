@@ -21,7 +21,7 @@ defmodule TymeslotWeb.Dashboard.Automation.WebhookDocumentationTest do
 
       for event <- EventTypes.all() do
         assert html =~
-                 "<code class=\"text-token-sm font-black text-tymeslot-900\">#{event}</code>"
+                 "<code class=\"text-token-sm font-black text-bookdesk-900\">#{event}</code>"
       end
 
       assert html =~ "Triggers once when you decline a series request"

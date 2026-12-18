@@ -34,7 +34,7 @@ afterEach(() => {
   // it only when a close() runs to completion. Ripping the node out below would
   // strand that lock, so a test that leaves a modal open carries it into the
   // next test. Drive a real close on fake timers to release it deterministically.
-  if (document.getElementById('tymeslot-modal')) {
+  if (document.getElementById('bookdesk-modal')) {
     vi.useFakeTimers()
     window.TymeslotBooking.close()
     vi.runAllTimers()
@@ -42,8 +42,8 @@ afterEach(() => {
   vi.useRealTimers()
 
   // Clean up any modals or floating buttons left over by tests
-  document.getElementById('tymeslot-modal')?.remove()
-  document.getElementById('tymeslot-floating-button')?.remove()
+  document.getElementById('bookdesk-modal')?.remove()
+  document.getElementById('bookdesk-floating-button')?.remove()
 })
 
 describe('Public API', () => {
@@ -61,13 +61,13 @@ describe('open()', () => {
   test('adds a modal overlay to the document body', () => {
     window.TymeslotBooking.open('alice')
 
-    expect(document.getElementById('tymeslot-modal')).not.toBeNull()
+    expect(document.getElementById('bookdesk-modal')).not.toBeNull()
   })
 
   test('embeds a booking iframe inside the modal', () => {
     window.TymeslotBooking.open('alice')
 
-    const iframe = document.querySelector('#tymeslot-modal iframe')
+    const iframe = document.querySelector('#bookdesk-modal iframe')
     expect(iframe).not.toBeNull()
     expect(iframe.src).toContain('alice')
   })
@@ -76,7 +76,7 @@ describe('open()', () => {
     // A username that would be dangerous if not encoded
     window.TymeslotBooking.open('user name')
 
-    const iframe = document.querySelector('#tymeslot-modal iframe')
+    const iframe = document.querySelector('#bookdesk-modal iframe')
     expect(iframe.src).toContain('user%20name')
     expect(iframe.src).not.toContain('user name')
   })
@@ -98,7 +98,7 @@ describe('open()', () => {
     // Advance past the 300ms removal animation
     await vi.runAllTimersAsync()
 
-    const modals = document.querySelectorAll('#tymeslot-modal')
+    const modals = document.querySelectorAll('#bookdesk-modal')
     expect(modals.length).toBe(1)
   })
 })
@@ -110,21 +110,21 @@ describe('modal sizing', () => {
     // silently widening to 1000px on upgrade.
     window.TymeslotBooking.open('alice')
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
     expect(container.style.maxWidth).toContain('640px')
   })
 
   test('uses 1000px default max-width when layout=column', () => {
     window.TymeslotBooking.open('alice', { layout: 'column' })
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
     expect(container.style.maxWidth).toContain('1000px')
   })
 
   test('honours options.maxWidth when explicitly passed', () => {
     window.TymeslotBooking.open('alice', { maxWidth: 1200 })
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
     expect(container.style.maxWidth).toContain('1200px')
   })
 
@@ -137,14 +137,14 @@ describe('modal sizing', () => {
 
     window.TymeslotBooking.open('alice')
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
     expect(container.style.maxWidth).toContain('900px')
   })
 
   test('caps modal max-height with 100px headroom from the viewport', () => {
     window.TymeslotBooking.open('alice')
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
     expect(container.style.maxHeight).toContain('calc(100vh - 100px)')
   })
 
@@ -153,7 +153,7 @@ describe('modal sizing', () => {
     // window: the column popup on an 810px tablet then ran past its right edge.
     window.TymeslotBooking.open('alice', { layout: 'column' })
 
-    const modal = document.getElementById('tymeslot-modal')
+    const modal = document.getElementById('bookdesk-modal')
     expect(modal.style.width).toBe('100%')
     expect(modal.style.padding).toBe('20px')
     expect(modal.style.boxSizing).toBe('border-box')
@@ -162,20 +162,20 @@ describe('modal sizing', () => {
   test('the iframe is a block, so the clipping frame has no line-box gap to scroll', () => {
     window.TymeslotBooking.open('alice')
 
-    const iframe = document.querySelector('#tymeslot-modal [data-tymeslot-frame] iframe')
+    const iframe = document.querySelector('#bookdesk-modal [data-bookdesk-frame] iframe')
     expect(iframe.style.display).toBe('block')
   })
 
   test('mobile full-screen stylesheet is injected once', () => {
     window.TymeslotBooking.open('alice')
-    const first = document.getElementById('tymeslot-modal-styles')
+    const first = document.getElementById('bookdesk-modal-styles')
     expect(first).not.toBeNull()
     expect(first.textContent).toContain('@media (max-width: 768px)')
 
     // Opening a second modal must not duplicate the stylesheet
     window.TymeslotBooking.close()
     window.TymeslotBooking.open('bob')
-    expect(document.querySelectorAll('#tymeslot-modal-styles').length).toBe(1)
+    expect(document.querySelectorAll('#bookdesk-modal-styles').length).toBe(1)
   })
 })
 
@@ -184,12 +184,12 @@ describe('close()', () => {
     vi.useFakeTimers()
 
     window.TymeslotBooking.open('alice')
-    expect(document.getElementById('tymeslot-modal')).not.toBeNull()
+    expect(document.getElementById('bookdesk-modal')).not.toBeNull()
 
     window.TymeslotBooking.close()
     await vi.runAllTimersAsync()
 
-    expect(document.getElementById('tymeslot-modal')).toBeNull()
+    expect(document.getElementById('bookdesk-modal')).toBeNull()
   })
 
   test('restores body overflow to what it was before the modal opened', async () => {
@@ -241,7 +241,7 @@ describe('close()', () => {
     window.TymeslotBooking.open('alice')
     window.TymeslotBooking.open('bob')
 
-    expect(document.querySelectorAll('#tymeslot-modal').length).toBe(1)
+    expect(document.querySelectorAll('#bookdesk-modal').length).toBe(1)
   })
 
   test('releases the page scroll when a reopen is rejected for a missing username', async () => {
@@ -254,7 +254,7 @@ describe('close()', () => {
     window.TymeslotBooking.open('')
     await vi.runAllTimersAsync()
 
-    expect(document.getElementById('tymeslot-modal')).toBeNull()
+    expect(document.getElementById('bookdesk-modal')).toBeNull()
     expect(document.body.style.overflow).toBe('scroll')
   })
 
@@ -267,14 +267,14 @@ describe('initFloating()', () => {
   test('adds a floating button to the document body', () => {
     window.TymeslotBooking.initFloating('alice')
 
-    expect(document.getElementById('tymeslot-floating-button')).not.toBeNull()
+    expect(document.getElementById('bookdesk-floating-button')).not.toBeNull()
   })
 
   test('replaces an existing floating button instead of adding a second', () => {
     window.TymeslotBooking.initFloating('alice')
     window.TymeslotBooking.initFloating('bob')
 
-    const buttons = document.querySelectorAll('#tymeslot-floating-button')
+    const buttons = document.querySelectorAll('#bookdesk-floating-button')
     expect(buttons.length).toBe(1)
   })
 })
@@ -348,7 +348,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 500 }
+        data: { type: 'bookdesk-resize', height: 500 }
       })
     )
 
@@ -373,7 +373,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 600 }
+        data: { type: 'bookdesk-resize', height: 600 }
       })
     )
 
@@ -394,7 +394,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 800 }
+        data: { type: 'bookdesk-resize', height: 800 }
       })
     )
 
@@ -416,7 +416,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 250 }
+        data: { type: 'bookdesk-resize', height: 250 }
       })
     )
 
@@ -441,7 +441,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 500 }
+        data: { type: 'bookdesk-resize', height: 500 }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -451,7 +451,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: NaN }
+        data: { type: 'bookdesk-resize', height: NaN }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -461,7 +461,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: -100 }
+        data: { type: 'bookdesk-resize', height: -100 }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -484,7 +484,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 600 }
+        data: { type: 'bookdesk-resize', height: 600 }
       })
     )
 
@@ -538,7 +538,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 350 }
+        data: { type: 'bookdesk-resize', height: 350 }
       })
     )
 
@@ -692,7 +692,7 @@ describe('postMessage resize handler', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 500 }
+        data: { type: 'bookdesk-resize', height: 500 }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -701,7 +701,7 @@ describe('postMessage resize handler', () => {
     window.dispatchEvent(
       new MessageEvent('message', {
         origin: 'https://evil.example.com',
-        data: { type: 'tymeslot-resize', height: 9999 }
+        data: { type: 'bookdesk-resize', height: 9999 }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -742,7 +742,7 @@ describe('layout back-compat (no data-layout = legacy default)', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 300 }
+        data: { type: 'bookdesk-resize', height: 300 }
       })
     )
     expect(wrapper.style.height).toBe('500px')
@@ -752,7 +752,7 @@ describe('layout back-compat (no data-layout = legacy default)', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 720 }
+        data: { type: 'bookdesk-resize', height: 720 }
       })
     )
     expect(wrapper.style.height).toBe('720px')
@@ -790,7 +790,7 @@ describe('layout back-compat (no data-layout = legacy default)', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 300 }
+        data: { type: 'bookdesk-resize', height: 300 }
       })
     )
     expect(wrapper.style.height).toBe('300px')
@@ -838,7 +838,7 @@ describe('ensureScrollable — max-height container caps at the max-height, not 
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 750 }
+        data: { type: 'bookdesk-resize', height: 750 }
       })
     )
     expect(wrapper.style.height).toBe('750px')
@@ -848,7 +848,7 @@ describe('ensureScrollable — max-height container caps at the max-height, not 
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 1200 }
+        data: { type: 'bookdesk-resize', height: 1200 }
       })
     )
     expect(wrapper.style.height).toBe('800px')
@@ -861,7 +861,7 @@ describe('modal resize re-applies the cap on window shrink', () => {
 
     window.TymeslotBooking.open('alice')
 
-    const iframe = document.querySelector('#tymeslot-modal iframe[title="Booking Widget"]')
+    const iframe = document.querySelector('#bookdesk-modal iframe[title="Booking Widget"]')
     const wrapper = iframe.parentNode
 
     // Simulate the iframe reporting a tall content height first.
@@ -869,7 +869,7 @@ describe('modal resize re-applies the cap on window shrink', () => {
       new MessageEvent('message', {
         origin: window.location.origin,
         source: iframe.contentWindow,
-        data: { type: 'tymeslot-resize', height: 700 }
+        data: { type: 'bookdesk-resize', height: 700 }
       })
     )
 
@@ -1104,7 +1104,7 @@ describe('parameter allowlist enforcement', () => {
       previewToken: 'test-token.fake-preview-payload.test_signature'
     })
 
-    const iframe = document.querySelector('#tymeslot-modal iframe')
+    const iframe = document.querySelector('#bookdesk-modal iframe')
     const url = new URL(iframe.src)
 
     expect(url.searchParams.get('preview')).toBe('true')
@@ -1227,18 +1227,18 @@ describe('modal keyboard and focus management', () => {
     vi.useFakeTimers()
 
     window.TymeslotBooking.open('alice')
-    expect(document.getElementById('tymeslot-modal')).not.toBeNull()
+    expect(document.getElementById('bookdesk-modal')).not.toBeNull()
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await vi.runAllTimersAsync()
 
-    expect(document.getElementById('tymeslot-modal')).toBeNull()
+    expect(document.getElementById('bookdesk-modal')).toBeNull()
   })
 
   test('modal has correct ARIA attributes', () => {
     window.TymeslotBooking.open('alice')
 
-    const modal = document.getElementById('tymeslot-modal')
+    const modal = document.getElementById('bookdesk-modal')
     expect(modal.getAttribute('role')).toBe('dialog')
     expect(modal.getAttribute('aria-modal')).toBe('true')
     expect(modal.getAttribute('aria-label')).toBe('Booking Widget')
@@ -1247,7 +1247,7 @@ describe('modal keyboard and focus management', () => {
   test('close button has accessible label', () => {
     window.TymeslotBooking.open('alice')
 
-    const closeBtn = document.querySelector('#tymeslot-modal button[aria-label="Close booking widget"]')
+    const closeBtn = document.querySelector('#bookdesk-modal button[aria-label="Close booking widget"]')
     expect(closeBtn).not.toBeNull()
   })
 
@@ -1256,9 +1256,9 @@ describe('modal keyboard and focus management', () => {
     // top corners, so the close button must not be laid over the iframe.
     window.TymeslotBooking.open('alice')
 
-    const container = document.querySelector('#tymeslot-modal [data-tymeslot-container]')
-    const closeBtn = container.querySelector('[data-tymeslot-close]')
-    const frame = container.querySelector('[data-tymeslot-frame]')
+    const container = document.querySelector('#bookdesk-modal [data-bookdesk-container]')
+    const closeBtn = container.querySelector('[data-bookdesk-close]')
+    const frame = container.querySelector('[data-bookdesk-frame]')
 
     // Above the container's top edge, so the container must not clip it...
     expect(parseInt(closeBtn.style.top, 10)).toBeLessThan(0)
@@ -1271,9 +1271,9 @@ describe('modal keyboard and focus management', () => {
   test('full-screen sheet gives the close button its own top bar', () => {
     window.TymeslotBooking.open('alice')
 
-    const css = document.getElementById('tymeslot-modal-styles').textContent
+    const css = document.getElementById('bookdesk-modal-styles').textContent
     expect(css).toContain('padding-top: 56px !important')
-    expect(css).toMatch(/\[data-tymeslot-close\] \{top: 6px !important;/)
+    expect(css).toMatch(/\[data-bookdesk-close\] \{top: 6px !important;/)
     expect(css).toContain('width: 44px !important')
   })
 
@@ -1282,7 +1282,7 @@ describe('modal keyboard and focus management', () => {
     window.matchMedia = (query) => ({ matches: query === '(max-width: 768px)', media: query })
     try {
       window.TymeslotBooking.open('alice')
-      const wrapper = document.querySelector('#tymeslot-modal [data-tymeslot-frame]')
+      const wrapper = document.querySelector('#bookdesk-modal [data-bookdesk-frame]')
       expect(wrapper.dataset.constraintHeight).toBe(String(window.innerHeight - 56))
     } finally {
       window.matchMedia = original
@@ -1292,7 +1292,7 @@ describe('modal keyboard and focus management', () => {
   test('Tab on last focusable element wraps to first', () => {
     window.TymeslotBooking.open('alice')
 
-    const modal = document.getElementById('tymeslot-modal')
+    const modal = document.getElementById('bookdesk-modal')
     const focusable = modal.querySelectorAll('a[href], button:not([disabled]), textarea, input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), iframe')
     const last = focusable[focusable.length - 1]
     last.focus()
@@ -1305,7 +1305,7 @@ describe('modal keyboard and focus management', () => {
   test('Shift+Tab on first focusable element wraps to last', () => {
     window.TymeslotBooking.open('alice')
 
-    const modal = document.getElementById('tymeslot-modal')
+    const modal = document.getElementById('bookdesk-modal')
     const focusable = modal.querySelectorAll('a[href], button:not([disabled]), textarea, input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), iframe')
     focusable[0].focus()
 
@@ -1319,14 +1319,14 @@ describe('floating button options', () => {
   test('uses custom buttonColor when valid hex is provided', () => {
     window.TymeslotBooking.initFloating('alice', { buttonColor: '#FF0000' })
 
-    const button = document.getElementById('tymeslot-floating-button')
+    const button = document.getElementById('bookdesk-floating-button')
     expect(button.style.background).toContain('rgb(255, 0, 0)')
   })
 
   test('falls back to default color for invalid buttonColor', () => {
     window.TymeslotBooking.initFloating('alice', { buttonColor: 'not-a-color' })
 
-    const button = document.getElementById('tymeslot-floating-button')
+    const button = document.getElementById('bookdesk-floating-button')
     // Default turquoise #14B8A6
     expect(button.style.background).toContain('rgb(20, 184, 166)')
   })
@@ -1349,7 +1349,7 @@ describe('chrome text in the embed\'s language', () => {
     test(`the floating button is labelled in ${locale}`, () => {
       window.TymeslotBooking.initFloating('alice', { locale })
 
-      const button = document.getElementById('tymeslot-floating-button')
+      const button = document.getElementById('bookdesk-floating-button')
       expect(button.getAttribute('aria-label')).toBe(label)
       expect(button.getAttribute('title')).toBe(label)
     })
@@ -1358,7 +1358,7 @@ describe('chrome text in the embed\'s language', () => {
   test('an unsupported or missing locale falls back to English', () => {
     for (const locale of ['xx', 'ja', '', undefined]) {
       window.TymeslotBooking.initFloating('alice', { locale })
-      expect(document.getElementById('tymeslot-floating-button').getAttribute('aria-label')).toBe(
+      expect(document.getElementById('bookdesk-floating-button').getAttribute('aria-label')).toBe(
         'Book a meeting'
       )
     }
@@ -1366,7 +1366,7 @@ describe('chrome text in the embed\'s language', () => {
 
   test('a regional locale uses its language, in any case', () => {
     window.TymeslotBooking.initFloating('alice', { locale: 'PT-br' })
-    expect(document.getElementById('tymeslot-floating-button').getAttribute('aria-label')).toBe(
+    expect(document.getElementById('bookdesk-floating-button').getAttribute('aria-label')).toBe(
       'Agendar reunião'
     )
   })
@@ -1374,9 +1374,9 @@ describe('chrome text in the embed\'s language', () => {
   test('the modal names itself and its close button in the locale, but the iframe title never changes', () => {
     window.TymeslotBooking.open('alice', { locale: 'de' })
 
-    const modal = document.getElementById('tymeslot-modal')
+    const modal = document.getElementById('bookdesk-modal')
     expect(modal.getAttribute('aria-label')).toBe('Buchungs-Widget')
-    expect(modal.querySelector('[data-tymeslot-close]').getAttribute('aria-label')).toBe(
+    expect(modal.querySelector('[data-bookdesk-close]').getAttribute('aria-label')).toBe(
       'Buchungs-Widget schließen'
     )
     // The resize listener finds its iframes by this title.
@@ -1427,7 +1427,7 @@ describe('chrome text in the embed\'s language', () => {
 
     const buttonLabel = () => {
       window.TymeslotBooking.initFloating('alice', {})
-      return document.getElementById('tymeslot-floating-button').getAttribute('aria-label')
+      return document.getElementById('bookdesk-floating-button').getAttribute('aria-label')
     }
 
     test('follows the visitor\'s browser language', () => {
@@ -1457,7 +1457,7 @@ describe('chrome text in the embed\'s language', () => {
       languages.mockReturnValue(['de'])
       document.documentElement.setAttribute('lang', 'fr')
       window.TymeslotBooking.initFloating('alice', { locale: 'it' })
-      expect(document.getElementById('tymeslot-floating-button').getAttribute('aria-label')).toBe(
+      expect(document.getElementById('bookdesk-floating-button').getAttribute('aria-label')).toBe(
         'Prenota una riunione'
       )
     })

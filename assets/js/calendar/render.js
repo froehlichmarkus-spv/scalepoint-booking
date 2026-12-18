@@ -142,7 +142,7 @@ function head(days, { strings, nowDay, settings }) {
       const label = interpolate(strings.open_day, { date: dateLabel(iso, strings) });
       return (
         `<button type="button" class="cal-dayhead${iso === nowDay ? " is-today" : ""}" data-goto-day="${iso}" aria-label="${escapeHtml(label)}"${iso === nowDay ? ' aria-current="date"' : ""}>` +
-        `<span class="cal-dayhead-name">${escapeHtml(strings.weekdays[isoWeekday(n) - 1])}</span>` +
+        `<span class="cal-dayhead-name">${escapeHtml(strings.weekdays[isoWeekday(n) - 1])} </span>` +
         `<span class="cal-dayhead-num">${Number(iso.slice(8, 10))}</span></button>`
       );
     })

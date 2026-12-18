@@ -28,7 +28,7 @@ defmodule TymeslotWeb.MeetingRequestLive.View do
   @spec page(map()) :: Phoenix.LiveView.Rendered.t()
   def page(assigns) do
     ~H"""
-    <div class="min-h-screen bg-tymeslot-50 px-4 py-12">
+    <div class="min-h-screen bg-bookdesk-50 px-4 py-12">
       <div class="mx-auto w-full max-w-2xl">
         <.glass_morphism_card>
           <div class="p-6 sm:p-8">
@@ -68,7 +68,7 @@ defmodule TymeslotWeb.MeetingRequestLive.View do
         icon="hero-inbox-arrow-down"
       />
 
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext("booking_manage", "%{name} would like to book time with you.",
           name: @meeting.attendee_name
         )}
@@ -149,7 +149,7 @@ defmodule TymeslotWeb.MeetingRequestLive.View do
         </.action_button>
       </div>
 
-      <div :if={@choosing == :decline} class="mt-6 border-t border-tymeslot-200 pt-6">
+      <div :if={@choosing == :decline} class="mt-6 border-t border-bookdesk-200 pt-6">
         <form id="decline-request-form" phx-submit="decline" novalidate>
           <.input
             type="textarea"
@@ -198,7 +198,7 @@ defmodule TymeslotWeb.MeetingRequestLive.View do
 
       <h1 class="display-md mt-6">{outcome_title(@state)}</h1>
 
-      <p class="mt-3 text-token-base text-tymeslot-600">
+      <p class="mt-3 text-token-base text-bookdesk-600">
         {outcome_body(@state, @meeting, @count)}
       </p>
     </div>

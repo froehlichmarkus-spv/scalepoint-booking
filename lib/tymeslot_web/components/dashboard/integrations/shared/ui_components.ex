@@ -38,8 +38,8 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.UIComponents do
       <div class="flex min-w-0 items-center gap-4">
         <ProviderIcon.provider_icon provider={@provider} type={@type} size="large" class="shrink-0" />
         <div class="min-w-0">
-          <h3 class="text-token-lg font-semibold text-tymeslot-900">{@title}</h3>
-          <p class="text-token-sm font-medium text-tymeslot-500">{@tagline}</p>
+          <h3 class="text-token-lg font-semibold text-bookdesk-900">{@title}</h3>
+          <p class="text-token-sm font-medium text-bookdesk-500">{@tagline}</p>
         </div>
       </div>
       <a
@@ -47,7 +47,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.UIComponents do
         href={DocsUrl.article_url(@guide_slug)}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-1 flex shrink-0 items-center gap-1.5 text-token-xs font-semibold text-tymeslot-500 transition-colors hover:text-tymeslot-700"
+        class="mt-1 flex shrink-0 items-center gap-1.5 text-token-xs font-semibold text-bookdesk-500 transition-colors hover:text-bookdesk-700"
       >
         <.icon name="hero-question-mark-circle" class="h-4 w-4" />
         {dgettext("dashboard_integrations", "Setup guide")}
@@ -99,7 +99,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.UIComponents do
   attr :cancel_event, :string, default: "back_to_providers"
   attr :submit_text, :string, default: nil, doc: "Defaults to \"Add Integration\""
   attr :saving_text, :string, default: nil, doc: "Defaults to \"Adding...\""
-  attr :class, :any, default: "border-tymeslot-100"
+  attr :class, :any, default: "border-bookdesk-100"
 
   @spec form_actions(map()) :: Phoenix.LiveView.Rendered.t()
   def form_actions(assigns) do

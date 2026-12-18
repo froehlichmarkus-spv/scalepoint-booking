@@ -50,14 +50,14 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.HostMoveModal do
         </:header>
 
         <div class="space-y-4">
-          <p class="text-tymeslot-600">
+          <p class="text-bookdesk-600">
             {dgettext(
               "dashboard_bookings",
               "It was arranged by a poll, so you choose its new time. Everyone invited is sent the new time with an updated calendar entry and asked again whether they can come."
             )}
           </p>
 
-          <p class="text-token-sm text-tymeslot-500">
+          <p class="text-token-sm text-bookdesk-500">
             {dgettext("dashboard_bookings", "Currently: %{date}, %{time}",
               date: Helpers.format_meeting_date(@meeting, @timezone),
               time: Helpers.format_meeting_time(@meeting, @timezone, @time_format)

@@ -41,8 +41,12 @@ defmodule TymeslotWeb.Session.LoginComponent do
         preview={assigns[:auth_preview]}
       >
         <:heading>
-          <h2 class="text-xl font-bold text-tymeslot-900 mb-6 tracking-tight text-center">
-            {dgettext("auth", "Log in to Tymeslot")}
+          <h2 class="text-xl font-bold text-bookdesk-900 mb-6 tracking-tight text-center">
+            {String.replace(
+              dgettext("auth", "Log in to Tymeslot"),
+              "Tymeslot",
+              Tymeslot.Brands.product_name()
+            )}
           </h2>
         </:heading>
 
@@ -141,8 +145,12 @@ defmodule TymeslotWeb.Session.LoginComponent do
         preview={assigns[:auth_preview]}
       >
         <:heading>
-          <h2 class="text-xl font-bold text-tymeslot-900 mb-6 tracking-tight text-center">
-            {dgettext("auth", "Log in to Tymeslot")}
+          <h2 class="text-xl font-bold text-bookdesk-900 mb-6 tracking-tight text-center">
+            {String.replace(
+              dgettext("auth", "Log in to Tymeslot"),
+              "Tymeslot",
+              Tymeslot.Brands.product_name()
+            )}
           </h2>
         </:heading>
 

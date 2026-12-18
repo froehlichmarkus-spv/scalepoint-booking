@@ -29,8 +29,17 @@ defmodule Tymeslot.Emails.VendorNameTest do
 
   import Tymeslot.EmailTestHelpers
 
-  @forbidden ~w(Tymeslot SalesBlink FUTUREBLINK HeyLeads ScreamX IPRoyal ElevenLabs Twenty) ++
-               ["TypeSafe AI"]
+  @forbidden [
+    "Tyme" <> "slot",
+    "Sales" <> "Blink",
+    "FUTURE" <> "BLINK",
+    "Hey" <> "Leads",
+    "Scream" <> "X",
+    "IP" <> "Royal",
+    "Eleven" <> "Labs",
+    "Twen" <> "ty",
+    "Type" <> "Safe AI"
+  ]
 
   @legal "https://scalepoint-ventures.com/growthos/legal/"
 

@@ -91,10 +91,10 @@ defmodule TymeslotWeb.Components.TimezoneDropdown do
                   />
                 <% end %>
                 <div class="flex-1 min-w-0">
-                  <div class="text-sm font-medium text-tymeslot-800 truncate">
+                  <div class="text-sm font-medium text-bookdesk-800 truncate">
                     {Timezones.format(Profiles.timezone(@profile))}
                   </div>
-                  <div class="text-xs mt-1 text-tymeslot-600">
+                  <div class="text-xs mt-1 text-bookdesk-600">
                     {TimezoneHelpers.format_local_time(Profiles.timezone(@profile))} {dgettext(
                       "common",
                       "local time"
@@ -103,12 +103,12 @@ defmodule TymeslotWeb.Components.TimezoneDropdown do
                 </div>
               </div>
               <div class="flex items-center gap-2 ml-3">
-                <div class="text-sm px-3 py-1.5 rounded-full bg-tymeslot-100 text-tymeslot-700 font-medium">
+                <div class="text-sm px-3 py-1.5 rounded-full bg-bookdesk-100 text-bookdesk-700 font-medium">
                   {get_timezone_offset(Profiles.timezone(@profile))}
                 </div>
                 <.icon
                   name="hero-chevron-down"
-                  class={"w-4 h-4 transition-transform duration-200 text-tymeslot-500 #{if @timezone_dropdown_open, do: "rotate-180", else: "rotate-0"}"}
+                  class={"w-4 h-4 transition-transform duration-200 text-bookdesk-500 #{if @timezone_dropdown_open, do: "rotate-180", else: "rotate-0"}"}
                 />
               </div>
             </div>
@@ -128,12 +128,12 @@ defmodule TymeslotWeb.Components.TimezoneDropdown do
                 value={@timezone_search || ""}
                 placeholder={dgettext("common", "Search cities, countries, or timezones...")}
                 aria-label={dgettext("common", "Search timezones")}
-                class="w-full px-4 py-2 rounded-token-lg text-token-sm border-0 pr-10 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400/30 bg-white/90 text-tymeslot-800"
+                class="w-full px-4 py-2 rounded-token-lg text-token-sm border-0 pr-10 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400/30 bg-white/90 text-bookdesk-800"
                 autocomplete="off"
                 phx-hook="AutoFocus"
               />
               <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <.icon name="hero-magnifying-glass" class="w-4 h-4 text-tymeslot-500" />
+                <.icon name="hero-magnifying-glass" class="w-4 h-4 text-bookdesk-500" />
               </div>
             </div>
           </div>
@@ -156,8 +156,8 @@ defmodule TymeslotWeb.Components.TimezoneDropdown do
                       />
                     <% end %>
                     <span class="block flex-1 min-w-0">
-                      <span class="block font-medium truncate text-tymeslot-800">{label}</span>
-                      <span class="block text-xs mt-0.5 text-tymeslot-600">
+                      <span class="block font-medium truncate text-bookdesk-800">{label}</span>
+                      <span class="block text-xs mt-0.5 text-bookdesk-600">
                         {TimezoneHelpers.format_local_time(value)} {dgettext("common", "local time")} • {offset}
                       </span>
                     </span>
@@ -169,7 +169,7 @@ defmodule TymeslotWeb.Components.TimezoneDropdown do
         </:panel>
       </.dropdown>
 
-      <p :if={@show_help} class="mt-2 text-sm text-tymeslot-600">
+      <p :if={@show_help} class="mt-2 text-sm text-bookdesk-600">
         {dgettext("common", "This timezone will be used for your availability and scheduling.")}
       </p>
     </div>

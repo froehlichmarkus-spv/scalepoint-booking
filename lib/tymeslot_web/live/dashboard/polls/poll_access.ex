@@ -97,12 +97,12 @@ defmodule TymeslotWeb.Dashboard.Polls.PollAccess do
           class="mt-1"
         />
         <div>
-          <label class="font-medium text-tymeslot-800" for={"#{@id}-anyone"}>
+          <label class="font-medium text-bookdesk-800" for={"#{@id}-anyone"}>
             {dgettext("dashboard_polls", "Anyone with the link")}
           </label>
           <span
             id={"#{@id}-anyone-description"}
-            class="block text-token-xs text-tymeslot-500"
+            class="block text-token-xs text-bookdesk-500"
           >
             {dgettext(
               "dashboard_polls",
@@ -123,12 +123,12 @@ defmodule TymeslotWeb.Dashboard.Polls.PollAccess do
           class="mt-1"
         />
         <div>
-          <label class="font-medium text-tymeslot-800" for={"#{@id}-invited"}>
+          <label class="font-medium text-bookdesk-800" for={"#{@id}-invited"}>
             {dgettext("dashboard_polls", "Only people I invite")}
           </label>
           <span
             id={"#{@id}-invited-description"}
-            class="block text-token-xs text-tymeslot-500"
+            class="block text-token-xs text-bookdesk-500"
           >
             {dgettext(
               "dashboard_polls",

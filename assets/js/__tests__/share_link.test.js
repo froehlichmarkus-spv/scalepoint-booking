@@ -221,7 +221,7 @@ describe('StageIframe hook', () => {
 
     ready(el, { source: window });
     ready(el, { origin: 'https://evil.test' });
-    ready(el, { type: 'tymeslot-resize' });
+    ready(el, { type: 'bookdesk-resize' });
 
     expect(el.hasAttribute('data-loaded')).toBe(false);
   });

@@ -95,8 +95,8 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.OptionPanelTest
       |> Floki.find("button[phx-value-choice='forest'] p")
       |> Floki.attribute("class")
 
-    assert label_class =~ "text-tymeslot-500"
-    refute label_class =~ "text-tymeslot-400"
+    assert label_class =~ "text-bookdesk-500"
+    refute label_class =~ "text-bookdesk-400"
   end
 
   test "a scheme's dots sit on its own background" do

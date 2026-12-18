@@ -572,6 +572,7 @@ msgstr "Zadejte číslo, na které vám máme zavolat."
 msgid "In person"
 msgstr "Osobně"
 
+#: lib/tymeslot/demo/copy.ex
 #: lib/tymeslot/meeting_types/location_selection.ex
 #: lib/tymeslot/onboarding/meeting_setup.ex
 #, elixir-autogen, elixir-format
@@ -856,11 +857,14 @@ msgstr[0] "Váš kalendář %{names} je potřeba připojit znovu. Dokud se tak n
 msgstr[1] "Vaše kalendáře %{names} je potřeba připojit znovu. Dokud se tak nestane, návštěvníci tu možná neuvidí žádné termíny."
 msgstr[2] "Vaše kalendáře %{names} je potřeba připojit znovu. Dokud se tak nestane, návštěvníci tu možná neuvidí žádné termíny."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Legal notice"
 msgstr "Právní upozornění"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/booking_form.ex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
@@ -913,11 +917,14 @@ msgstr "%{page} s %{name}"
 msgid "We'll email you a link to confirm this booking."
 msgstr "E-mailem vám pošleme odkaz k potvrzení této rezervace."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Data processing agreement"
 msgstr "Data processing agreement"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Terms"
@@ -1072,3 +1079,28 @@ msgstr "Ukázková data"
 #, elixir-autogen, elixir-format
 msgid "Pick a time"
 msgstr "Vybrat čas"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A longer follow-up, shared by link only."
+msgstr "Delší navazující schůzka, jen přes odkaz."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A short first call."
+msgstr "Krátký první hovor."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "Follow-up"
+msgstr "Navazující schůzka"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What is this about?"
+msgstr "O co jde?"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What should we pick up?"
+msgstr "Na co máme navázat?"

@@ -16,12 +16,12 @@ defmodule TymeslotWeb.EmbedBlockedControllerTest do
       assert get_resp_header(conn, "x-frame-options") == []
     end
 
-    test "posts tymeslot-embed-blocked to a valid parent origin", %{conn: conn} do
+    test "posts bookdesk-embed-blocked to a valid parent origin", %{conn: conn} do
       conn = get(conn, ~p"/embed-unavailable?#{%{"parent-origin" => "https://example.com"}}")
       body = html_response(conn, 200)
 
       assert body =~ ~s(data-parent-origin="https://example.com")
-      assert body =~ "tymeslot-embed-blocked"
+      assert body =~ "bookdesk-embed-blocked"
     end
 
     test "reduces a parent origin with a path to a bare origin", %{conn: conn} do
@@ -38,7 +38,7 @@ defmodule TymeslotWeb.EmbedBlockedControllerTest do
       conn = get(conn, ~p"/embed-unavailable?#{%{"parent-origin" => "ftp://evil.example"}}")
       body = html_response(conn, 200)
 
-      refute body =~ "tymeslot-embed-blocked"
+      refute body =~ "bookdesk-embed-blocked"
       refute body =~ "data-parent-origin=\"ftp"
     end
 
@@ -48,7 +48,7 @@ defmodule TymeslotWeb.EmbedBlockedControllerTest do
       conn = get(conn, "/embed-unavailable?parent-origin[]=https://example.com")
       body = html_response(conn, 200)
 
-      refute body =~ "tymeslot-embed-blocked"
+      refute body =~ "bookdesk-embed-blocked"
       refute body =~ "data-parent-origin"
     end
   end
@@ -79,7 +79,7 @@ defmodule TymeslotWeb.EmbedBlockedControllerTest do
       conn = get(conn, ~p"/embed-unavailable?#{%{"locale" => "de"}}")
 
       assert html_response(conn, 200)
-      refute Map.has_key?(conn.resp_cookies, "_tymeslot_key")
+      refute Map.has_key?(conn.resp_cookies, "_bookdesk_key")
       assert get_resp_header(conn, "set-cookie") == []
     end
 

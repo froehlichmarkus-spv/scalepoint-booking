@@ -382,7 +382,7 @@ defmodule TymeslotWeb.Themes.Quill.Scheduling.Components.ScheduleComponent do
                             <div class="text-center p-4">
                               <.icon
                                 name="hero-no-symbol"
-                                class="w-12 h-12 mx-auto mb-2 text-tymeslot-400"
+                                class="w-12 h-12 mx-auto mb-2 text-bookdesk-400"
                               />
                               <p class="text-sm font-medium" style="color: rgba(255,255,255,0.8);">
                                 {dgettext("booking", "This date is fully booked")}

@@ -50,7 +50,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
 
           <input type="hidden" name="integration[provider]" value={@provider} />
 
-          <p class="text-sm text-tymeslot-500">
+          <p class="text-sm text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_providers",
               "Select the calendars you want to sync for availability checks."
@@ -84,7 +84,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
         >
           <input type="hidden" name="integration[provider]" value={@provider} />
 
-          <p class="text-sm text-tymeslot-500">
+          <p class="text-sm text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_providers",
               "Enter your server URL and credentials to discover calendars."
@@ -211,8 +211,8 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
 
     ~H"""
     <div :if={@provider in ~w(nextcloud mailbox_org apple)} class="space-y-2">
-      <p class="text-sm text-tymeslot-600 leading-relaxed">{raw(app_password_where(@provider))}</p>
-      <p :if={@provider == "apple"} class="text-sm text-tymeslot-600 leading-relaxed">
+      <p class="text-sm text-bookdesk-600 leading-relaxed">{raw(app_password_where(@provider))}</p>
+      <p :if={@provider == "apple"} class="text-sm text-bookdesk-600 leading-relaxed">
         {apple_password_lifetime(@reconnecting)}
       </p>
     </div>
@@ -351,7 +351,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
       <h4 class="label">{dgettext("dashboard_calendar_providers", "Select calendars to sync:")}</h4>
       <div class="brand-card">
         <%= if @discovered_calendars == [] do %>
-          <p class="text-sm text-tymeslot-500">
+          <p class="text-sm text-bookdesk-500">
             {dgettext(
               "dashboard_calendar_providers",
               "No calendars were discovered. Double-check your credentials or try again."
@@ -372,10 +372,10 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
                 for={"calendar-#{calendar_path |> String.replace("/", "-")}"}
                 class="flex-1 cursor-pointer"
               >
-                <div class="font-semibold text-tymeslot-800">
+                <div class="font-semibold text-bookdesk-800">
                   {calendar.name || dgettext("dashboard_calendar_providers", "Unnamed Calendar")}
                 </div>
-                <div class="text-sm text-tymeslot-600">{calendar_path}</div>
+                <div class="text-sm text-bookdesk-600">{calendar_path}</div>
               </label>
             </div>
           <% end %>
@@ -410,7 +410,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.SharedFormCompo
         icon="hero-lock-closed"
         aria-describedby={@hint_id}
       />
-      <p id={@hint_id} class="mt-2 text-token-xs text-tymeslot-500">{@tooltip}</p>
+      <p id={@hint_id} class="mt-2 text-token-xs text-bookdesk-500">{@tooltip}</p>
     </div>
     """
   end

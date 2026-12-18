@@ -33,13 +33,13 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
       <.dashboard_page icon="hero-home" title={dgettext("dashboard_common", "Overview")}>
         <%!-- Welcome Section --%>
         <div class="gos-welcome" data-m="booking">
-          <p class="gos-welcome__title">
+          <h2 class="gos-welcome__title">
             {if @first_dashboard_visit,
               do: dgettext("dashboard_home", "Welcome"),
               else: dgettext("dashboard_home", "Welcome back")}{if @profile.full_name,
               do: ", #{@profile.full_name}",
               else: ""}!
-          </p>
+          </h2>
           <p class="gos-welcome__sub">
             {dgettext(
               "dashboard_home",
@@ -109,7 +109,7 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
                 :for={entry <- @all_day_today}
                 type="button"
                 {OpenAttrs.build("open_entry", %{"id" => entry.id}, target: @myself, keys: :none)}
-                class="inline-flex items-center gap-1.5 rounded-token-full bg-tymeslot-100 px-3 py-1 text-token-xs font-black text-tymeslot-600 cursor-pointer hover:bg-tymeslot-200 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400 transition-colors"
+                class="inline-flex items-center gap-1.5 rounded-token-full bg-bookdesk-100 px-3 py-1 text-token-xs font-black text-bookdesk-600 cursor-pointer hover:bg-bookdesk-200 focus:outline-hidden focus:ring-2 focus:ring-turquoise-400 transition-colors"
               >
                 <span
                   :if={EventColour.tailwind_class(entry.colour)}
@@ -122,7 +122,7 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
                 <.icon
                   :if={!EventColour.tailwind_class(entry.colour)}
                   name="hero-sun-mini"
-                  class="w-4 h-4 text-tymeslot-400"
+                  class="w-4 h-4 text-bookdesk-400"
                 />{DashboardFormat.title(entry.title)}
               </button>
             </div>
@@ -140,7 +140,7 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
           </div>
 
           <%!-- Tomorrow peek --%>
-          <div :if={@tomorrow_entries != []} class="mt-8 pt-6 border-t border-tymeslot-100">
+          <div :if={@tomorrow_entries != []} class="mt-8 pt-6 border-t border-bookdesk-100">
             <.group_heading label={dgettext("dashboard_home", "Tomorrow")} />
             <div class="space-y-2">
               <AppointmentRow.appointment_row
@@ -295,7 +295,7 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
 
     ~H"""
     <div class="flex gap-3">
-      <div class="w-12 shrink-0 pt-3.5 text-right text-token-xs font-black tabular-nums text-tymeslot-400">
+      <div class="w-12 shrink-0 pt-3.5 text-right text-token-xs font-black tabular-nums text-bookdesk-400">
         {DashboardFormat.start_label(@entry, @timezone, @time_format)}
       </div>
       <.rail node={if @in_progress?, do: :live, else: :event} colour_class={@colour_class} />
@@ -320,8 +320,8 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
     <div class="flex gap-3">
       <div class="w-12 shrink-0"></div>
       <.rail node={:none} dashed />
-      <div class="flex-1 py-2 text-token-xs font-bold text-tymeslot-400 flex items-center gap-1.5">
-        <.icon name="hero-sparkles-mini" class="w-3.5 h-3.5 text-tymeslot-300" />
+      <div class="flex-1 py-2 text-token-xs font-bold text-bookdesk-400 flex items-center gap-1.5">
+        <.icon name="hero-sparkles-mini" class="w-3.5 h-3.5 text-bookdesk-300" />
         {AgendaTimeline.format_gap(@minutes)}
       </div>
     </div>
@@ -352,15 +352,15 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
     <div class="relative w-3 shrink-0 flex justify-center">
       <span class={[
         "absolute inset-y-0 border-l-2",
-        @dashed && "border-dashed border-tymeslot-200",
-        not @dashed && "border-tymeslot-100"
+        @dashed && "border-dashed border-bookdesk-200",
+        not @dashed && "border-bookdesk-100"
       ]}></span>
       <span
         :if={@node == :event}
         class={[
           "relative mt-4 w-3 h-3 rounded-token-full border-2",
           @colour_class && ["#{@colour_class}", "border-transparent"],
-          !@colour_class && "bg-white border-tymeslot-300"
+          !@colour_class && "bg-white border-bookdesk-300"
         ]}
       ></span>
       <span
@@ -381,7 +381,7 @@ defmodule TymeslotWeb.Dashboard.DashboardOverview.ComponentView do
 
   defp group_heading(assigns) do
     ~H"""
-    <h3 class="mb-3 text-token-base font-semibold text-tymeslot-900">
+    <h3 class="mb-3 text-token-base font-semibold text-bookdesk-900">
       {@label}
     </h3>
     """

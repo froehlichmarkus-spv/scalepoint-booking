@@ -293,7 +293,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
   defp tab_status(_tab), do: nil
 
   defp tab_state_class(%{disabled: true}, _active),
-    do: "text-tymeslot-400 opacity-60 cursor-not-allowed"
+    do: "text-bookdesk-400 opacity-60 cursor-not-allowed"
 
   defp tab_state_class(tab, true),
     do:
@@ -301,7 +301,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
         "bg-linear-to-r from-turquoise-600 to-cyan-600 text-white shadow-md shadow-turquoise-500/30"
 
   defp tab_state_class(_tab, false),
-    do: "text-tymeslot-600 hover:bg-tymeslot-50 hover:text-turquoise-700"
+    do: "text-bookdesk-600 hover:bg-bookdesk-50 hover:text-turquoise-700"
 
   defp tab_class(size, with_action?) do
     [
@@ -317,7 +317,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
   defp tab_padding(:sm), do: "px-3 py-2"
 
   defp shell_class(:card),
-    do: "bg-white rounded-token-2xl border-2 border-tymeslot-100 shadow-sm"
+    do: "bg-white rounded-token-2xl border-2 border-bookdesk-100 shadow-sm"
 
   defp shell_class(:attached), do: "border-b-2"
 
@@ -407,7 +407,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
       aria-label={@aria_label}
       phx-hook="ScrollStrip"
       class={[
-        "inline-flex min-w-0 max-w-full gap-0.5 rounded-token-lg border border-tymeslot-200 bg-white p-0.5",
+        "inline-flex min-w-0 max-w-full gap-0.5 rounded-token-lg border border-bookdesk-200 bg-white p-0.5",
         strip_class(@overflow),
         @class
       ]}
@@ -430,7 +430,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
           segment_size_class(@size),
           if(chosen?(option, @value),
             do: "bg-turquoise-700 text-white shadow-sm",
-            else: "text-tymeslot-600 hover:bg-tymeslot-50 hover:text-tymeslot-900"
+            else: "text-bookdesk-600 hover:bg-bookdesk-50 hover:text-bookdesk-900"
           )
         ]}
       >
@@ -471,7 +471,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Navigation do
       cond do
         @active -> "bg-white text-turquoise-800"
         @attention -> "bg-amber-100 text-amber-700"
-        true -> "bg-tymeslot-100 text-tymeslot-600"
+        true -> "bg-bookdesk-100 text-bookdesk-600"
       end
     ]}>
       {@count}

@@ -126,7 +126,7 @@ defmodule TymeslotWeb.Dashboard.Availability.PolicyCard do
 
     ~H"""
     <div>
-      <p id={"#{@form_id}-label"} class="mb-3 text-token-sm font-bold text-tymeslot-700">
+      <p id={"#{@form_id}-label"} class="mb-3 text-token-sm font-bold text-bookdesk-700">
         {buffer_title(@field)}
       </p>
 
@@ -190,7 +190,7 @@ defmodule TymeslotWeb.Dashboard.Availability.PolicyCard do
         </div>
       </form>
 
-      <p class="mt-4 text-token-sm text-tymeslot-500 font-bold">
+      <p class="mt-4 text-token-sm text-bookdesk-500 font-bold">
         {buffer_help(@field)}
       </p>
     </div>
@@ -279,7 +279,7 @@ defmodule TymeslotWeb.Dashboard.Availability.PolicyCard do
         </div>
       </form>
 
-      <p class="mt-4 text-token-sm text-tymeslot-500 font-bold">
+      <p class="mt-4 text-token-sm text-bookdesk-500 font-bold">
         {dgettext(
           "dashboard_availability_policy",
           "Maximum number of days into the future that appointments can be booked."
@@ -371,7 +371,7 @@ defmodule TymeslotWeb.Dashboard.Availability.PolicyCard do
         </div>
       </form>
 
-      <p class="mt-4 text-token-sm text-tymeslot-500 font-bold">
+      <p class="mt-4 text-token-sm text-bookdesk-500 font-bold">
         {dgettext(
           "dashboard_availability_policy",
           "Minimum hours of notice required before an appointment can be booked."

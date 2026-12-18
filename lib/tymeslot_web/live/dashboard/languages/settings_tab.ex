@@ -68,8 +68,8 @@ defmodule TymeslotWeb.Dashboard.Languages.SettingsTab do
           class={[
             "divide-y rounded-token-xl px-4 transition-colors",
             if(@offer_all,
-              do: "bg-tymeslot-100/70 divide-tymeslot-200/70",
-              else: "bg-transparent divide-tymeslot-100"
+              do: "bg-bookdesk-100/70 divide-bookdesk-200/70",
+              else: "bg-transparent divide-bookdesk-100"
             )
           ]}
           data-testid="booking-languages"
@@ -112,8 +112,8 @@ defmodule TymeslotWeb.Dashboard.Languages.SettingsTab do
               <span class={[
                 "font-bold",
                 if(@offer_all and code != @original,
-                  do: "text-tymeslot-500",
-                  else: "text-tymeslot-800"
+                  do: "text-bookdesk-500",
+                  else: "text-bookdesk-800"
                 )
               ]}>
                 {name}
@@ -168,7 +168,7 @@ defmodule TymeslotWeb.Dashboard.Languages.SettingsTab do
 
   def progress_summary(assigns) do
     ~H"""
-    <span class="text-token-sm text-tymeslot-500" data-testid="translation-progress">
+    <span class="text-token-sm text-bookdesk-500" data-testid="translation-progress">
       {dgettext("dashboard_languages", "%{translated}/%{total} translated",
         translated: @progress.translated,
         total: @progress.total

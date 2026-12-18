@@ -65,11 +65,11 @@ defmodule TymeslotWeb.Components.Dashboard.MeetingTypes.BookingLinkModal do
           class="space-y-2"
           novalidate
         >
-          <label for="booking-link-slug" class="block font-medium text-tymeslot-700">
+          <label for="booking-link-slug" class="block font-medium text-bookdesk-700">
             {dgettext("dashboard_meeting_types", "Link address")}
           </label>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-token-sm text-tymeslot-500 whitespace-nowrap">{@base_url}/</span>
+            <span class="text-token-sm text-bookdesk-500 whitespace-nowrap">{@base_url}/</span>
             <%!-- raw-input: monospace slug field sized to sit inline between the base-URL prefix and the Randomise button; the standard field's padding and font would break that row --%>
             <input
               type="text"
@@ -78,7 +78,7 @@ defmodule TymeslotWeb.Components.Dashboard.MeetingTypes.BookingLinkModal do
               value={@slug_draft}
               autocomplete="off"
               spellcheck="false"
-              class="font-mono text-token-sm flex-1 min-w-[8rem] px-4 py-2.5 rounded-token-xl border-2 border-tymeslot-100 bg-white text-tymeslot-700 focus:border-turquoise-300 focus:outline-hidden"
+              class="font-mono text-token-sm flex-1 min-w-[8rem] px-4 py-2.5 rounded-token-xl border-2 border-bookdesk-100 bg-white text-bookdesk-700 focus:border-turquoise-300 focus:outline-hidden"
             />
             <Buttons.action_button
               type="button"
@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Components.Dashboard.MeetingTypes.BookingLinkModal do
               {dgettext("dashboard_meeting_types", "Randomise")}
             </Buttons.action_button>
           </div>
-          <p class="text-token-sm text-tymeslot-500">
+          <p class="text-token-sm text-bookdesk-500">
             {dgettext(
               "dashboard_meeting_types",
               "Use lowercase letters, numbers and hyphens. Randomise creates an unguessable link."

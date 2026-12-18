@@ -569,6 +569,7 @@ msgstr "Podaj numer, pod który mamy zadzwonić."
 msgid "In person"
 msgstr "Spotkanie osobiste"
 
+#: lib/tymeslot/demo/copy.ex
 #: lib/tymeslot/meeting_types/location_selection.ex
 #: lib/tymeslot/onboarding/meeting_setup.ex
 #, elixir-autogen, elixir-format
@@ -853,11 +854,14 @@ msgstr[0] "Twój kalendarz %{names} wymaga ponownego połączenia. Dopóki tego 
 msgstr[1] "Twoje kalendarze %{names} wymagają ponownego połączenia. Dopóki tego nie zrobisz, odwiedzający mogą nie widzieć tu żadnych terminów."
 msgstr[2] "Twoje kalendarze %{names} wymagają ponownego połączenia. Dopóki tego nie zrobisz, odwiedzający mogą nie widzieć tu żadnych terminów."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Legal notice"
 msgstr "Nota prawna"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/booking_form.ex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
@@ -910,11 +914,14 @@ msgstr "%{page} z %{name}"
 msgid "We'll email you a link to confirm this booking."
 msgstr "Wyślemy ci e-mailem link do potwierdzenia tej rezerwacji."
 
+#: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Data processing agreement"
 msgstr "Data processing agreement"
 
+#: lib/tymeslot_web/controllers/marketing_html/show.html.heex
 #: lib/tymeslot_web/themes/shared/components/legal_links.ex
 #, elixir-autogen, elixir-format
 msgid "Terms"
@@ -1069,3 +1076,28 @@ msgstr "Dane demonstracyjne"
 #, elixir-autogen, elixir-format
 msgid "Pick a time"
 msgstr "Wybierz godzinę"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A longer follow-up, shared by link only."
+msgstr "Dłuższa kontynuacja, tylko przez link."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A short first call."
+msgstr "Krótka pierwsza rozmowa."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "Follow-up"
+msgstr "Kontynuacja"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What is this about?"
+msgstr "O co chodzi?"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What should we pick up?"
+msgstr "Do czego mamy wrócić?"

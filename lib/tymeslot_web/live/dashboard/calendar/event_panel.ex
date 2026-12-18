@@ -152,11 +152,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.EventPanel do
       class="cal-panel flex flex-col"
       aria-label={dgettext("dashboard_calendar_editing", "Event details")}
     >
-      <div class="cal-panel-head flex items-center gap-2 border-b border-tymeslot-100 px-4 py-2">
+      <div class="cal-panel-head flex items-center gap-2 border-b border-bookdesk-100 px-4 py-2">
         <h2
           :if={@panel.mode == :new}
           id="calendar-panel-heading"
-          class="shrink-0 text-token-sm font-semibold text-tymeslot-900"
+          class="shrink-0 text-token-sm font-semibold text-bookdesk-900"
         >
           {dgettext("dashboard_calendar_editing", "New event")}
         </h2>
@@ -193,7 +193,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.EventPanel do
         <p
           :if={@read_only_reason}
           id="calendar-panel-read-only"
-          class="text-token-sm text-tymeslot-600"
+          class="text-token-sm text-bookdesk-600"
         >
           {@read_only_reason}
         </p>
@@ -371,6 +371,6 @@ defmodule TymeslotWeb.Dashboard.Calendar.EventPanel do
 
   defp status_class({:waiting, _account}), do: "text-amber-800"
   defp status_class({:failed, _reason}), do: "text-red-700"
-  defp status_class(:saving), do: "text-tymeslot-600"
-  defp status_class(_idle_saved_or_read_only), do: "text-tymeslot-500"
+  defp status_class(:saving), do: "text-bookdesk-600"
+  defp status_class(_idle_saved_or_read_only), do: "text-bookdesk-500"
 end

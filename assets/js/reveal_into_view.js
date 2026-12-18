@@ -10,7 +10,7 @@
  * edge, with little or none of the form under it in view. The template
  * dispatches the request after the focus:
  *
- *     JS.dispatch("tymeslot:reveal", to: "#heading", detail: %{until: "#first-field"})
+ *     JS.dispatch("bookdesk:reveal", to: "#heading", detail: %{until: "#first-field"})
  *
  * and this listener scrolls the target to the top of the view
  * (`scroll-margin-top` gives it room there) unless it is already settled:
@@ -28,7 +28,7 @@
  * layout it measures is the one they leave.
  */
 
-export const REVEAL_EVENT = "tymeslot:reveal"
+export const REVEAL_EVENT = "bookdesk:reveal"
 
 // A target in the top third of the window is where the visitor reads on
 // from; lower than that, it is brought up.

@@ -142,7 +142,7 @@
    */
   const failSafe = (msg) => {
     console.error('Tymeslot Error:', msg);
-    const containers = document.querySelectorAll('#bookdesk24-booking, #tymeslot-booking, [data-bookdesk24-inline], [data-tymeslot-inline]');
+    const containers = document.querySelectorAll('#bookdesk24-booking, #bookdesk-booking, #tymeslot-booking, [data-bookdesk24-inline], [data-bookdesk-inline], [data-tymeslot-inline]');
     containers.forEach(c => {
       if (typeof TymeslotBooking !== 'undefined' && TymeslotBooking.showError) {
         TymeslotBooking.showError(c);
@@ -249,7 +249,7 @@
   /**
    * Global message listener for iframe resizing.
    *
-   * The embedded page posts {type: 'tymeslot-resize', height, isFirstTime}
+   * The embedded page posts {type: 'bookdesk-resize', height, isFirstTime}
    * on a 50ms loop (see iframe_embed.js). We apply the posted height to
    * the iframe's wrapper verbatim so the iframe grows AND shrinks with
    * content — that's what eliminates dead space at the bottom when the
@@ -262,7 +262,7 @@
   window.addEventListener('message', function(e) {
     if (e.origin !== BASE_URL) return;
     if (!e.data || typeof e.data !== 'object') return;
-    if (e.data.type !== 'tymeslot-resize') return;
+    if (e.data.type !== 'bookdesk-resize' && e.data.type !== 'tymeslot-resize') return;
 
     var h = Number(e.data.height);
     if (!Number.isFinite(h) || h <= 0) return;
@@ -404,7 +404,7 @@
     }
 
     const loader = document.createElement('div');
-    loader.className = 'tymeslot-loader';
+    loader.className = 'bookdesk-loader';
     loader.style.cssText = `
       position: absolute;
       top: 50%;
@@ -418,14 +418,14 @@
     `;
     
     const spinner = document.createElement('div');
-    spinner.style.cssText = 'width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #14B8A6; border-radius: 50%; animation: tymeslot-spin 1s linear infinite;';
+    spinner.style.cssText = 'width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #14B8A6; border-radius: 50%; animation: bookdesk-spin 1s linear infinite;';
     
     const loadingText = document.createElement('span');
     loadingText.style.cssText = 'margin-top: 12px; font-size: 14px;';
     loadingText.textContent = text('loading', options.locale);
     
     const style = document.createElement('style');
-    style.textContent = '@keyframes tymeslot-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
+    style.textContent = '@keyframes bookdesk-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }';
     
     loader.appendChild(spinner);
     loader.appendChild(loadingText);
@@ -498,16 +498,16 @@
    * media queries, so we use a small stylesheet keyed on the modal's id.
    */
   function ensureModalStyles() {
-    if (document.getElementById('tymeslot-modal-styles')) return;
+    if (document.getElementById('bookdesk-modal-styles')) return;
     const styleEl = document.createElement('style');
-    styleEl.id = 'tymeslot-modal-styles';
+    styleEl.id = 'bookdesk-modal-styles';
     // The close button never sits over the booking page, whose own controls
     // (the language switcher, in every theme) live in its top corners. On a
     // wide viewport it floats in the headroom above the modal's top-right
     // corner; on the full-screen sheet it gets a top bar of its own.
     styleEl.textContent = '@media ' + MODAL_SHEET_QUERY + ' {' +
-      '#tymeslot-modal { padding: 0 !important; }' +
-      '#tymeslot-modal [data-tymeslot-container] {' +
+      '#bookdesk-modal { padding: 0 !important; }' +
+      '#bookdesk-modal [data-bookdesk-container] {' +
         'max-width: 100% !important;' +
         'max-height: 100% !important;' +
         'height: 100% !important;' +
@@ -516,8 +516,8 @@
         'box-sizing: border-box !important;' +
         'padding-top: ' + MODAL_SHEET_BAR + 'px !important;' +
       '}' +
-      '#tymeslot-modal [data-tymeslot-frame] { border-radius: 0 !important; }' +
-      '#tymeslot-modal [data-tymeslot-close] {' +
+      '#bookdesk-modal [data-bookdesk-frame] { border-radius: 0 !important; }' +
+      '#bookdesk-modal [data-bookdesk-close] {' +
         'top: 6px !important;' +
         'right: 8px !important;' +
         'width: 44px !important;' +
@@ -539,7 +539,7 @@
     ensureModalStyles();
 
     const modal = document.createElement('div');
-    modal.id = 'tymeslot-modal';
+    modal.id = 'bookdesk-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', text('dialog', locale));
@@ -564,7 +564,7 @@
     `;
 
     const container = document.createElement('div');
-    container.setAttribute('data-tymeslot-container', '');
+    container.setAttribute('data-bookdesk-container', '');
     container.style.cssText = `
       position: relative;
       width: 100%;
@@ -600,7 +600,7 @@
       justify-content: center;
     `;
     closeButton.setAttribute('aria-label', text('close', locale));
-    closeButton.setAttribute('data-tymeslot-close', '');
+    closeButton.setAttribute('data-bookdesk-close', '');
 
     closeButton.onmouseover = function() {
       this.style.background = 'rgba(255, 255, 255, 0.25)';
@@ -638,7 +638,7 @@
    */
   function createFloatingButton(username, options = {}) {
     const button = document.createElement('button');
-    button.id = 'tymeslot-floating-button';
+    button.id = 'bookdesk-floating-button';
     button.setAttribute('aria-label', text('book', options.locale));
     button.setAttribute('title', text('book', options.locale));
 
@@ -692,12 +692,12 @@
    * Initialize inline embeds on page load
    */
   function initInlineEmbeds() {
-    const containers = document.querySelectorAll('#bookdesk24-booking, #tymeslot-booking, [data-bookdesk24-inline], [data-tymeslot-inline]');
+    const containers = document.querySelectorAll('#bookdesk24-booking, #bookdesk-booking, #tymeslot-booking, [data-bookdesk24-inline], [data-bookdesk-inline], [data-tymeslot-inline]');
     
     containers.forEach(container => {
       const username = container.getAttribute('data-username') ||
                       container.getAttribute('data-bookdesk24-inline') ||
-                      container.getAttribute('data-tymeslot-inline');
+                      container.getAttribute('data-bookdesk-inline');
       
       if (!validateUsername('initInlineEmbeds', username)) return;
       
@@ -794,7 +794,7 @@
     open: function(username, options = {}) {
       // Replace any existing modal synchronously rather than via close(),
       // which defers teardown by 300ms: that would briefly put two
-      // #tymeslot-modal nodes in the DOM and let the old teardown restore the
+      // #bookdesk-modal nodes in the DOM and let the old teardown restore the
       // page's scroll behind the modal being opened here. The scroll lock is
       // deliberately left held — this modal is about to re-take it, and
       // releasing it in between would lose the page's original value.
@@ -802,7 +802,7 @@
         clearTimeout(pendingCloseTimeout);
         pendingCloseTimeout = null;
       }
-      const existingModal = document.getElementById('tymeslot-modal');
+      const existingModal = document.getElementById('bookdesk-modal');
       if (existingModal) teardownModal(existingModal);
       // Bailing out here still has to release the lock the torn-down modal
       // held, or an invalid reopen leaves the page unscrollable for good.
@@ -816,7 +816,7 @@
       // div get matching popup sizing without repeating the value in JS.
       if (!options.maxWidth) {
         const inlineDiv = document.querySelector(
-          '#bookdesk24-booking[data-max-width], #tymeslot-booking[data-max-width], [data-bookdesk24-inline][data-max-width], [data-tymeslot-inline][data-max-width]'
+          '#bookdesk24-booking[data-max-width], #bookdesk-booking[data-max-width], #tymeslot-booking[data-max-width], [data-bookdesk24-inline][data-max-width], [data-bookdesk-inline][data-max-width], [data-tymeslot-inline][data-max-width]'
         );
         if (inlineDiv) {
           options = Object.assign({}, options, {
@@ -848,7 +848,7 @@
         wrapper.style.minHeight = '0';
         // The container no longer clips (the close button sits outside it),
         // so the frame rounds and clips the iframe itself.
-        wrapper.setAttribute('data-tymeslot-frame', '');
+        wrapper.setAttribute('data-bookdesk-frame', '');
         wrapper.style.borderRadius = '16px';
         wrapper.style.overflow = 'hidden';
         wrapper.dataset.constrained = 'true';
@@ -927,10 +927,10 @@
         pendingCloseTimeout = null;
       }
 
-      const modal = document.getElementById('tymeslot-modal');
+      const modal = document.getElementById('bookdesk-modal');
       if (!modal) return;
 
-      const container = modal.querySelector('[data-tymeslot-container]');
+      const container = modal.querySelector('[data-bookdesk-container]');
       modal.style.opacity = '0';
       if (container) {
         container.style.transform = 'scale(0.95)';
@@ -950,7 +950,7 @@
       if (!validateUsername('initFloating', username)) return;
 
       // Remove existing button if any
-      const existing = document.getElementById('tymeslot-floating-button');
+      const existing = document.getElementById('bookdesk-floating-button');
       if (existing) existing.remove();
 
       const button = createFloatingButton(username, options);

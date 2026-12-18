@@ -104,7 +104,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Modal do
               # Scrolling and the height cap belong to `.modal-content` in
               # modal.css; an `overflow-hidden` here would win over it and cut a
               # tall dialog off again.
-              "modal-content gos-modal bg-white rounded-token-5xl shadow-2xl border-2 border-tymeslot-50 relative",
+              "modal-content gos-modal bg-white rounded-token-5xl shadow-2xl border-2 border-bookdesk-50 relative",
               modal_size_class(@size)
             ]
           }
@@ -117,27 +117,27 @@ defmodule TymeslotWeb.Components.CoreComponents.Modal do
           <%!-- Header --%>
           <%= if @header != [] do %>
             <div class={[
-              "modal-header px-8 py-6 border-b-2 border-tymeslot-50 flex justify-between gap-4",
+              "modal-header px-8 py-6 border-b-2 border-bookdesk-50 flex justify-between gap-4",
               if(@subtitle == [], do: "items-center", else: "items-start")
             ]}>
               <div class="min-w-0">
                 <h3
                   id={"#{@id}-title"}
-                  class="modal-title text-token-xl sm:text-token-2xl font-black text-tymeslot-900 tracking-tight break-words"
+                  class="modal-title text-token-xl sm:text-token-2xl font-black text-bookdesk-900 tracking-tight break-words"
                 >
                   {render_slot(@header)}
                 </h3>
                 <p
                   :if={@subtitle != []}
                   id={"#{@id}-subtitle"}
-                  class="mt-1 text-token-sm font-medium text-tymeslot-500"
+                  class="mt-1 text-token-sm font-medium text-bookdesk-500"
                 >
                   {render_slot(@subtitle)}
                 </p>
               </div>
               <button
                 type="button"
-                class="modal-close relative w-10 h-10 shrink-0 rounded-token-xl bg-tymeslot-50 text-tymeslot-400 hover:bg-red-50 hover:text-red-500 transition-all flex items-center justify-center"
+                class="modal-close relative w-10 h-10 shrink-0 rounded-token-xl bg-bookdesk-50 text-bookdesk-400 hover:bg-red-50 hover:text-red-500 transition-all flex items-center justify-center"
                 aria-label={dgettext("common", "Close modal")}
                 phx-click={@on_cancel}
               >
@@ -155,7 +155,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Modal do
 
           <%!-- Footer --%>
           <%= if @footer != [] do %>
-            <div class="modal-footer px-8 py-6 bg-tymeslot-50/50 border-t-2 border-tymeslot-50">
+            <div class="modal-footer px-8 py-6 bg-bookdesk-50/50 border-t-2 border-bookdesk-50">
               {render_slot(@footer)}
             </div>
           <% end %>
@@ -260,7 +260,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Modal do
         </span>
       </:header>
 
-      <div class="space-y-4 text-tymeslot-600 font-medium leading-relaxed">
+      <div class="space-y-4 text-bookdesk-600 font-medium leading-relaxed">
         {render_slot(@inner_block)}
         <div :if={@extra != []} class="space-y-3">
           {render_slot(@extra)}

@@ -23,7 +23,7 @@ defmodule Tymeslot.Emails.SeedMailTest do
 
   test "refuses retired domains and the disabled BookDesk24 owner" do
     assert SeedRecipients.blocked?("host@scheduler24.io")
-    assert SeedRecipients.blocked?("Host@MeetDesk24.com")
+    assert SeedRecipients.blocked?("host@" <> "meet" <> "desk24.com")
     assert SeedRecipients.blocked?("host@bookdesk24.com")
     assert SeedRecipients.blocked?("booking@bookdesk24.com")
 

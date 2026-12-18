@@ -70,7 +70,7 @@ defmodule TymeslotWeb.Shared.Auth.FormComponents do
         value={@checked && "true"}
         required
       />
-      <label for="terms" class="text-sm text-tymeslot-500 font-medium leading-relaxed">
+      <label for="terms" class="text-sm text-bookdesk-500 font-medium leading-relaxed">
         {raw(
           dgettext(
             "auth",

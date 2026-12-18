@@ -109,7 +109,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.BookingTextForm do
       />
 
       <div class="mb-10 max-w-2xl">
-        <p class="text-xl text-tymeslot-500 font-medium leading-relaxed">
+        <p class="text-xl text-bookdesk-500 font-medium leading-relaxed">
           {dgettext(
             "dashboard_appearance",
             "Replace the wording that introduces you at the top of your booking page. Applies to every theme."
@@ -212,7 +212,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.BookingTextForm do
                 <ul class="space-y-1">
                   <li :for={{theme_name, theme_key} <- heading_defaults()}>
                     <span class="font-semibold">{theme_name}</span>
-                    <span class="text-tymeslot-500">
+                    <span class="text-bookdesk-500">
                       &ldquo;{BookingText.default_heading(theme_key, name(@profile))}&rdquo;
                     </span>
                     <span :if={theme_key == current_theme_key(@profile)} class="text-turquoise-600">
@@ -222,7 +222,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.BookingTextForm do
                 </ul>
               </.info_box>
 
-              <p class="text-token-sm text-tymeslot-500">
+              <p class="text-token-sm text-bookdesk-500">
                 {dgettext(
                   "dashboard_appearance",
                   "Your own wording is shown in every language unless you translate it under Languages. The built-in text is always translated."
@@ -237,17 +237,17 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.BookingTextForm do
         </.card>
 
         <div class="space-y-3">
-          <p class="text-token-sm font-bold text-tymeslot-600 uppercase tracking-wider">
+          <p class="text-token-sm font-bold text-bookdesk-600 uppercase tracking-wider">
             {dgettext("dashboard_appearance", "Live Preview")}
           </p>
           <%= if preview_url = preview_url(@profile, @preview_token) do %>
             <iframe
               src={preview_url}
               title={dgettext("dashboard_appearance", "Booking page preview")}
-              class="w-full h-[600px] rounded-token-2xl border-2 border-tymeslot-100 bg-tymeslot-50"
+              class="w-full h-[600px] rounded-token-2xl border-2 border-bookdesk-100 bg-bookdesk-50"
               loading="lazy"
             ></iframe>
-            <p class="text-token-sm text-tymeslot-500">
+            <p class="text-token-sm text-bookdesk-500">
               {dgettext("dashboard_appearance", "The preview updates as your changes are saved.")}
             </p>
           <% else %>
@@ -287,12 +287,12 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.BookingTextForm do
       <%= case @status do %>
         <% :saved -> %>
           <.icon name="hero-check-circle-mini" class="w-4 h-4 text-green-500" />
-          <span class="text-tymeslot-500">
+          <span class="text-bookdesk-500">
             {dgettext("dashboard_appearance", "All changes saved")}
           </span>
         <% :incomplete -> %>
-          <.icon name="hero-information-circle-mini" class="w-4 h-4 text-tymeslot-400" />
-          <span class="text-tymeslot-500">
+          <.icon name="hero-information-circle-mini" class="w-4 h-4 text-bookdesk-400" />
+          <span class="text-bookdesk-500">
             {dgettext("dashboard_appearance", "Complete the form to save")}
           </span>
         <% :unsaved -> %>

@@ -100,7 +100,7 @@ defmodule TymeslotWeb.Hooks.EmbedAuthHook do
   # Where a rejected embedded render is sent. A dedicated notice is used rather
   # than a redirect to "/" (the marketing homepage), which would render inside
   # the embedding site. The parent origin is forwarded so the notice can
-  # post `tymeslot-embed-blocked` back to the embedder, and the booking page's
+  # post `bookdesk-embed-blocked` back to the embedder, and the booking page's
   # `locale` param so the notice renders in the same language (the notice is
   # framed cross-site, so no session cookie can carry it).
   defp embed_unavailable_path(parent_origin, params) do

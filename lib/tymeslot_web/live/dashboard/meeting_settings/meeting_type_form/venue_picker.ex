@@ -46,7 +46,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.VenuePicker do
     <div class="space-y-2" data-testid="venue-picker">
       <%= if @venues == [] do %>
         <Forms.label>{dgettext("dashboard_meeting_locations", "Saved locations")}</Forms.label>
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           <%= if @group_bookings_enabled do %>
             {dgettext(
               "dashboard_meeting_locations",
@@ -84,7 +84,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.VenuePicker do
 
       <p
         :if={@selected == [] and not @group_bookings_enabled}
-        class="text-token-xs text-tymeslot-500"
+        class="text-token-xs text-bookdesk-500"
         data-testid="venue-hint"
       >
         {dgettext(

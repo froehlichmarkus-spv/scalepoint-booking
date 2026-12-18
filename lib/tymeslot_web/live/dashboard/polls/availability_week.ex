@@ -110,7 +110,7 @@ defmodule TymeslotWeb.Dashboard.Polls.AvailabilityWeek do
     ~H"""
     <div id={@id} class="space-y-2" data-testid="poll-availability-week">
       <div class="flex items-center justify-between gap-2">
-        <p class="text-token-xs text-tymeslot-600">
+        <p class="text-token-xs text-bookdesk-600">
           {dgettext(
             "dashboard_polls",
             "Click a time to add it as a candidate, or click a candidate to remove it."
@@ -137,23 +137,23 @@ defmodule TymeslotWeb.Dashboard.Polls.AvailabilityWeek do
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-token-lg border border-tymeslot-200">
+      <div class="overflow-x-auto rounded-token-lg border border-bookdesk-200">
         <div
-          class="grid min-w-[36rem] grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] bg-tymeslot-200 gap-px"
+          class="grid min-w-[36rem] grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] bg-bookdesk-200 gap-px"
           role="group"
           aria-label={dgettext("dashboard_polls", "Your week")}
         >
           <div class="bg-white"></div>
           <div
             :for={day <- @grid.days}
-            class="bg-white px-1 py-2 text-center text-token-xs font-medium text-tymeslot-700"
+            class="bg-white px-1 py-2 text-center text-token-xs font-medium text-bookdesk-700"
           >
             {day.label}
           </div>
           <%!-- `contents` keeps each row's cells on the grid; the keys let
                 LiveView send only the rows and cells that changed. --%>
           <div :for={time <- @grid.times} :key={time.time} class="contents">
-            <div class="bg-white pr-2 text-right text-token-xs leading-none text-tymeslot-500">
+            <div class="bg-white pr-2 text-right text-token-xs leading-none text-bookdesk-500">
               {if time.label, do: time.label}
             </div>
             <%!-- native-title: repeats the cell's aria-label; the row and column
@@ -185,10 +185,10 @@ defmodule TymeslotWeb.Dashboard.Polls.AvailabilityWeek do
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-token-xs text-tymeslot-600">
-        <.swatch class="bg-white border border-tymeslot-200" label={status_label(:free)} />
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-token-xs text-bookdesk-600">
+        <.swatch class="bg-white border border-bookdesk-200" label={status_label(:free)} />
         <.swatch class="poll-availability-busy" label={status_label(:busy)} />
-        <.swatch class="bg-tymeslot-100" label={status_label(:outside_hours)} />
+        <.swatch class="bg-bookdesk-100" label={status_label(:outside_hours)} />
         <.swatch class="bg-turquoise-500" label={dgettext("dashboard_polls", "Candidate time")} />
         <span :if={@grid.deadline_label} class="flex items-center gap-1">
           <span class="inline-block w-4 border-t-2 border-amber-500"></span>
@@ -215,11 +215,11 @@ defmodule TymeslotWeb.Dashboard.Polls.AvailabilityWeek do
     """
   end
 
-  defp cell_class(%{past?: true}), do: "bg-tymeslot-100 cursor-not-allowed opacity-60"
+  defp cell_class(%{past?: true}), do: "bg-bookdesk-100 cursor-not-allowed opacity-60"
   defp cell_class(%{candidate: :start}), do: "bg-turquoise-500 hover:bg-turquoise-600"
   defp cell_class(%{candidate: :covered}), do: "bg-turquoise-200 hover:bg-turquoise-300"
   defp cell_class(%{status: :busy}), do: "poll-availability-busy hover:bg-turquoise-50"
-  defp cell_class(%{status: :outside_hours}), do: "bg-tymeslot-100 hover:bg-turquoise-50"
+  defp cell_class(%{status: :outside_hours}), do: "bg-bookdesk-100 hover:bg-turquoise-50"
   defp cell_class(_free_or_unknown), do: "bg-white hover:bg-turquoise-50"
 
   defp status_label(:free), do: dgettext("dashboard_polls", "Free")

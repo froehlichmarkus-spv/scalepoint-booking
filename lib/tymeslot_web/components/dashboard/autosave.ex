@@ -71,5 +71,5 @@ defmodule TymeslotWeb.Components.Dashboard.Autosave do
 
   defp status_colour(:saved), do: "text-turquoise-700"
   defp status_colour(:error), do: "text-red-600"
-  defp status_colour(:idle), do: "text-tymeslot-500"
+  defp status_colour(:idle), do: "text-bookdesk-500"
 end

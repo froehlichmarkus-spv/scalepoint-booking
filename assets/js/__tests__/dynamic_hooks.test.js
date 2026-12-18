@@ -129,14 +129,14 @@ describe('lazyHook', () => {
     telemetryListener = (e) => {
       telemetryEvents.push(e.detail);
     };
-    window.addEventListener('tymeslot:hook:loaded', telemetryListener);
+    window.addEventListener('bookdesk:hook:loaded', telemetryListener);
   });
 
   afterEach(() => {
     consoleErrorSpy.mockRestore();
     consoleDebugSpy.mockRestore();
     consoleWarnSpy.mockRestore();
-    window.removeEventListener('tymeslot:hook:loaded', telemetryListener);
+    window.removeEventListener('bookdesk:hook:loaded', telemetryListener);
   });
 
   test('loads hook on first mount and calls mounted lifecycle', async () => {

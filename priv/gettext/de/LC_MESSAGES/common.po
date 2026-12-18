@@ -432,3 +432,8 @@ msgstr "Ein Sonderzeichen"
 #, elixir-autogen, elixir-format
 msgid "One uppercase letter"
 msgstr "Ein Großbuchstabe"
+
+#: lib/tymeslot_web/components/locale_switch.ex
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Sprache"

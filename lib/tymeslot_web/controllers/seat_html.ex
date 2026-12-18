@@ -28,11 +28,11 @@ defmodule TymeslotWeb.SeatHTML do
     <TokenPage.shell legal_links={assigns[:legal_links]}>
       <.status_icon name="hero-x-circle" tone={:warning} />
 
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "Cancel your spot?")}
       </h1>
 
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext("booking_manage", "Confirm to give up your spot in this meeting with %{name}.",
           name: @meeting.organizer_name
         )}
@@ -73,11 +73,11 @@ defmodule TymeslotWeb.SeatHTML do
     <TokenPage.shell legal_links={assigns[:legal_links]}>
       <.status_icon name="hero-check-circle" tone={:success} />
 
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">
         {dgettext("booking_manage", "Your spot has been cancelled")}
       </h1>
 
-      <p class="mt-2 text-token-base text-tymeslot-600">
+      <p class="mt-2 text-token-base text-bookdesk-600">
         {dgettext("booking_manage", "We've let %{name} know. A confirmation email is on its way.",
           name: @meeting.organizer_name
         )}
@@ -244,8 +244,8 @@ defmodule TymeslotWeb.SeatHTML do
     ~H"""
     <TokenPage.shell legal_links={assigns[:legal_links]}>
       <.status_icon name={@icon} tone={@tone} />
-      <h1 class="mt-6 text-token-2xl font-bold text-tymeslot-800">{@title}</h1>
-      <p class="mt-2 text-token-base text-tymeslot-600">{@body}</p>
+      <h1 class="mt-6 text-token-2xl font-bold text-bookdesk-800">{@title}</h1>
+      <p class="mt-2 text-token-base text-bookdesk-600">{@body}</p>
       {render_slot(@inner_block)}
       <.link
         :if={@booking_path}
@@ -268,7 +268,7 @@ defmodule TymeslotWeb.SeatHTML do
       "mx-auto flex h-16 w-16 items-center justify-center rounded-token-full",
       @tone == :success && "bg-green-100 text-green-600",
       @tone == :warning && "bg-amber-100 text-amber-600",
-      @tone == :neutral && "bg-tymeslot-100 text-tymeslot-500"
+      @tone == :neutral && "bg-bookdesk-100 text-bookdesk-500"
     ]}>
       <.icon name={@name} class="h-9 w-9" />
     </div>
@@ -280,17 +280,17 @@ defmodule TymeslotWeb.SeatHTML do
 
   defp meeting_card(assigns) do
     ~H"""
-    <div class="mt-6 space-y-2 rounded-token-xl bg-tymeslot-50 p-5 text-left">
-      <p class="text-token-base font-semibold text-tymeslot-800">{@meeting.title}</p>
-      <p class="flex items-center gap-2 text-token-sm text-tymeslot-600">
+    <div class="mt-6 space-y-2 rounded-token-xl bg-bookdesk-50 p-5 text-left">
+      <p class="text-token-base font-semibold text-bookdesk-800">{@meeting.title}</p>
+      <p class="flex items-center gap-2 text-token-sm text-bookdesk-600">
         <.icon name="hero-calendar-mini" class="h-4 w-4 text-turquoise-500" />
         {MeetingTimeFormat.format_when(@meeting, @timezone)}
       </p>
-      <p class="flex items-center gap-2 text-token-sm text-tymeslot-600">
+      <p class="flex items-center gap-2 text-token-sm text-bookdesk-600">
         <.icon name="hero-user-mini" class="h-4 w-4 text-turquoise-500" />
         {dgettext("booking_manage", "Hosted by %{name}", name: @meeting.organizer_name)}
       </p>
-      <p class="flex items-center gap-2 text-token-sm text-tymeslot-600" data-testid="seat-location">
+      <p class="flex items-center gap-2 text-token-sm text-bookdesk-600" data-testid="seat-location">
         <.icon name="hero-map-pin-mini" class="h-4 w-4 text-turquoise-500" />
         {location_label(@meeting)}
       </p>

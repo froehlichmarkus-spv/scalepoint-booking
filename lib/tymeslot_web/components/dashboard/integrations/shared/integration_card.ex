@@ -33,7 +33,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
   @tones [:brand, :success, :warning, :danger, :info, :neutral]
 
   @notice_classes %{
-    neutral: "text-tymeslot-600",
+    neutral: "text-bookdesk-600",
     warning: "text-amber-700",
     danger: "text-red-600"
   }
@@ -122,7 +122,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
             <.dynamic_tag
               tag_name={"h#{@heading_level}"}
               class={[
-                "min-w-0 break-words font-semibold text-tymeslot-900",
+                "min-w-0 break-words font-semibold text-bookdesk-900",
                 if(@heading_level == 2, do: "text-token-lg", else: "text-token-base")
               ]}
             >
@@ -131,7 +131,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
             <span
               :if={@type_tag}
               data-part="type-tag"
-              class="rounded-token-sm bg-tymeslot-100 px-1.5 py-0.5 text-token-xs font-semibold uppercase text-tymeslot-500"
+              class="rounded-token-sm bg-bookdesk-100 px-1.5 py-0.5 text-token-xs font-semibold uppercase text-bookdesk-500"
             >
               {@type_tag}
             </span>
@@ -143,7 +143,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
             data-part="summary"
             title={@summary}
             class={[
-              "mt-0.5 break-words text-token-sm text-tymeslot-500 sm:truncate",
+              "mt-0.5 break-words text-token-sm text-bookdesk-500 sm:truncate",
               @summary_mono && "font-mono"
             ]}
           >
@@ -171,13 +171,13 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
           class={[
             "inline-flex items-center gap-1.5 rounded-token-lg border px-2 py-0.5 text-token-xs font-bold",
             (@active && "border-turquoise-200 bg-turquoise-50 text-turquoise-700") ||
-              "border-tymeslot-200 bg-tymeslot-100 text-tymeslot-500"
+              "border-bookdesk-200 bg-bookdesk-100 text-bookdesk-500"
           ]}
         >
           <span
             class={[
               "h-1.5 w-1.5 rounded-token-full",
-              (@active && "bg-turquoise-500") || "bg-tymeslot-400"
+              (@active && "bg-turquoise-500") || "bg-bookdesk-400"
             ]}
             aria-hidden="true"
           ></span>
@@ -191,7 +191,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
         data-muted={activity[:muted] && "true"}
         class={[
           "mt-3 flex items-center gap-2 text-token-sm",
-          (activity[:muted] && "italic text-tymeslot-400") || "text-tymeslot-500"
+          (activity[:muted] && "italic text-bookdesk-400") || "text-bookdesk-500"
         ]}
       >
         <.icon name="hero-clock" class="h-4 w-4 shrink-0" />
@@ -210,7 +210,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.IntegrationCard d
       <div
         :if={@footer?}
         data-part="footer"
-        class="mt-4 flex flex-wrap items-center gap-2 border-t border-tymeslot-100 pt-3"
+        class="mt-4 flex flex-wrap items-center gap-2 border-t border-bookdesk-100 pt-3"
       >
         {render_slot(@actions)}
         <div :if={@end_actions != []} data-part="end-actions" class="ml-auto flex items-center gap-2">

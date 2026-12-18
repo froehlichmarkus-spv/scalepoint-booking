@@ -70,7 +70,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Shared.UIComponentsTest 
       {calendar_html, _doc} = render_actions(target: "#t", class: "border-turquoise-200/30")
 
       assert default_html =~
-               ~s(class="flex justify-between items-center pt-4 border-t border-tymeslot-100")
+               ~s(class="flex justify-between items-center pt-4 border-t border-bookdesk-100")
 
       assert calendar_html =~
                ~s(class="flex justify-between items-center pt-4 border-t border-turquoise-200/30")

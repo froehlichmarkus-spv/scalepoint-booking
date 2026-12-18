@@ -63,13 +63,13 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.NextcloudTalkConfi
 
       <div
         :if={@nextcloud_calendars != []}
-        class="p-4 space-y-3 rounded-token-xl border-2 border-tymeslot-100"
+        class="p-4 space-y-3 rounded-token-xl border-2 border-bookdesk-100"
       >
         <div>
-          <p id="nextcloud_talk_copy_heading" class="text-token-sm font-bold text-tymeslot-900">
+          <p id="nextcloud_talk_copy_heading" class="text-token-sm font-bold text-bookdesk-900">
             {dgettext("dashboard_video", "Use your Nextcloud calendar connection")}
           </p>
-          <p id="nextcloud_talk_copy_help" class="mt-1 text-token-xs text-tymeslot-500">
+          <p id="nextcloud_talk_copy_help" class="mt-1 text-token-xs text-bookdesk-500">
             {dgettext(
               "dashboard_video",
               "Fills in the server and login name, and uses the same app password unless you enter a different one."
@@ -125,7 +125,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.NextcloudTalkConfi
           />
         </div>
 
-        <p class="text-token-xs text-tymeslot-500 leading-relaxed">
+        <p class="text-token-xs text-bookdesk-500 leading-relaxed">
           {dgettext(
             "dashboard_video",
             "Each booking gets its own public Talk conversation, and guests join from its link without a Nextcloud account. To skip the lobby and moderate, sign in to Nextcloud in your browser as this login name first, with your usual password and any second factor; the app password works only for Tymeslot. Anyone else, other Nextcloud users included, waits in the lobby until the meeting starts. A conversation is deleted when its booking is cancelled, and about a week after the meeting ends."
@@ -207,7 +207,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.NextcloudTalkConfi
       required={not @stored_credentials}
       errors={FormValidationHelpers.field_errors(@form_errors, :client_id)}
     >
-      <p id={"#{@id_prefix}_client_id_help"} class="mt-2 text-token-xs text-tymeslot-500">
+      <p id={"#{@id_prefix}_client_id_help"} class="mt-2 text-token-xs text-bookdesk-500">
         {dgettext("dashboard_video", "The name you sign in to Nextcloud with.")}
       </p>
     </SharedForm.credential_input>
@@ -223,7 +223,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.NextcloudTalkConfi
       required={not (@stored_credentials or @copying)}
       errors={FormValidationHelpers.field_errors(@form_errors, :client_secret)}
     >
-      <p id={"#{@id_prefix}_client_secret_help"} class="mt-2 text-token-xs text-tymeslot-500">
+      <p id={"#{@id_prefix}_client_secret_help"} class="mt-2 text-token-xs text-bookdesk-500">
         {app_password_help(@stored_credentials, @copying)}
       </p>
     </SharedForm.credential_input>

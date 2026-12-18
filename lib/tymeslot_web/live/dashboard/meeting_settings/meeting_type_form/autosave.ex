@@ -219,7 +219,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.Autosave do
       <%= case @status do %>
         <% :saved -> %>
           <.icon name="hero-check-circle-mini" class="w-4 h-4 text-green-500" />
-          <span class="text-tymeslot-500">{dgettext("dashboard_meeting_form", "All changes saved")}</span>
+          <span class="text-bookdesk-500">{dgettext("dashboard_meeting_form", "All changes saved")}</span>
         <% :error -> %>
           <.icon name="hero-exclamation-triangle-mini" class="w-4 h-4 text-red-500" />
           <span class="text-red-500">{dgettext("dashboard_meeting_form", "Couldn't save changes")}</span>
@@ -229,8 +229,8 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.Autosave do
             {dgettext("dashboard_meeting_form", "Too many changes - saving shortly…")}
           </span>
         <% :incomplete -> %>
-          <.icon name="hero-information-circle-mini" class="w-4 h-4 text-tymeslot-400" />
-          <span class="text-tymeslot-500">{dgettext(
+          <.icon name="hero-information-circle-mini" class="w-4 h-4 text-bookdesk-400" />
+          <span class="text-bookdesk-500">{dgettext(
             "dashboard_meeting_form",
             "Complete the form to save"
           )}</span>

@@ -146,7 +146,7 @@ export const ShareLink = {
 const NARROW_QUERY = "(max-width: 1023.98px)"
 
 /** What the framed stage preview posts once its LiveView has painted. */
-export const STAGE_READY_MESSAGE = "tymeslot-stage-ready"
+export const STAGE_READY_MESSAGE = "bookdesk-stage-ready"
 
 /** How long after `load` a page that never reports ready is shown anyway. */
 export const SETTLE_MS = 2500
@@ -166,7 +166,11 @@ export const StageIframe = {
     this.onMessage = (event) => {
       if (event.source !== this.el.contentWindow) return
       if (event.origin !== window.location.origin) return
-      if (!event.data || event.data.type !== STAGE_READY_MESSAGE) return
+      if (
+        !event.data ||
+        (event.data.type !== STAGE_READY_MESSAGE && event.data.type !== "tymeslot-stage-ready")
+      )
+        return
       this.markLoaded()
     }
     window.addEventListener("message", this.onMessage)

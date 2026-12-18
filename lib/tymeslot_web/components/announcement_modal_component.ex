@@ -70,12 +70,12 @@ defmodule TymeslotWeb.Components.AnnouncementModalComponent do
             <img src={@current.image_path} alt="" class="w-full h-auto rounded-token-lg" />
           </div>
 
-          <p class="text-token-base text-tymeslot-700 leading-relaxed">{@current.body}</p>
+          <p class="text-token-base text-bookdesk-700 leading-relaxed">{@current.body}</p>
 
           <ul :if={@current.bullets != []} class="mt-3 space-y-2">
             <li
               :for={item <- @current.bullets}
-              class="flex items-start gap-2 text-token-base text-tymeslot-700 leading-relaxed"
+              class="flex items-start gap-2 text-token-base text-bookdesk-700 leading-relaxed"
             >
               <.icon name="hero-check-circle-mini" class="mt-0.5 h-5 w-5 shrink-0 text-turquoise-600" />
               <span>{item}</span>
@@ -87,7 +87,7 @@ defmodule TymeslotWeb.Components.AnnouncementModalComponent do
           <div class="flex items-center justify-between gap-3 w-full">
             <button
               type="button"
-              class="text-token-sm text-tymeslot-500 hover:text-tymeslot-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              class="text-token-sm text-bookdesk-500 hover:text-bookdesk-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               disabled={@current_index == 0}
               phx-click="back"
               phx-target={@myself}
@@ -97,7 +97,7 @@ defmodule TymeslotWeb.Components.AnnouncementModalComponent do
 
             <span
               :if={@total > 1}
-              class="text-token-xs text-tymeslot-400"
+              class="text-token-xs text-bookdesk-400"
               data-test="step-indicator"
             >
               {dgettext("onboarding", "%{current} / %{total}",

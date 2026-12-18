@@ -222,7 +222,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CaldavReconnect
       class="space-y-5"
       novalidate
     >
-      <p class="text-sm text-tymeslot-500">
+      <p class="text-sm text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_providers",
           "Confirm or update the server URL and credentials for this integration. You'll be able to review and adjust the synced calendars on the next step."
@@ -321,7 +321,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CaldavReconnect
       phx-target={@target}
       class="space-y-5"
     >
-      <p class="text-sm text-tymeslot-500">
+      <p class="text-sm text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_providers",
           "Select the calendars you want to sync for availability checks. Calendars you previously synced are already ticked - untick to stop syncing them, or tick new calendars to add them."
@@ -341,7 +341,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CaldavReconnect
         <h4 class="label">{dgettext("dashboard_calendar_providers", "Select calendars to sync:")}</h4>
         <div class="brand-card">
           <%= if @payload.calendars == [] do %>
-            <p class="text-sm text-tymeslot-500">
+            <p class="text-sm text-bookdesk-500">
               {dgettext(
                 "dashboard_calendar_providers",
                 "No calendars were discovered. Double-check your credentials or try again."
@@ -367,9 +367,9 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Calendar.CaldavReconnect
                   for={"reconnect-calendar-#{String.replace(path, "/", "-")}"}
                   class="flex-1 cursor-pointer"
                 >
-                  <div class="font-semibold text-tymeslot-800">{name}</div>
-                  <div class="text-sm text-tymeslot-600">{path}</div>
-                  <div :if={booking?} class="text-token-xs text-tymeslot-500">
+                  <div class="font-semibold text-bookdesk-800">{name}</div>
+                  <div class="text-sm text-bookdesk-600">{path}</div>
+                  <div :if={booking?} class="text-token-xs text-bookdesk-500">
                     {dgettext(
                       "dashboard_calendar_providers",
                       "Your booking calendar always blocks your availability."

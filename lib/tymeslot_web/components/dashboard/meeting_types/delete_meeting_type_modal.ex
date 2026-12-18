@@ -69,7 +69,7 @@ defmodule TymeslotWeb.Components.Dashboard.MeetingTypes.DeleteMeetingTypeModal d
             )}
           </span>
         </p>
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext(
             "dashboard_meeting_types",
             "This action cannot be undone and will permanently remove this meeting type from your account."

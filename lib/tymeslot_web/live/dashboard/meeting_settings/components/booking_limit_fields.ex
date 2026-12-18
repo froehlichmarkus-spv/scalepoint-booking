@@ -49,7 +49,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingLimitFields do
     ~H"""
     <div role="group" aria-labelledby={@labelledby} class="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <div :for={{field, value, label} <- @fields} class="space-y-1">
-        <label for={"#{@id}-#{field}"} class="block text-token-sm font-medium text-tymeslot-700">
+        <label for={"#{@id}-#{field}"} class="block text-token-sm font-medium text-bookdesk-700">
           {label}
         </label>
         <.input
@@ -67,7 +67,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Components.BookingLimitFields do
         <p
           :if={field == :max_bookings_per_week}
           id={"#{@id}-week-start"}
-          class="text-token-xs text-tymeslot-500"
+          class="text-token-xs text-bookdesk-500"
         >
           {week_start_hint(@week_start)}
         </p>

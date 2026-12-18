@@ -25,7 +25,7 @@ defmodule TymeslotWeb.AdminLive.Components.ConfirmDeleteUserModal do
     >
       <:header>{dgettext("dashboard_admin_users", "Delete user")}</:header>
 
-      <p class="text-base text-tymeslot-700 font-medium leading-relaxed">
+      <p class="text-base text-bookdesk-700 font-medium leading-relaxed">
         {dgettext("dashboard_admin_users", "Delete %{email} and all their data now?",
           email: @user.email
         )}

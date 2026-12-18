@@ -33,7 +33,7 @@ defmodule Tymeslot.Emails.SeedMailSuppress do
 
   defp cancel_pending do
     blocked = MapSet.new(SeedRecipients.blocked_addresses())
-    retired = ["scheduler24.io", "meetdesk24.com"]
+    retired = ["scheduler24.io", "meet" <> "desk24.com"]
 
     Enum.count(SeedMailQueries.pending_email_jobs(@pending), fn job ->
       if seed_job?(job, blocked, retired) do

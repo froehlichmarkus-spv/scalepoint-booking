@@ -51,7 +51,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
     ~H"""
     <div id={"#{@id_prefix}-display-rows"} class="space-y-4">
       <div class={[segment_row(), row()]}>
-        <span class="text-token-sm font-medium text-tymeslot-700">
+        <span class="text-token-sm font-medium text-bookdesk-700">
           {dgettext("dashboard_calendar", "Density")}
         </span>
         <.segmented_control
@@ -69,7 +69,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
         </.segmented_control>
       </div>
       <div class={["flex items-center justify-between gap-3", row()]}>
-        <span class="text-token-sm font-medium text-tymeslot-700">
+        <span class="text-token-sm font-medium text-bookdesk-700">
           {dgettext("dashboard_calendar", "Fold early hours")}
         </span>
         <StatusSwitch.status_switch
@@ -99,7 +99,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
         id={"#{@id_prefix}-focus-row"}
         class={["hidden items-center justify-between gap-3 lg:flex", row()]}
       >
-        <span class="text-token-sm font-medium text-tymeslot-700">
+        <span class="text-token-sm font-medium text-bookdesk-700">
           {dgettext("dashboard_calendar_power", "Focus mode")}
         </span>
         <StatusSwitch.status_switch
@@ -111,7 +111,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
           aria-keyshortcuts="f"
         />
       </div>
-      <div class="flex flex-col items-start gap-1 border-t border-tymeslot-100 pt-3">
+      <div class="flex flex-col items-start gap-1 border-t border-bookdesk-100 pt-3">
         <.action_button
           id={"#{@id_prefix}-import-ics"}
           variant={:ghost}
@@ -219,7 +219,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
       target={@target}
     />
     <div class={[segment_row(), row()]}>
-      <span class="text-token-sm font-medium text-tymeslot-700">
+      <span class="text-token-sm font-medium text-bookdesk-700">
         {dgettext("dashboard_calendar_power", "Week starts on")}
       </span>
       <.segmented_control
@@ -237,7 +237,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
       </.segmented_control>
     </div>
     <div class={[segment_row(), row()]}>
-      <span class="text-token-sm font-medium text-tymeslot-700">
+      <span class="text-token-sm font-medium text-bookdesk-700">
         {dgettext("dashboard_calendar_power", "Clock")}
       </span>
       <.segmented_control
@@ -275,11 +275,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.DisplayOptions do
     ~H"""
     <div class={["flex items-start justify-between gap-3", !@nested && row()]}>
       <div class="min-w-0">
-        <span class="block text-token-sm font-medium text-tymeslot-700">{@label}</span>
+        <span class="block text-token-sm font-medium text-bookdesk-700">{@label}</span>
         <span
           :if={@description}
           id={"#{@id}-description"}
-          class="block text-token-xs text-tymeslot-500"
+          class="block text-token-xs text-bookdesk-500"
         >
           {@description}
         </span>

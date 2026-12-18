@@ -134,7 +134,7 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
       label={dgettext("dashboard_calendar_repeat", "Repeat")}
     >
       <div :if={@custom} id={@custom_id} class="space-y-2">
-        <p class="text-token-sm text-tymeslot-600 leading-snug">{@summary}</p>
+        <p class="text-token-sm text-bookdesk-600 leading-snug">{@summary}</p>
         <.action_button
           variant={:secondary}
           size={:sm}
@@ -165,7 +165,7 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
 
         <div :if={@freq != nil} class="space-y-2 pl-0.5">
           <div class="flex items-center gap-2">
-            <label class="text-token-xs text-tymeslot-600">{dgettext(
+            <label class="text-token-xs text-bookdesk-600">{dgettext(
               "dashboard_calendar_repeat",
               "Every"
             )}</label>
@@ -178,9 +178,9 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
               max={Pattern.max_number()}
               value={@interval}
               phx-debounce="blur"
-              class="w-16 rounded-token-md border-tymeslot-300 text-token-xs text-tymeslot-700 focus:border-turquoise-500 focus:ring-turquoise-500 py-1"
+              class="w-16 rounded-token-md border-bookdesk-300 text-token-xs text-bookdesk-700 focus:border-turquoise-500 focus:ring-turquoise-500 py-1"
             />
-            <span class="text-token-xs text-tymeslot-600">{interval_unit(@freq, @interval)}</span>
+            <span class="text-token-xs text-bookdesk-600">{interval_unit(@freq, @interval)}</span>
           </div>
 
           <div :if={@freq == :weekly} class="flex flex-wrap gap-1">
@@ -202,7 +202,7 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
                     "border-turquoise-400 bg-turquoise-50 text-turquoise-800 font-semibold cursor-pointer"
 
                   true ->
-                    "border-tymeslot-200 text-tymeslot-600 hover:border-tymeslot-300 hover:bg-tymeslot-50 cursor-pointer"
+                    "border-bookdesk-200 text-bookdesk-600 hover:border-bookdesk-300 hover:bg-bookdesk-50 cursor-pointer"
                 end
               ]}
             >
@@ -230,7 +230,7 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
             />
           </div>
 
-          <p :if={@freq in [:weekly, :monthly, :yearly]} class="text-token-xs text-tymeslot-400">
+          <p :if={@freq in [:weekly, :monthly, :yearly]} class="text-token-xs text-bookdesk-400">
             {dgettext(
               "dashboard_calendar_repeat",
               "To repeat on another day, move the event to that day."
@@ -262,9 +262,9 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
                 max={Pattern.max_number()}
                 value={@count}
                 phx-debounce="blur"
-                class="w-16 rounded-token-md border-tymeslot-300 text-token-xs text-tymeslot-700 focus:border-turquoise-500 focus:ring-turquoise-500 py-1"
+                class="w-16 rounded-token-md border-bookdesk-300 text-token-xs text-bookdesk-700 focus:border-turquoise-500 focus:ring-turquoise-500 py-1"
               />
-              <span class="text-token-xs text-tymeslot-600">{dngettext(
+              <span class="text-token-xs text-bookdesk-600">{dngettext(
                 "dashboard_calendar_repeat",
                 "occurrence",
                 "occurrences",
@@ -284,7 +284,7 @@ defmodule TymeslotWeb.Components.Calendar.RecurrenceEditor do
         </div>
       </.dynamic_tag>
 
-      <p :if={@summary != nil and not @custom} class="text-token-xs text-tymeslot-400 mt-1.5">
+      <p :if={@summary != nil and not @custom} class="text-token-xs text-bookdesk-400 mt-1.5">
         {@summary}
       </p>
 

@@ -385,7 +385,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.QuestionEditorCo
         {dgettext("dashboard_meeting_questions", "Options")}
         <span class="text-red-500 ml-0.5">*</span>
       </label>
-      <p class="text-token-xs text-tymeslot-500 font-medium normal-case tracking-normal -mt-1 mb-3">
+      <p class="text-token-xs text-bookdesk-500 font-medium normal-case tracking-normal -mt-1 mb-3">
         {dgettext(
           "dashboard_meeting_questions",
           "Each entry becomes a selectable choice for the booker."

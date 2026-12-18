@@ -43,7 +43,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.ZoneLink do
         patch={~p"/dashboard/settings"}
         aria-label={@label}
         class={[
-          "flex min-h-11 items-center rounded-token-md hover:bg-tymeslot-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 md:min-h-8",
+          "flex min-h-11 items-center rounded-token-md hover:bg-bookdesk-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 md:min-h-8",
           @class
         ]}
       >

@@ -437,3 +437,8 @@ msgstr "One special character"
 #, elixir-autogen, elixir-format
 msgid "One uppercase letter"
 msgstr "One uppercase letter"
+
+#: lib/tymeslot_web/components/locale_switch.ex
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Jazyk"

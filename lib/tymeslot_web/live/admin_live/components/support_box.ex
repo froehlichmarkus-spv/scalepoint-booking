@@ -142,8 +142,8 @@ defmodule TymeslotWeb.AdminLive.Components.SupportBox do
     <li id={@id} class="flex flex-col items-start gap-3">
       <.icon name={@icon} class="w-6 h-6 text-turquoise-600" />
       <div class="flex-1">
-        <h3 class="text-token-base font-black text-tymeslot-900 tracking-tight">{@title}</h3>
-        <p class="mt-1 text-token-sm text-tymeslot-600 font-medium leading-relaxed">{@body}</p>
+        <h3 class="text-token-base font-black text-bookdesk-900 tracking-tight">{@title}</h3>
+        <p class="mt-1 text-token-sm text-bookdesk-600 font-medium leading-relaxed">{@body}</p>
       </div>
       {render_slot(@inner_block)}
     </li>

@@ -22,9 +22,12 @@ defmodule TymeslotWeb.Plugs.LocalePlugCandidatesTest do
       |> LocalePlug.call([])
 
     assert conn.assigns.locale_choice == "fr"
-    assert conn.assigns.browser_locales == ["de", "fr"]
+    # The first tag is not German, so the interface language is English.
+    # The explicit ?locale=fr choice still wins for this request.
+    assert conn.assigns.browser_locales == ["en"]
+    assert conn.assigns.locale == "fr"
 
-    assert %{"locale_choice" => "fr", "browser_locales" => ["de", "fr"]} =
+    assert %{"locale_choice" => "fr", "browser_locales" => ["en"]} =
              LocalePlug.live_session_data(conn)
   end
 

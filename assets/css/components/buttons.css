@@ -74,7 +74,7 @@
 
   .action-button--secondary,
   .btn-secondary {
-    @apply bg-white border-2 border-tymeslot-200 text-tymeslot-700 shadow-sm;
+    @apply bg-white border-2 border-bookdesk-200 text-bookdesk-700 shadow-sm;
   }
 
   @media (hover: hover) {
@@ -112,7 +112,7 @@
   }
 
   .action-button--outline {
-    @apply bg-transparent border-2 border-tymeslot-200 text-tymeslot-600;
+    @apply bg-transparent border-2 border-bookdesk-200 text-bookdesk-600;
   }
 
   @media (hover: hover) {
@@ -122,12 +122,12 @@
   }
 
   .action-button--ghost {
-    @apply bg-transparent text-tymeslot-600;
+    @apply bg-transparent text-bookdesk-600;
   }
 
   @media (hover: hover) {
     .action-button--ghost:hover:not(:disabled, [aria-disabled="true"]) {
-      @apply bg-tymeslot-100 text-turquoise-700;
+      @apply bg-bookdesk-100 text-turquoise-700;
     }
   }
 
@@ -214,19 +214,19 @@
   }
 
   .icon-button--neutral {
-    @apply bg-white text-tymeslot-700 border-tymeslot-100 shadow-sm shadow-tymeslot-500/5;
+    @apply bg-white text-bookdesk-700 border-bookdesk-100 shadow-sm shadow-bookdesk-500/5;
   }
 
   @media (hover: hover) {
     .icon-button--neutral:hover:not(:disabled, [aria-disabled="true"]) {
-      @apply bg-tymeslot-100;
+      @apply bg-bookdesk-100;
     }
   }
 
   /* Same box as --neutral, so an edit and a delete control side by side
      read as a pair; only the hover says which one destroys. */
   .icon-button--danger {
-    @apply bg-white text-tymeslot-500 border-tymeslot-100 shadow-sm shadow-tymeslot-500/5;
+    @apply bg-white text-bookdesk-500 border-bookdesk-100 shadow-sm shadow-bookdesk-500/5;
   }
 
   @media (hover: hover) {

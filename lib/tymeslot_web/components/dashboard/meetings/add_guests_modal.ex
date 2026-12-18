@@ -47,7 +47,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.AddGuestsModal do
       </:header>
 
       <div :if={@meeting} class="space-y-5">
-        <p class="text-tymeslot-600 font-medium text-lg leading-relaxed">
+        <p class="text-bookdesk-600 font-medium text-lg leading-relaxed">
           {dgettext(
             "dashboard_bookings",
             "Everyone you add receives the invitation with the calendar file, and can accept or decline. The guests already invited hear nothing."
@@ -55,7 +55,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.AddGuestsModal do
         </p>
 
         <div>
-          <p class="text-token-sm font-black uppercase tracking-wide text-tymeslot-400 mb-2">
+          <p class="text-token-sm font-black uppercase tracking-wide text-bookdesk-400 mb-2">
             {dgettext("dashboard_bookings", "Email addresses")}
           </p>
 
@@ -102,7 +102,7 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.AddGuestsModal do
                 refusal explaining that is still seen. --%>
           <p :if={@error} class="form-error" role="alert">{@error}</p>
 
-          <p class="text-tymeslot-500 font-medium mt-2">
+          <p class="text-bookdesk-500 font-medium mt-2">
             {dngettext(
               "dashboard_bookings",
               "Room for one more guest.",
@@ -113,13 +113,13 @@ defmodule TymeslotWeb.Components.Dashboard.Meetings.AddGuestsModal do
         </div>
 
         <div :if={@existing != []} class="space-y-2">
-          <p class="text-token-sm font-black uppercase tracking-wide text-tymeslot-400">
+          <p class="text-token-sm font-black uppercase tracking-wide text-bookdesk-400">
             {dgettext("dashboard_bookings", "Already invited")}
           </p>
           <ul class="space-y-1">
             <li
               :for={guest <- @existing}
-              class="flex items-center justify-between gap-3 text-tymeslot-600 font-medium"
+              class="flex items-center justify-between gap-3 text-bookdesk-600 font-medium"
             >
               <span class="truncate">{guest.email}</span>
               <GuestStatusPill.guest_status_pill status={guest.status} />

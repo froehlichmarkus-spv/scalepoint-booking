@@ -87,13 +87,13 @@ defmodule TymeslotWeb.Components.CoreComponents.SettingRow do
             {@rest}
           />
           <span class="block min-w-0 space-y-1">
-            <span id={"#{@id}-label"} class="block text-token-sm font-medium text-tymeslot-800">
+            <span id={"#{@id}-label"} class="block text-token-sm font-medium text-bookdesk-800">
               {@label}
             </span>
             <span
               :if={@description}
               id={"#{@id}-description"}
-              class="block text-token-sm text-tymeslot-600"
+              class="block text-token-sm text-bookdesk-600"
             >
               {@description}
             </span>
@@ -113,11 +113,11 @@ defmodule TymeslotWeb.Components.CoreComponents.SettingRow do
           <label
             for={@id}
             id={"#{@id}-label"}
-            class="block cursor-pointer text-token-sm font-medium text-tymeslot-800"
+            class="block cursor-pointer text-token-sm font-medium text-bookdesk-800"
           >
             {@label}
           </label>
-          <p :if={@description} id={"#{@id}-description"} class="text-token-sm text-tymeslot-600">
+          <p :if={@description} id={"#{@id}-description"} class="text-token-sm text-bookdesk-600">
             {@description}
           </p>
           <.reason :if={@reason?} id={@id}>{render_slot(@disabled_reason)}</.reason>
@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Components.CoreComponents.SettingRow do
     ~H"""
     <p
       id={"#{@id}-reason"}
-      class={["flex items-start gap-1.5 text-token-sm font-medium text-tymeslot-700", @class]}
+      class={["flex items-start gap-1.5 text-token-sm font-medium text-bookdesk-700", @class]}
     >
       <Icons.icon name="hero-information-circle" class="mt-0.5 h-4 w-4 shrink-0 text-turquoise-600" />
       <span>{render_slot(@inner_block)}</span>

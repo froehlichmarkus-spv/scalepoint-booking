@@ -54,10 +54,17 @@ defmodule TymeslotWeb.Plugs.LocalePlugSurfaceTest do
   end
 
   describe "the fallback never outranks a detected locale" do
-    test "a supported Accept-Language wins over the admin fallback" do
-      conn = resolve([surface: :admin], [{"accept-language", "fr"}])
+    test "a German Accept-Language wins over the admin fallback" do
+      conn = resolve([surface: :admin], [{"accept-language", "de-AT,en;q=0.8"}])
 
-      assert conn.assigns.locale == "fr"
+      assert conn.assigns.locale == "de"
+    end
+
+    test "any non-German Accept-Language is English, ahead of the admin fallback" do
+      conn = resolve([surface: :admin], [{"accept-language", "fr-FR,fr;q=0.9"}])
+
+      assert conn.assigns.locale == "en"
+      assert conn.assigns.browser_locales == ["en"]
     end
 
     test "a supported Accept-Language wins over the booking fallback" do
@@ -77,10 +84,10 @@ defmodule TymeslotWeb.Plugs.LocalePlugSurfaceTest do
       assert conn.assigns.locale == "it"
     end
 
-    test "an Accept-Language naming nothing supported reaches the surface fallback" do
+    test "an Accept-Language with no German tag is English, not the surface fallback" do
       conn = resolve([surface: :admin], [{"accept-language", "ja,nl;q=0.8"}])
 
-      assert conn.assigns.locale == "de"
+      assert conn.assigns.locale == "en"
     end
   end
 

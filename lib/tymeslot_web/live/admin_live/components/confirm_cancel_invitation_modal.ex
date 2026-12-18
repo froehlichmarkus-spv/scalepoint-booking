@@ -25,10 +25,10 @@ defmodule TymeslotWeb.AdminLive.Components.ConfirmCancelInvitationModal do
     >
       <:header>{dgettext("dashboard_admin_users", "Cancel invitation")}</:header>
 
-      <p class="text-base text-tymeslot-700 font-medium leading-relaxed">
+      <p class="text-base text-bookdesk-700 font-medium leading-relaxed">
         {dgettext("dashboard_admin_users", "Cancel the invitation to %{email}?", email: @user.email)}
       </p>
-      <p class="mt-3 text-sm text-tymeslot-600">
+      <p class="mt-3 text-sm text-bookdesk-600">
         {dgettext(
           "dashboard_admin_users",
           "The invitation link stops working and the invited account is removed. You can invite this address again later."

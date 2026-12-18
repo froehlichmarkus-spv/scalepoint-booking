@@ -23,13 +23,13 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.DeviceBreakdown do
 
     ~H"""
     <.card>
-      <div class="mb-4 text-token-sm font-black uppercase tracking-widest text-tymeslot-400">
+      <div class="mb-4 text-token-sm font-black uppercase tracking-widest text-bookdesk-400">
         {dgettext("dashboard_analytics", "Devices")}
       </div>
       <div :if={@loading?} class="space-y-3" aria-hidden="true">
         <div
           :for={i <- 1..3}
-          class="h-7 w-full animate-pulse rounded-token-md bg-tymeslot-100"
+          class="h-7 w-full animate-pulse rounded-token-md bg-bookdesk-100"
           id={"device-skeleton-#{i}"}
         >
         </div>
@@ -44,12 +44,12 @@ defmodule TymeslotWeb.Dashboard.AnalyticsLive.DeviceBreakdown do
       <div :if={!@loading? and @rows != []} class="space-y-3">
         <div :for={row <- @rows}>
           <div class="mb-1 flex items-center justify-between text-token-sm">
-            <span class="font-semibold text-tymeslot-900">{row.label}</span>
-            <span class="tabular-nums text-tymeslot-500">
+            <span class="font-semibold text-bookdesk-900">{row.label}</span>
+            <span class="tabular-nums text-bookdesk-500">
               {row.visits} ({row.percent}%)
             </span>
           </div>
-          <div class="h-2 w-full overflow-hidden rounded-token-full bg-tymeslot-100">
+          <div class="h-2 w-full overflow-hidden rounded-token-full bg-bookdesk-100">
             <div class="h-full rounded-token-full bg-turquoise-500" style={"width: #{row.percent}%"}>
             </div>
           </div>

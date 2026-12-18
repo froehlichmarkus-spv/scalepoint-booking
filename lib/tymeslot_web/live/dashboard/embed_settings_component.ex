@@ -86,7 +86,7 @@ defmodule TymeslotWeb.Live.Dashboard.EmbedSettingsComponent do
     ~H"""
     <div>
       <.dashboard_page icon="hero-code-bracket" title={dgettext("dashboard_common", "Embed & Share")}>
-        <p class="text-tymeslot-600 mb-6">
+        <p class="text-bookdesk-600 mb-6">
           {dgettext(
             "dashboard_embed",
             "Add your booking page to any website. Choose the option that works best for you."

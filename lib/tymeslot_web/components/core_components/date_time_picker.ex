@@ -133,7 +133,7 @@ defmodule TymeslotWeb.Components.CoreComponents.DateTimePicker do
 
       <p
         :if={@description != []}
-        class="text-token-xs text-tymeslot-500 font-medium normal-case tracking-normal -mt-1 mb-2"
+        class="text-token-xs text-bookdesk-500 font-medium normal-case tracking-normal -mt-1 mb-2"
       >
         {render_slot(@description)}
       </p>

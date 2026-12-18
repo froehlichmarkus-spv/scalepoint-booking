@@ -46,7 +46,7 @@ defmodule TymeslotWeb.Dashboard.AgendaDetailModal do
         <div :if={@entry.target}>
           <p
             id="agenda-colour-picker-label"
-            class="text-token-xs font-black uppercase tracking-widest text-tymeslot-400 mb-2"
+            class="text-token-xs font-black uppercase tracking-widest text-bookdesk-400 mb-2"
           >
             {dgettext("dashboard_home", "Colour")}
           </p>
@@ -82,7 +82,7 @@ defmodule TymeslotWeb.Dashboard.AgendaDetailModal do
               class={[
                 "inline-flex items-center h-7 px-3 rounded-token-full border text-token-xs font-bold transition",
                 @entry.colour == nil && "border-turquoise-400 text-turquoise-700 bg-turquoise-50",
-                @entry.colour != nil && "border-tymeslot-200 text-tymeslot-500 hover:bg-tymeslot-50"
+                @entry.colour != nil && "border-bookdesk-200 text-bookdesk-500 hover:bg-bookdesk-50"
               ]}
             >
               {dgettext("dashboard_home", "Default")}

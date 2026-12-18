@@ -214,7 +214,7 @@ window.addEventListener("phx:copy-to-clipboard", (e) => {
   }
 });
 
-window.addEventListener("tymeslot:clip-copy", (e) => {
+window.addEventListener("bookdesk:clip-copy", (e) => {
   const message = e.detail.message || "Copied to clipboard!";
   const kind = e.detail.kind || "info";
 
@@ -290,11 +290,11 @@ document.addEventListener("submit", (e) => {
 // OAuth disconnect suppression
 document.addEventListener("click", (e) => {
   const link = e.target && e.target.closest
-    ? e.target.closest("a[data-tymeslot-suppress-lv-disconnect]")
+    ? e.target.closest("a[data-bookdesk-suppress-lv-disconnect]")
     : null;
 
   if (!link) return;
-  window.__tymeslot_suppress_lv_disconnect_until = Date.now() + 2500;
+  window.__bookdesk_suppress_lv_disconnect_until = Date.now() + 2500;
 }, true);
 
 // Vendor-neutral analytics: facade (buffers until a provider arrives, and is a

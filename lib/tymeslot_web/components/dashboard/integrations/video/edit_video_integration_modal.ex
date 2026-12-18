@@ -315,7 +315,7 @@ defmodule TymeslotWeb.Components.Dashboard.Integrations.Video.EditVideoIntegrati
               <% end %>
             <% end %>
 
-            <div class="flex justify-end gap-3 pt-4 border-t border-tymeslot-100">
+            <div class="flex justify-end gap-3 pt-4 border-t border-bookdesk-100">
               <.action_button variant={:secondary} phx-click={JS.push("hide", target: @myself)}>
                 {dgettext("dashboard_video", "Cancel")}
               </.action_button>

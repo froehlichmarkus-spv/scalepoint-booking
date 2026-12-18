@@ -35,7 +35,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.RadiusPanel do
             "flex flex-col items-center gap-3 p-5 rounded-token-2xl border-2 transition-all duration-300",
             if(@choice == radius,
               do: "bg-turquoise-50 border-turquoise-400 shadow-xl shadow-turquoise-500/10",
-              else: "bg-white border-tymeslot-50 hover:border-turquoise-200 hover:shadow-lg"
+              else: "bg-white border-bookdesk-50 hover:border-turquoise-200 hover:shadow-lg"
             )
           ]}
           phx-click="theme:set_option"
@@ -48,13 +48,13 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.RadiusPanel do
           <span
             class={[
               "block w-12 h-8 border-2",
-              if(@choice == radius, do: "border-turquoise-500", else: "border-tymeslot-300")
+              if(@choice == radius, do: "border-turquoise-500", else: "border-bookdesk-300")
             ]}
             style={"border-radius: #{Radius.lengths(radius).control}"}
           ></span>
           <span class={[
             "text-token-sm font-black uppercase tracking-widest",
-            if(@choice == radius, do: "text-turquoise-700", else: "text-tymeslot-500")
+            if(@choice == radius, do: "text-turquoise-700", else: "text-bookdesk-500")
           ]}>
             {label(radius)}
           </span>

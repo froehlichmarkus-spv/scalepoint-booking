@@ -97,7 +97,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
 
       <div :if={!@editing_details?} class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h2 class="text-token-lg font-semibold text-tymeslot-900 break-words">
+          <h2 class="text-token-lg font-semibold text-bookdesk-900 break-words">
             {@poll.title}
           </h2>
           <%!-- The zone qualifies every time in the panel, so it reads as a
@@ -122,7 +122,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
                 only place in the dashboard the text appears at all. --%>
           <p
             :if={@poll.description not in [nil, ""]}
-            class="mt-2 text-token-sm text-tymeslot-600 whitespace-pre-line"
+            class="mt-2 text-token-sm text-bookdesk-600 whitespace-pre-line"
             data-testid="poll-description"
           >
             {@poll.description}
@@ -161,23 +161,23 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
 
       <p
         :if={@open? && @poll.deadline_at}
-        class="flex items-center gap-1.5 text-token-sm text-tymeslot-600"
+        class="flex items-center gap-1.5 text-token-sm text-bookdesk-600"
         data-testid="poll-deadline"
       >
-        <Icons.icon name="hero-clock-mini" class="w-4 h-4 text-tymeslot-400 shrink-0" />
+        <Icons.icon name="hero-clock-mini" class="w-4 h-4 text-bookdesk-400 shrink-0" />
         {deadline_line(@poll, @voting_open?)}
       </p>
 
       <p
         :if={@slot_health_loading}
-        class="flex items-center gap-2 text-token-xs text-tymeslot-500"
+        class="flex items-center gap-2 text-token-xs text-bookdesk-500"
         data-testid="poll-slot-health-checking"
       >
         <Icons.icon name="hero-arrow-path" class="w-3.5 h-3.5 animate-spin" />
         {dgettext("dashboard_polls", "Checking your calendar for conflicts…")}
       </p>
 
-      <p class="text-token-sm text-tymeslot-600" data-testid="poll-respondent-count">
+      <p class="text-token-sm text-bookdesk-600" data-testid="poll-respondent-count">
         {dngettext(
           "dashboard_polls",
           "%{count} guest has voted so far.",
@@ -194,7 +194,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
             voted is not listed. --%>
       <p
         :if={@open? && @unconfirmed_count > 0}
-        class="text-token-xs text-tymeslot-500"
+        class="text-token-xs text-bookdesk-500"
         data-testid="poll-unconfirmed-count"
       >
         {dngettext(
@@ -237,7 +237,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
 
       <%!-- A poll that is over can be deleted to tidy the list; an open one is
             cancelled first, so nothing people still vote on disappears. --%>
-      <div :if={!@open?} class="flex justify-end pt-2 border-t border-tymeslot-100">
+      <div :if={!@open?} class="flex justify-end pt-2 border-t border-bookdesk-100">
         <Buttons.action_button
           variant={:danger_soft}
           size={:sm}
@@ -250,7 +250,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
         </Buttons.action_button>
       </div>
 
-      <div :if={@open?} class="flex justify-end pt-2 border-t border-tymeslot-100">
+      <div :if={@open?} class="flex justify-end pt-2 border-t border-bookdesk-100">
         <Buttons.action_button
           variant={:danger_soft}
           size={:sm}
@@ -288,8 +288,8 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
 
   defp state_banner(%{poll: %{status: :cancelled}} = assigns) do
     ~H"""
-    <div class="rounded-token-lg bg-tymeslot-100 border border-tymeslot-200 px-4 py-3 text-token-sm text-tymeslot-600 flex items-center gap-2">
-      <Icons.icon name="hero-x-circle-solid" class="w-5 h-5 text-tymeslot-400 shrink-0" />
+    <div class="rounded-token-lg bg-bookdesk-100 border border-bookdesk-200 px-4 py-3 text-token-sm text-bookdesk-600 flex items-center gap-2">
+      <Icons.icon name="hero-x-circle-solid" class="w-5 h-5 text-bookdesk-400 shrink-0" />
       <span>{dgettext("dashboard_polls", "This poll was cancelled. Voting is closed.")}</span>
     </div>
     """
@@ -361,12 +361,12 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
       class={[
         "rounded-token-lg border p-4 space-y-3",
         @winner? && "border-blue-200 bg-blue-50",
-        !@winner? && "border-tymeslot-100 bg-white"
+        !@winner? && "border-bookdesk-100 bg-white"
       ]}
     >
       <div class="flex items-start justify-between gap-3 flex-wrap">
         <div class="flex items-center gap-2 flex-wrap min-w-0">
-          <span class="font-medium text-tymeslot-800">
+          <span class="font-medium text-bookdesk-800">
             {format_slot(@slot, @timezone, @time_format)}
           </span>
           <Feedback.pill
@@ -434,7 +434,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
         phx-target={@myself}
         aria-expanded={to_string(@expanded?)}
         aria-controls={"poll-voters-#{@slot.id}"}
-        class="w-full flex items-center justify-center gap-1.5 pt-3 border-t border-tymeslot-100 text-token-sm font-medium text-turquoise-700 hover:text-turquoise-900 transition-colors"
+        class="w-full flex items-center justify-center gap-1.5 pt-3 border-t border-bookdesk-100 text-token-sm font-medium text-turquoise-700 hover:text-turquoise-900 transition-colors"
       >
         <Icons.icon
           name={if @expanded?, do: "hero-chevron-up-mini", else: "hero-chevron-down-mini"}
@@ -472,7 +472,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
 
   defp response_bar(%{total: 0} = assigns) do
     ~H"""
-    <p class="text-token-xs text-tymeslot-400">
+    <p class="text-token-xs text-bookdesk-400">
       {dgettext("dashboard_polls", "No responses yet.")}
     </p>
     """
@@ -481,7 +481,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
   defp response_bar(assigns) do
     ~H"""
     <div
-      class="flex h-2 w-full overflow-hidden rounded-token-full bg-tymeslot-100"
+      class="flex h-2 w-full overflow-hidden rounded-token-full bg-bookdesk-100"
       role="img"
       aria-label={bar_label(@counts, @total)}
       data-testid="poll-response-bar"
@@ -506,11 +506,11 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
     <div class="flex items-center gap-3 text-token-sm">
       <span
         :for={response <- responses()}
-        class="inline-flex items-center gap-1 text-tymeslot-700"
+        class="inline-flex items-center gap-1 text-bookdesk-700"
       >
         <Icons.icon name={response_icon(response)} class={"w-4 h-4 " <> response_class(response)} />
         <span class="font-semibold">{count_for(@counts, response, @total)}</span>
-        <span class="text-tymeslot-500">{response_label(response)}</span>
+        <span class="text-bookdesk-500">{response_label(response)}</span>
       </span>
     </div>
     """
@@ -530,8 +530,8 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
         name={response_icon(@response)}
         class={"w-4 h-4 shrink-0 mt-0.5 " <> response_class(@response)}
       />
-      <span class="text-tymeslot-500 shrink-0">{response_label(@response)}:</span>
-      <span class="text-tymeslot-700">{Enum.join(@names, ", ")}</span>
+      <span class="text-bookdesk-500 shrink-0">{response_label(@response)}:</span>
+      <span class="text-bookdesk-700">{Enum.join(@names, ", ")}</span>
     </div>
     """
   end
@@ -599,7 +599,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
   defp bar_segment_class(:yes), do: "bg-green-500"
   defp bar_segment_class(:if_need_be), do: "bg-amber-400"
   defp bar_segment_class(:no), do: "bg-red-400"
-  defp bar_segment_class(:none), do: "bg-tymeslot-200"
+  defp bar_segment_class(:none), do: "bg-bookdesk-200"
 
   defp response_icon(:yes), do: "hero-check-circle-solid"
   defp response_icon(:if_need_be), do: "hero-question-mark-circle-solid"
@@ -609,7 +609,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollResults do
   defp response_class(:yes), do: "text-green-500"
   defp response_class(:if_need_be), do: "text-amber-500"
   defp response_class(:no), do: "text-red-500"
-  defp response_class(:none), do: "text-tymeslot-300"
+  defp response_class(:none), do: "text-bookdesk-300"
 
   defp response_label(:yes), do: dgettext("dashboard_polls", "Yes")
   defp response_label(:if_need_be), do: dgettext("dashboard_polls", "If need be")

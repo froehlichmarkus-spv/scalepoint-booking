@@ -28,7 +28,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.RemoveGuestModal do
       on_cancel={JS.push("panel:guest_remove_cancel", target: @target)}
     >
       <p>{dgettext("dashboard_calendar_editing", "Remove %{email}?", email: @prompt.email)}</p>
-      <p class="text-tymeslot-500">
+      <p class="text-bookdesk-500">
         {dgettext(
           "dashboard_calendar_editing",
           "They'll get an email saying they're no longer invited."

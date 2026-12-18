@@ -137,8 +137,8 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
     end
 
     test "handles multiple languages with quality scores", %{conn: conn} do
-      # ja has the highest quality but is unsupported, so it is skipped in favour
-      # of the highest-quality supported language (de over en).
+      # The highest-weight tag decides. ja is not German, so the page is English
+      # even though de is also listed.
       conn =
         conn
         |> Map.put(:params, %{})
@@ -146,11 +146,21 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
         |> put_req_header("accept-language", "ja;q=0.9,de;q=0.8,en;q=0.7")
         |> LocalePlug.call([])
 
+      assert conn.assigns.locale == "en"
+    end
+
+    test "a German tag in first place is German", %{conn: conn} do
+      conn =
+        conn
+        |> Map.put(:params, %{})
+        |> fetch_session()
+        |> put_req_header("accept-language", "de-AT,ja;q=0.5,en;q=0.4")
+        |> LocalePlug.call([])
+
       assert conn.assigns.locale == "de"
     end
 
-    test "picks first supported language from list", %{conn: conn} do
-      # ja is not supported, so should fall to de
+    test "a non-German first language is English even when German is also listed", %{conn: conn} do
       conn =
         conn
         |> Map.put(:params, %{})
@@ -158,7 +168,7 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
         |> put_req_header("accept-language", "ja,de,en")
         |> LocalePlug.call([])
 
-      assert conn.assigns.locale == "de"
+      assert conn.assigns.locale == "en"
     end
 
     test "handles malformed Accept-Language gracefully", %{conn: conn} do
@@ -540,7 +550,9 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
         |> put_req_header("accept-language", "fr")
         |> LocalePlug.call([])
 
-      assert conn.assigns.locale == "fr"
+      # fr is not German, so the interface language is English. The earlier
+      # German detection was not stored, so the new header takes effect.
+      assert conn.assigns.locale == "en"
     end
 
     test "an explicit choice is remembered across requests", %{conn: conn} do
@@ -558,7 +570,7 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
         |> put_req_header("accept-language", "fr")
         |> LocalePlug.call([])
 
-      # fr would win from the header; de can only come from the remembered choice.
+      # fr would resolve to English from the header; de can only come from the remembered choice.
       assert conn.assigns.locale == "de"
     end
 
@@ -572,8 +584,9 @@ defmodule TymeslotWeb.Plugs.LocalePlugTest do
         |> LocalePlug.call([])
 
       # Before explicit choices got their own key, :locale also held derived
-      # values; one of those must not be mistaken for a choice.
-      assert conn.assigns.locale == "fr"
+      # values; one of those must not be mistaken for a choice. fr resolves
+      # to English.
+      assert conn.assigns.locale == "en"
     end
 
     test "updates Gettext locale for current process", %{conn: _conn} do

@@ -88,7 +88,12 @@
       style.zIndex = 100001;
       style.display = "none";
       if (options.className) canvas.classList.add(options.className);
-      document.body.appendChild(canvas);
+      // Decorative load bar. It is not page content: hide it from the
+      // accessibility tree and keep it inside the main landmark so a visible
+      // bar is not a region of its own.
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.setAttribute("role", "presentation");
+      (document.getElementById("main") || document.body).appendChild(canvas);
       addEvent(window, "resize", repaint);
     },
     topbar = {

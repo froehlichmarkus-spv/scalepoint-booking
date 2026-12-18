@@ -71,7 +71,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.BookingPreview do
     <div
       :if={@preview.move_to}
       id="calendar-preview-moved"
-      class="mt-4 border-t border-tymeslot-100 pt-3"
+      class="mt-4 border-t border-bookdesk-100 pt-3"
     >
       <p class="flex items-start gap-2 text-token-sm text-amber-800">
         <.icon name="hero-exclamation-triangle-mini" class="mt-0.5 h-4 w-4 shrink-0" />
@@ -100,13 +100,13 @@ defmodule TymeslotWeb.Dashboard.Calendar.BookingPreview do
     <p
       :if={match?({:note, _text}, @preview.booking)}
       id="calendar-preview-note"
-      class="mt-4 border-t border-tymeslot-100 pt-3 text-token-sm text-tymeslot-500"
+      class="mt-4 border-t border-bookdesk-100 pt-3 text-token-sm text-bookdesk-500"
     >
       {note(@preview.booking)}
     </p>
     <div
       :if={@preview.booking == :answer}
-      class="mt-4 flex flex-wrap justify-end gap-2 border-t border-tymeslot-100 pt-3"
+      class="mt-4 flex flex-wrap justify-end gap-2 border-t border-bookdesk-100 pt-3"
     >
       <.action_button
         id="calendar-preview-decline"
@@ -135,7 +135,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.BookingPreview do
     </div>
     <div
       :if={@preview.booking == :manage}
-      class="mt-4 flex flex-wrap justify-end gap-2 border-t border-tymeslot-100 pt-3"
+      class="mt-4 flex flex-wrap justify-end gap-2 border-t border-bookdesk-100 pt-3"
     >
       <.action_button
         id="calendar-preview-reschedule"

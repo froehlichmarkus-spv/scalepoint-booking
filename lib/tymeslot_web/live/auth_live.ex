@@ -181,6 +181,12 @@ defmodule TymeslotWeb.AuthLive do
       id="auth-live"
       class="brand-container bg-transparent!"
       data-state={@current_state}
+      data-page-title={assigns[:page_title]}
+      data-title-suffix={
+        if @current_state == :login,
+          do: " · BookDesk24",
+          else: " · " <> Tymeslot.Brands.suite_title()
+      }
       phx-hook="AuthAutoFocus"
     >
       <%= case @current_state do %>

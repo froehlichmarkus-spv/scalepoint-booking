@@ -192,10 +192,10 @@ defmodule TymeslotWeb.Dashboard.ThemeSettingsTest do
       |> element("button[phx-value-theme='1']", "Customise Style")
       |> render_click()
 
-      # The Current badge (span.text-tymeslot-700) shows the loaded scheme's display name.
+      # The Current badge (span.text-bookdesk-700) shows the loaded scheme's display name.
       # Scoping to that element rules out "Arctic Blue" appearing only in the scheme card list,
       # which is always rendered regardless of any saved customization.
-      assert render(view) =~ ~r/text-tymeslot-700"[^>]*>\s*Arctic Blue/
+      assert render(view) =~ ~r/text-bookdesk-700"[^>]*>\s*Arctic Blue/
     end
 
     test "changes color scheme and persists it", %{conn: conn, profile: profile} do

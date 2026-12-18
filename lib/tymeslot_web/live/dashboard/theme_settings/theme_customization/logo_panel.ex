@@ -34,7 +34,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.LogoPanel do
     >
       <div class="flex flex-col sm:flex-row sm:items-start gap-8">
         <div class="w-40 shrink-0 flex flex-col items-center gap-4 mx-auto sm:mx-0">
-          <div class="w-40 h-40 p-4 rounded-token-2xl bg-tymeslot-50 border-2 border-tymeslot-100 flex items-center justify-center overflow-hidden">
+          <div class="w-40 h-40 p-4 rounded-token-2xl bg-bookdesk-50 border-2 border-bookdesk-100 flex items-center justify-center overflow-hidden">
             <%= if @logo do %>
               <img
                 src={@logo.src}
@@ -43,7 +43,7 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.LogoPanel do
                 data-testid="logo-preview"
               />
             <% else %>
-              <.icon name="hero-photo" class="w-10 h-10 text-tymeslot-300" />
+              <.icon name="hero-photo" class="w-10 h-10 text-bookdesk-300" />
             <% end %>
           </div>
 
@@ -63,13 +63,13 @@ defmodule TymeslotWeb.Dashboard.ThemeSettings.ThemeCustomization.LogoPanel do
               {dgettext("dashboard_appearance", "Remove logo")}
             </.action_button>
           <% else %>
-            <p class="text-token-sm text-tymeslot-500 font-bold text-center">
+            <p class="text-token-sm text-bookdesk-500 font-bold text-center">
               {dgettext("dashboard_appearance", "No logo uploaded yet.")}
             </p>
           <% end %>
         </div>
 
-        <div class="flex-1 min-w-0 bg-tymeslot-50 p-8 rounded-token-4xl border-2 border-tymeslot-100 border-dashed">
+        <div class="flex-1 min-w-0 bg-bookdesk-50 p-8 rounded-token-4xl border-2 border-bookdesk-100 border-dashed">
           <.image_upload
             id="theme-logo-form"
             field={:logo_path}

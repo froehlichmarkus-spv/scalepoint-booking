@@ -106,7 +106,7 @@ defmodule TymeslotWeb.Session.PasswordResetComponent do
           <div class="mx-auto w-20 h-20 flex items-center justify-center rounded-2xl bg-turquoise-50 border-2 border-turquoise-100 shadow-xl shadow-turquoise-500/10 mb-6 transform hover:scale-105 transition-all duration-300">
             <.icon name="hero-envelope" class="w-10 h-10 text-turquoise-600" />
           </div>
-          <p class="text-base text-tymeslot-600 font-medium max-w-md mx-auto leading-relaxed">
+          <p class="text-base text-bookdesk-600 font-medium max-w-md mx-auto leading-relaxed">
             {dgettext(
               "auth",
               "If an account exists, a reset link is on its way. It works once, for 60 minutes."
@@ -240,10 +240,10 @@ defmodule TymeslotWeb.Session.PasswordResetComponent do
     <.auth_card_layout title={dgettext("auth", "Success!")}>
       <:form>
         <div class="text-center mb-8">
-          <h2 class="text-xl font-bold text-tymeslot-900 tracking-tight mb-3">
+          <h2 class="text-xl font-bold text-bookdesk-900 tracking-tight mb-3">
             {dgettext("auth", "Password Reset Successfully")}
           </h2>
-          <p class="text-base text-tymeslot-600 font-medium max-w-md mx-auto leading-relaxed">
+          <p class="text-base text-bookdesk-600 font-medium max-w-md mx-auto leading-relaxed">
             {dgettext(
               "auth",
               "Your password has been reset. You can now log in with your new credentials."
@@ -278,10 +278,10 @@ defmodule TymeslotWeb.Session.PasswordResetComponent do
           <div class="mx-auto w-20 h-20 flex items-center justify-center rounded-2xl bg-red-50 border-2 border-red-100 shadow-xl shadow-red-500/10 mb-6 transform hover:scale-105 transition-all duration-300">
             <.icon name="hero-exclamation-circle" class="w-10 h-10 text-red-500" />
           </div>
-          <h2 class="text-xl font-bold text-tymeslot-900 tracking-tight mb-3">
+          <h2 class="text-xl font-bold text-bookdesk-900 tracking-tight mb-3">
             {dgettext("auth", "This link has expired")}
           </h2>
-          <p class="text-base text-tymeslot-600 font-medium max-w-md mx-auto leading-relaxed">
+          <p class="text-base text-bookdesk-600 font-medium max-w-md mx-auto leading-relaxed">
             {dgettext(
               "auth",
               "Reset links work once, for 60 minutes. Request a new one, it takes a few seconds."

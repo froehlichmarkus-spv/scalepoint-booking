@@ -146,7 +146,7 @@ defmodule TymeslotWeb.Dashboard.ComponentDispatch do
       />
     <% else %>
       <%!-- Core fallback: just show a simple message --%>
-      <div class="p-8 text-center text-tymeslot-500">
+      <div class="p-8 text-center text-bookdesk-500">
         <p>
           {dgettext(
             "dashboard_common",

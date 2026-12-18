@@ -35,15 +35,15 @@ defmodule TymeslotWeb.Dashboard.Calendar.ShortcutHelp do
       <:header>{dgettext("dashboard_calendar", "Keyboard shortcuts")}</:header>
       <div class="grid gap-6 sm:grid-cols-2">
         <section :for={{title, rows} <- @groups}>
-          <h3 class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-tymeslot-500">
+          <h3 class="mb-2 text-token-xs font-semibold uppercase tracking-wide text-bookdesk-500">
             {title}
           </h3>
           <dl class="space-y-1.5">
             <div :for={{keys, label} <- rows} class="flex items-center justify-between gap-3">
-              <dt class="min-w-0 text-token-sm text-tymeslot-700">{label}</dt>
+              <dt class="min-w-0 text-token-sm text-bookdesk-700">{label}</dt>
               <dd class="flex shrink-0 items-center gap-1">
                 <%= for {key, index} <- Enum.with_index(keys) do %>
-                  <span :if={index > 0} class="text-token-xs text-tymeslot-500" aria-hidden="true">+</span>
+                  <span :if={index > 0} class="text-token-xs text-bookdesk-500" aria-hidden="true">+</span>
                   <kbd class="cal-kbd">{key}</kbd>
                 <% end %>
               </dd>

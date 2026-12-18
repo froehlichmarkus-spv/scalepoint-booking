@@ -81,7 +81,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationsTab do
           />
           <SettingsTab.progress_summary progress={@progress[@locale]} />
         </div>
-        <p class="text-tymeslot-600 max-w-3xl" data-testid="translate-instruction">
+        <p class="text-bookdesk-600 max-w-3xl" data-testid="translate-instruction">
           {dgettext(
             "dashboard_languages",
             "Each text you wrote in %{original} comes with a box for its %{language} version. Type the translation, then save the card. Until you do, invitees who choose %{language} see the %{original} text.",

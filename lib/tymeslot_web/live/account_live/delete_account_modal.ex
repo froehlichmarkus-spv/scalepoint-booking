@@ -56,13 +56,13 @@ defmodule TymeslotWeb.AccountLive.DeleteAccountModal do
           </.info_box>
         </div>
 
-        <p :if={@grace_days == 0} class="text-tymeslot-700">
+        <p :if={@grace_days == 0} class="text-bookdesk-700">
           {dgettext(
             "account",
             "Your account and everything in it will be deleted immediately. This cannot be undone."
           )}
         </p>
-        <div :if={@grace_days > 0} class="space-y-3 text-tymeslot-700">
+        <div :if={@grace_days > 0} class="space-y-3 text-bookdesk-700">
           <p>
             {dgettext("account", "Your account will be deleted on %{date}.", date: @deletion_date)}
           </p>

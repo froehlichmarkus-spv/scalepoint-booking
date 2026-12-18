@@ -82,7 +82,7 @@ defmodule TymeslotWeb.Dashboard.Availability.ExtraAvailabilityCard do
         </form>
         <p :if={@error} class="form-error mt-2" data-testid="extra-availability-error">{@error}</p>
 
-        <p :if={@extras == []} class="mt-4 text-token-sm text-tymeslot-500 italic">
+        <p :if={@extras == []} class="mt-4 text-token-sm text-bookdesk-500 italic">
           {dgettext("dashboard_availability", "No extra times added.")}
         </p>
 
@@ -92,7 +92,7 @@ defmodule TymeslotWeb.Dashboard.Availability.ExtraAvailabilityCard do
             class="flex flex-wrap items-center gap-2"
             data-testid="extra-availability-day"
           >
-            <span class="text-token-sm font-medium text-tymeslot-800 min-w-[10rem]">
+            <span class="text-token-sm font-medium text-bookdesk-800 min-w-[10rem]">
               {LocalizationHelpers.format_date(first.date)}
             </span>
             <span

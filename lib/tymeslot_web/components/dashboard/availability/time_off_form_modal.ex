@@ -127,7 +127,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.TimeOffFormModal do
             />
           </div>
 
-          <p class="text-token-sm text-tymeslot-500 font-medium">
+          <p class="text-token-sm text-bookdesk-500 font-medium">
             {dgettext(
               "dashboard_availability_time_off",
               "Any day between the first and the last is blocked in full."

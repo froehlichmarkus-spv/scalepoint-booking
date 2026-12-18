@@ -70,7 +70,7 @@ defmodule TymeslotWeb.Shared.SocialAuthButtons do
         type="submit"
         class={["btn-oauth", "btn-oauth-#{@provider}", "w-full", @class]}
         aria-label={@label}
-        data-tymeslot-suppress-lv-disconnect="oauth"
+        data-bookdesk-suppress-lv-disconnect="oauth"
       >
         <div class="w-6 h-6">
           <ProviderIcon.provider_icon provider={@provider} type="oauth" size={@icon_size} />
@@ -87,7 +87,7 @@ defmodule TymeslotWeb.Shared.SocialAuthButtons do
       href={@href}
       class={["btn-oauth", "btn-oauth-#{@provider}", @class]}
       aria-label={@label}
-      data-tymeslot-suppress-lv-disconnect="oauth"
+      data-bookdesk-suppress-lv-disconnect="oauth"
     >
       <div class="w-6 h-6">
         <ProviderIcon.provider_icon provider={@provider} type="oauth" size={@icon_size} />

@@ -53,7 +53,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
          panel opens over the calendar, not the menu. --%>
     <div
       id="calendar-toolbar"
-      class="@container flex min-h-11 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-tymeslot-200 bg-white px-3 py-1 max-sm:hidden"
+      class="@container flex min-h-11 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-bookdesk-200 bg-white px-3 py-1 max-sm:hidden"
     >
       <.icon_button
         id="calendar-rail-toggle"
@@ -131,8 +131,8 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
               period: PeriodLabels.title(@view, @date, @days, @locale)
             )
           }
-          trigger_class="inline-flex max-w-full items-center gap-1 rounded-token-md px-2 py-1 hover:bg-tymeslot-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
-          class="mt-1 w-72 rounded-token-xl bg-white p-3 shadow-lg ring-1 ring-tymeslot-200"
+          trigger_class="inline-flex max-w-full items-center gap-1 rounded-token-md px-2 py-1 hover:bg-bookdesk-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400"
+          class="mt-1 w-72 rounded-token-xl bg-white p-3 shadow-lg ring-1 ring-bookdesk-200"
         >
           <:trigger>
             <%!-- native-title: repeats the period, which can truncate. --%>
@@ -140,7 +140,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
               id="calendar-period-title"
               title={PeriodLabels.title(@view, @date, @days, @locale)}
               class={[
-                "min-w-0 truncate text-token-lg font-semibold text-tymeslot-900",
+                "min-w-0 truncate text-token-lg font-semibold text-bookdesk-900",
                 @view == :day && "@max-6xl:hidden"
               ]}
             >
@@ -152,11 +152,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
               :if={@view == :day}
               id="calendar-period-title-short"
               title={PeriodLabels.title(@view, @date, @days, @locale)}
-              class="min-w-0 truncate text-token-lg font-semibold text-tymeslot-900 @6xl:hidden"
+              class="min-w-0 truncate text-token-lg font-semibold text-bookdesk-900 @6xl:hidden"
             >
               {PeriodLabels.short_title(@view, @date, @days, @locale)}
             </span>
-            <.icon name="hero-chevron-down-mini" class="h-4 w-4 shrink-0 text-tymeslot-500" />
+            <.icon name="hero-chevron-down-mini" class="h-4 w-4 shrink-0 text-bookdesk-500" />
           </:trigger>
           <:panel>
             <MiniMonth.mini_month
@@ -193,7 +193,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
         <div
           role="group"
           aria-label={dgettext("dashboard_calendar", "View")}
-          class="inline-flex gap-0.5 rounded-token-lg border border-tymeslot-200 bg-white p-0.5"
+          class="inline-flex gap-0.5 rounded-token-lg border border-bookdesk-200 bg-white p-0.5"
         >
           <button
             :for={view <- Period.views()}
@@ -212,7 +212,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
               "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-turquoise-400",
               if(view == @view,
                 do: "bg-turquoise-700 text-white shadow-sm",
-                else: "text-tymeslot-600 hover:bg-tymeslot-50 hover:text-tymeslot-900"
+                else: "text-bookdesk-600 hover:bg-bookdesk-50 hover:text-bookdesk-900"
               )
             ]}
           >
@@ -248,7 +248,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toolbar do
           panel_label={dgettext("dashboard_calendar", "Display options")}
           aria-label={dgettext("dashboard_calendar", "Display options")}
           trigger_class="icon-button icon-button--neutral icon-button--sm"
-          class="mt-1 max-h-[min(36rem,calc(100dvh-16rem))] w-80 overflow-y-auto rounded-token-xl bg-white p-4 shadow-lg ring-1 ring-tymeslot-200"
+          class="mt-1 max-h-[min(36rem,calc(100dvh-16rem))] w-80 overflow-y-auto rounded-token-xl bg-white p-4 shadow-lg ring-1 ring-bookdesk-200"
         >
           <:trigger>
             <.icon name="hero-adjustments-horizontal" class="h-4 w-4" />

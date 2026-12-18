@@ -8,7 +8,7 @@ defmodule TymeslotWeb.EmbedBlockedController do
   rejected embedded render here instead of to the marketing homepage, so a
   blocked embed never leaks unrelated marketing content into the embedding
   site. When the parent origin is known it is passed through so the page can
-  post a `tymeslot-embed-blocked` message to the embedder — letting integrations
+  post a `bookdesk-embed-blocked` message to the embedder — letting integrations
   such as the official WordPress plugin replace the frame with their own
   message immediately.
 

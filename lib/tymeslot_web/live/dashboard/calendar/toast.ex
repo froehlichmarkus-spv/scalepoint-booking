@@ -71,7 +71,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toast do
       <div
         :if={@toast}
         id="calendar-toast"
-        class="pointer-events-auto flex max-w-lg items-center gap-3 rounded-token-lg bg-tymeslot-900 py-2.5 pl-4 pr-2 text-token-sm text-white shadow-lg"
+        class="pointer-events-auto flex max-w-lg items-center gap-3 rounded-token-lg bg-bookdesk-900 py-2.5 pl-4 pr-2 text-token-sm text-white shadow-lg"
       >
         <span class="min-w-0 flex-1">{@toast.message}</span>
         <button
@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.Toast do
           phx-click="calendar:dismiss_toast"
           phx-target={@target}
           aria-label={dgettext("dashboard_calendar", "Dismiss")}
-          class="min-h-11 min-w-11 shrink-0 max-sm:inline-flex max-sm:items-center max-sm:justify-center rounded-token-md p-1 text-tymeslot-300 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 sm:min-h-0 sm:min-w-0"
+          class="min-h-11 min-w-11 shrink-0 max-sm:inline-flex max-sm:items-center max-sm:justify-center rounded-token-md p-1 text-bookdesk-300 hover:text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-turquoise-400 sm:min-h-0 sm:min-w-0"
         >
           <.icon name="hero-x-mark-mini" class="h-4 w-4" />
         </button>

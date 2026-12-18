@@ -39,7 +39,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollParticipantList do
           phx-target={@myself}
           aria-expanded={to_string(@expanded?)}
           aria-controls={"poll-participants-#{@poll.id}"}
-          class="flex items-center gap-1 font-medium text-tymeslot-700"
+          class="flex items-center gap-1 font-medium text-bookdesk-700"
           data-testid="poll-participants-toggle"
         >
           <.icon
@@ -56,7 +56,7 @@ defmodule TymeslotWeb.Dashboard.Polls.PollParticipantList do
         <ul
           id={"poll-participants-#{@poll.id}"}
           hidden={!@expanded?}
-          class="mt-2 divide-y divide-tymeslot-100"
+          class="mt-2 divide-y divide-bookdesk-100"
         >
           <li
             :for={participant <- @poll.participants}
@@ -64,8 +64,8 @@ defmodule TymeslotWeb.Dashboard.Polls.PollParticipantList do
             data-testid="poll-participant"
           >
             <div class="min-w-0">
-              <p class="truncate text-tymeslot-800">{name(participant)}</p>
-              <p class="truncate text-token-xs text-tymeslot-500">
+              <p class="truncate text-bookdesk-800">{name(participant)}</p>
+              <p class="truncate text-token-xs text-bookdesk-500">
                 {participant.email} · {status_label(participant)}
               </p>
             </div>

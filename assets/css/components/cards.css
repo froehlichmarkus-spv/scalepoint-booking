@@ -17,18 +17,18 @@
    state. */
 @layer components {
   .card-glass {
-    @apply bg-white border-2 border-tymeslot-50 rounded-token-3xl p-6 shadow-2xl transition-all duration-300;
+    @apply bg-white border-2 border-bookdesk-50 rounded-token-3xl p-6 shadow-2xl transition-all duration-300;
   }
 
   /* A card inside another card, or a row in a list of settings: the same
      surface without the lifted shadow, with a border that shows on white. */
   .card-glass--flat {
-    @apply border-tymeslot-100 rounded-token-2xl shadow-none;
+    @apply border-bookdesk-100 rounded-token-2xl shadow-none;
   }
 
   /* A recessed surface: secondary information beside the main card. */
   .card-glass--muted {
-    @apply bg-tymeslot-50 border-tymeslot-100 rounded-token-2xl shadow-none;
+    @apply bg-bookdesk-50 border-bookdesk-100 rounded-token-2xl shadow-none;
   }
 
   .card-glass--interactive {
@@ -103,7 +103,7 @@
 
   /* Auth Card - High Contrast */
   .auth-glass-card {
-    @apply bg-white/95 backdrop-blur-md border-2 border-tymeslot-100 rounded-token-5xl p-6 sm:p-8 shadow-2xl shadow-tymeslot-900/10 w-full max-w-[480px] mx-auto;
+    @apply bg-white/95 backdrop-blur-md border-2 border-bookdesk-100 rounded-token-5xl p-6 sm:p-8 shadow-2xl shadow-bookdesk-900/10 w-full max-w-[480px] mx-auto;
   }
 
   /* Selected State Glass Gradient */
@@ -135,7 +135,7 @@
 
   /* Brand Card */
   .brand-card {
-    @apply bg-white border-2 border-tymeslot-100 rounded-token-3xl p-6 shadow-xl shadow-tymeslot-200/50 transition-glass;
+    @apply bg-white border-2 border-bookdesk-100 rounded-token-3xl p-6 shadow-xl shadow-bookdesk-200/50 transition-glass;
   }
 
   .brand-card:hover {

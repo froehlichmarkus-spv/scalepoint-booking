@@ -43,7 +43,7 @@ export function initializeBundle(bundleName, additionalHooks = {}) {
           }
 
           // Emit success telemetry
-          window.dispatchEvent(new CustomEvent('tymeslot:bundle:loaded', {
+          window.dispatchEvent(new CustomEvent('bookdesk:bundle:loaded', {
             detail: { bundle: bundleName, success: true, retries }
           }));
 
@@ -52,7 +52,7 @@ export function initializeBundle(bundleName, additionalHooks = {}) {
           console.error(`Failed to initialize ${bundleName} bundle:`, error);
 
           // Emit failure telemetry
-          window.dispatchEvent(new CustomEvent('tymeslot:bundle:loaded', {
+          window.dispatchEvent(new CustomEvent('bookdesk:bundle:loaded', {
             detail: { bundle: bundleName, success: false, error: error.message, retries }
           }));
 
@@ -70,7 +70,7 @@ export function initializeBundle(bundleName, additionalHooks = {}) {
           console.error(`Failed to initialize ${bundleName} bundle:`, error);
 
           // Emit timeout telemetry
-          window.dispatchEvent(new CustomEvent('tymeslot:bundle:loaded', {
+          window.dispatchEvent(new CustomEvent('bookdesk:bundle:loaded', {
             detail: { bundle: bundleName, success: false, error: error.message, retries }
           }));
 

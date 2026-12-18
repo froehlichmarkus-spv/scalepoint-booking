@@ -66,18 +66,18 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
     >
       <div class="flex items-center gap-3">
         <%!-- Drag Handle --%>
-        <div class="cursor-grab active:cursor-grabbing text-tymeslot-400 shrink-0">
+        <div class="cursor-grab active:cursor-grabbing text-bookdesk-400 shrink-0">
           <Icons.icon name="hero-bars-2" class="w-5 h-5" />
         </div>
 
         <%= if @type.icon && @type.icon != "none" do %>
-          <Icons.icon name={@type.icon} class="w-5 h-5 text-tymeslot-600 shrink-0" />
+          <Icons.icon name={@type.icon} class="w-5 h-5 text-bookdesk-600 shrink-0" />
         <% end %>
 
         <%!-- Name + details --%>
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 min-w-0">
-            <h2 class="text-token-lg font-semibold text-tymeslot-900 truncate">
+            <h2 class="text-token-lg font-semibold text-bookdesk-900 truncate">
               {@type.name}
             </h2>
             <Tooltip.tooltip
@@ -186,11 +186,11 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
           </div>
           <p
             :if={described?(@type)}
-            class="mt-0.5 text-token-xs text-tymeslot-500 leading-relaxed line-clamp-2"
+            class="mt-0.5 text-token-xs text-bookdesk-500 leading-relaxed line-clamp-2"
           >
             {@type.description}
           </p>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-token-xs text-tymeslot-600">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-token-xs text-bookdesk-600">
             <span class="flex items-center shrink-0">
               <Icons.icon name="hero-clock" class="w-3.5 h-3.5 mr-1" />
               <%= case Lengths.offered(@type) do %>
@@ -216,7 +216,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
               class="flex items-center shrink-0"
               data-testid="group-type-marker"
             >
-              <Icons.icon name="hero-users-mini" class="w-3.5 h-3.5 mr-1 text-tymeslot-500" />
+              <Icons.icon name="hero-users-mini" class="w-3.5 h-3.5 mr-1 text-bookdesk-500" />
               {dgettext("dashboard_meeting_types", "Group · up to %{count}",
                 count: @type.max_participants
               )}
@@ -226,7 +226,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
               class="flex items-center shrink-0"
               data-testid="next-fixed-date"
             >
-              <Icons.icon name="hero-calendar-days-mini" class="w-3.5 h-3.5 mr-1 text-tymeslot-500" />
+              <Icons.icon name="hero-calendar-days-mini" class="w-3.5 h-3.5 mr-1 text-bookdesk-500" />
               {dgettext("dashboard_meeting_types", "Next date: %{date}",
                 date: next_date_label(@next_date, @timezone, @time_format)
               )}
@@ -243,14 +243,14 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
                 <span class="truncate max-w-[8rem]">
                   {@type.calendar_integration.name}
                 </span>
-                <span class="ml-1 text-tymeslot-500 shrink-0">
+                <span class="ml-1 text-bookdesk-500 shrink-0">
                   ({calendar_display_name(@type)})
                 </span>
                 <.target_calendar_warning type={@type} />
               </span>
             <% end %>
             <%= if custom_question_count(@type) > 0 do %>
-              <span class="flex items-center shrink-0 text-tymeslot-500">
+              <span class="flex items-center shrink-0 text-bookdesk-500">
                 <Icons.icon name="hero-question-mark-circle-mini" class="w-3.5 h-3.5 mr-1" />
                 {custom_questions_label(@type)}
               </span>
@@ -450,7 +450,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
 
     ~H"""
     <span :if={length(@locations) > 1} class="flex items-center shrink-0">
-      <Icons.icon name="hero-map-pin-mini" class="w-3.5 h-3.5 mr-1 text-tymeslot-500" />
+      <Icons.icon name="hero-map-pin-mini" class="w-3.5 h-3.5 mr-1 text-bookdesk-500" />
       <span>
         {dngettext(
           "dashboard_meeting_types",
@@ -473,7 +473,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.Card do
         <Icons.icon
           :if={is_nil(video_provider(hd(@locations), @type))}
           name={kind_icon(hd(@locations).kind)}
-          class="w-3.5 h-3.5 text-tymeslot-500"
+          class="w-3.5 h-3.5 text-bookdesk-500"
         />
       </span>
       <span class="truncate max-w-[10rem]">{single_label(hd(@locations), @venues)}</span>

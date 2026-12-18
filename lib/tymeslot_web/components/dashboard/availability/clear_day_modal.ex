@@ -58,7 +58,7 @@ defmodule TymeslotWeb.Components.Dashboard.Availability.ClearDayModal do
             day: @day_data.day_name
           )}
         </p>
-        <p class="text-tymeslot-500">
+        <p class="text-bookdesk-500">
           {dgettext(
             "dashboard_availability",
             "This will remove all availability hours and breaks for this day. This action cannot be undone."

@@ -70,8 +70,10 @@
     only one. A root layout is never diffed after the initial response, so a
     group at this level would render every flash a second time and still miss
     every flash raised while the page is live. --%>
-    <main>
+    <main id="main">
       {@inner_content}
     </main>
+    <script src={~p"/locale_detect.js"} defer>
+    </script>
   </body>
 </html>

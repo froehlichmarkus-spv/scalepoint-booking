@@ -154,11 +154,11 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelNewForm do
         <p
           :if={@repeat.summary}
           id="calendar-panel-new-repeat-summary"
-          class="text-token-xs text-tymeslot-500"
+          class="text-token-xs text-bookdesk-500"
         >
           {@repeat.summary}
         </p>
-        <p :if={not @repeat.writable} class="text-token-xs text-tymeslot-500">
+        <p :if={not @repeat.writable} class="text-token-xs text-bookdesk-500">
           {CalendarEditMessages.repeat_refusal(:not_supported)}
         </p>
         <RecurrenceEditor.recurrence_editor
@@ -193,7 +193,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelNewForm do
             {dgettext("dashboard_calendar_editing", "Free"), "true"}
           ]}
         />
-        <p class="mt-1 text-token-xs text-tymeslot-500">
+        <p class="mt-1 text-token-xs text-bookdesk-500">
           {if @values["free"],
             do: dgettext("dashboard_calendar_editing", "Guests can book this time"),
             else: dgettext("dashboard_calendar_editing", "Guests can't book this time")}
@@ -260,7 +260,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelNewForm do
           placeholder={notes_placeholder(@meeting)}
           maxlength={@meeting && MeetingSchema.organizer_note_max_length()}
         />
-        <p :if={@meeting} class="mt-1 text-token-xs text-tymeslot-500">
+        <p :if={@meeting} class="mt-1 text-token-xs text-bookdesk-500">
           {dgettext(
             "dashboard_calendar_events",
             "Included in the invitation and on the calendar entry."
@@ -286,7 +286,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.PanelNewForm do
       <%!-- Wraps where the labels are longer than the panel is wide, as
             "Create and invite" is in some languages, rather than pushing
             Cancel out of view. --%>
-      <div class="flex flex-wrap justify-end gap-2 border-t border-tymeslot-100 pt-3">
+      <div class="flex flex-wrap justify-end gap-2 border-t border-bookdesk-100 pt-3">
         <.action_button
           id="calendar-panel-new-cancel"
           type="button"

@@ -64,7 +64,7 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentDetails do
         </Containers.detail_line>
         <Containers.detail_line icon="hero-clock" label={dgettext("dashboard_common", "Time")}>
           {DashboardFormat.entry_time_range(@entry, @timezone, @time_format)}
-          <span :if={@duration} class="text-tymeslot-400 font-semibold">· {@duration}</span>
+          <span :if={@duration} class="text-bookdesk-400 font-semibold">· {@duration}</span>
         </Containers.detail_line>
         <Containers.detail_line
           :if={@entry.join_url}
@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Components.Dashboard.Appointments.AppointmentDetails do
           <a
             :if={@entry.who_email}
             href={"mailto:#{@entry.who_email}"}
-            class="block text-token-sm font-semibold text-tymeslot-500 hover:text-turquoise-600 truncate"
+            class="block text-token-sm font-semibold text-bookdesk-500 hover:text-turquoise-600 truncate"
           >
             {@entry.who_email}
           </a>

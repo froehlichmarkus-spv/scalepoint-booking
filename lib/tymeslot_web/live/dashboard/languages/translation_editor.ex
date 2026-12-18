@@ -312,7 +312,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationEditor do
     ~H"""
     <div id={@id} data-testid="translation-editor">
       <%= if @fields == [] do %>
-        <p class="text-token-sm text-tymeslot-500">
+        <p class="text-token-sm text-bookdesk-500">
           <%= if @only_open do %>
             {dgettext("dashboard_languages", "Everything here is translated.")}
           <% else %>
@@ -387,12 +387,12 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationEditor do
     ~H"""
     <div data-path={@field.path} data-status={@status} class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h3 class="text-token-sm font-bold text-tymeslot-800">{label(@field)}</h3>
+        <h3 class="text-token-sm font-bold text-bookdesk-800">{label(@field)}</h3>
         <.status_badge status={@status} />
       </div>
       <div class="grid gap-4 md:grid-cols-2">
         <div class="space-y-2 min-w-0">
-          <div class="flex items-center gap-2 text-token-xs font-bold uppercase tracking-wide text-tymeslot-500">
+          <div class="flex items-center gap-2 text-token-xs font-bold uppercase tracking-wide text-bookdesk-500">
             <.locale_flag :if={@original} locale={@original} class="w-5 h-4" />
             {if @original,
               do:
@@ -403,7 +403,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationEditor do
           </div>
           <div
             id={"#{@id}-original"}
-            class="rounded-token-lg bg-tymeslot-50 border border-tymeslot-100 px-4 py-3 text-tymeslot-800 break-words"
+            class="rounded-token-lg bg-bookdesk-50 border border-bookdesk-100 px-4 py-3 text-bookdesk-800 break-words"
             data-testid="original-text"
           >
             <%!-- On one line: the span keeps line breaks, so the template's own would show as a blank first line. --%>
@@ -413,7 +413,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationEditor do
         <div class="space-y-2 min-w-0">
           <label
             for={@id}
-            class="flex items-center gap-2 text-token-xs font-bold uppercase tracking-wide text-tymeslot-500"
+            class="flex items-center gap-2 text-token-xs font-bold uppercase tracking-wide text-bookdesk-500"
           >
             <.locale_flag locale={@locale} class="w-5 h-4" />
             {@language}
@@ -440,7 +440,7 @@ defmodule TymeslotWeb.Dashboard.Languages.TranslationEditor do
         class="mt-2 flex flex-wrap items-center justify-between gap-3"
         data-testid="outdated-note"
       >
-        <p class="flex-1 min-w-0 text-token-sm text-tymeslot-600">
+        <p class="flex-1 min-w-0 text-token-sm text-bookdesk-600">
           {dgettext(
             "dashboard_languages",
             "Invitees see the original until you update this translation or confirm it is still correct."

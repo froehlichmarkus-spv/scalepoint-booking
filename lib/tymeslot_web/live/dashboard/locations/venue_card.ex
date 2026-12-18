@@ -23,20 +23,20 @@ defmodule TymeslotWeb.Dashboard.Locations.VenueCard do
       data-id={@venue.id}
       draggable="true"
     >
-      <span class="drag-handle cursor-grab active:cursor-grabbing text-tymeslot-400 shrink-0 mt-0.5">
+      <span class="drag-handle cursor-grab active:cursor-grabbing text-bookdesk-400 shrink-0 mt-0.5">
         <.icon name="hero-bars-2" class="w-4 h-4" />
       </span>
       <.icon name="hero-map-pin" class="w-5 h-5 text-turquoise-500 shrink-0 mt-0.5" />
       <div class="flex-1 min-w-0">
-        <h2 class="text-token-lg font-semibold text-tymeslot-900 truncate">{@venue.name}</h2>
+        <h2 class="text-token-lg font-semibold text-bookdesk-900 truncate">{@venue.name}</h2>
         <%!-- Kept on one line: under whitespace-pre-line, any line break
              around the text would render as an empty line. --%>
         <p
           :if={@venue.description}
-          class="mt-1 text-token-sm text-tymeslot-600 whitespace-pre-line break-words"
+          class="mt-1 text-token-sm text-bookdesk-600 whitespace-pre-line break-words"
           phx-no-format
         >{@venue.description}</p>
-        <p class="mt-1 text-token-xs text-tymeslot-500" data-testid="venue-usage">
+        <p class="mt-1 text-token-xs text-bookdesk-500" data-testid="venue-usage">
           {usage_label(@usage)}
         </p>
       </div>

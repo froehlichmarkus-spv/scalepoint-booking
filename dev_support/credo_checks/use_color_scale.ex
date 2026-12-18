@@ -1,17 +1,17 @@
 defmodule CredoChecks.UseColorScale do
   @moduledoc """
-  Ensures the canonical `tymeslot-*` gray scale is used instead of Tailwind's
+  Ensures the canonical `bookdesk-*` gray scale is used instead of Tailwind's
   built-in gray-family scales.
 
   Tailwind ships five interchangeable gray palettes. This project standardizes
-  on `tymeslot-*` to keep the codebase consistent. All other gray-family
+  on `bookdesk-*` to keep the codebase consistent. All other gray-family
   scales are banned:
 
       # Bad
       class="text-gray-900 bg-slate-50 border-neutral-200"
 
       # Good
-      class="text-tymeslot-900 bg-tymeslot-50 border-tymeslot-200"
+      class="text-bookdesk-900 bg-bookdesk-50 border-bookdesk-200"
 
   Banned scales: `gray`, `slate`, `zinc`, `stone`, `neutral`.
   """
@@ -22,7 +22,7 @@ defmodule CredoChecks.UseColorScale do
     exit_status: 0,
     explanations: [
       check: """
-      Use `tymeslot-*` instead of Tailwind's built-in gray scales
+      Use `bookdesk-*` instead of Tailwind's built-in gray scales
       (`gray-*`, `slate-*`, `zinc-*`, `stone-*`, `neutral-*`).
       """,
       params: [
