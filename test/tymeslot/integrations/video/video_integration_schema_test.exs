@@ -174,6 +174,61 @@ defmodule Tymeslot.Integrations.Video.VideoIntegrationSchemaTest do
       refute changeset.valid?
       assert "can't be blank" in errors_on(changeset).refresh_token
     end
+
+    test "saves a Google Meet grant longer than varchar(255)" do
+      user = insert(:user)
+      scope = combined_google_grant()
+
+      # `20250716105819` created `oauth_scope` as varchar(255). The fixture
+      # has to clear that limit itself: a shortened grant would pass even if
+      # the column were never widened, and the callback would still 500.
+      assert String.length(scope) > 255
+
+      # Whole tokens, so `email` does not match the `userinfo.email` URL.
+      tokens = String.split(scope, " ")
+
+      for required <- [
+            "openid",
+            "email",
+            "https://www.googleapis.com/auth/userinfo.email",
+            "https://www.googleapis.com/auth/calendar.events",
+            "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+            "https://www.googleapis.com/auth/meetings.space.created"
+          ] do
+        assert required in tokens
+      end
+
+      attrs = %{
+        user_id: user.id,
+        name: "Google Meet",
+        provider: "google_meet",
+        access_token: "test-token",
+        refresh_token: "test-refresh",
+        token_expires_at: DateTime.add(DateTime.utc_now(), 3600, :second),
+        oauth_scope: scope
+      }
+
+      assert {:ok, integration} =
+               %VideoIntegrationSchema{}
+               |> VideoIntegrationSchema.changeset(attrs)
+               |> Repo.insert()
+
+      assert Repo.reload!(integration).oauth_scope == scope
+
+      # A reconnect writes the same column again. The extra token keeps the
+      # change from being a no-op, and is a scope Google still returns.
+      regranted = scope <> " https://www.googleapis.com/auth/calendar.events.readonly"
+
+      assert {:ok, updated} =
+               integration
+               |> VideoIntegrationSchema.changeset(%{
+                 access_token: "refreshed-token",
+                 oauth_scope: regranted
+               })
+               |> Repo.update()
+
+      assert Repo.reload!(updated).oauth_scope == regranted
+    end
   end
 
   describe "changeset/2 - zoom provider specific fields" do
@@ -508,5 +563,29 @@ defmodule Tymeslot.Integrations.Video.VideoIntegrationSchemaTest do
 
       assert "does not exist" in errors_on(changeset).user_id
     end
+  end
+
+  # What Google returns from a Meet connect when `include_granted_scopes` is
+  # set and Calendar (including a prior broad grant) and sign-in are already
+  # authorised: OIDC, the userinfo URLs Google expands those into, the legacy
+  # calendar grants, the narrow calendar scopes a new connect asks for, and
+  # the Meet scope. Joined, this is the string that overflowed varchar(255).
+  defp combined_google_grant do
+    Enum.join(
+      [
+        "openid",
+        "email",
+        "profile",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile",
+        "https://www.googleapis.com/auth/calendar",
+        "https://www.googleapis.com/auth/calendar.readonly",
+        "https://www.googleapis.com/auth/calendar.calendarlist",
+        "https://www.googleapis.com/auth/calendar.events",
+        "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+        "https://www.googleapis.com/auth/meetings.space.created"
+      ],
+      " "
+    )
   end
 end
