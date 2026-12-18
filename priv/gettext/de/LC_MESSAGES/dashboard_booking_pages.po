@@ -182,7 +182,7 @@ msgstr[1] "Diese Termintypen sind nur auf dieser Seite gelistet und werden über
 #: lib/tymeslot_web/live/dashboard/theme_settings/page_settings_component.ex
 #, elixir-autogen, elixir-format
 msgid "This page is a draft: visitors cannot open it yet. It goes live once it lists a meeting type that can be booked. Until then, only you can see it through Live Preview."
-msgstr "Diese Seite ist ein Entwurf: Besucher können sie noch nicht öffnen. Du geht online, sobald sie einen buchbaren Termintyp enthält. Bis dahin sehen nur du sie in der Live-Vorschau."
+msgstr "Diese Seite ist ein Entwurf: Besucher können sie noch nicht öffnen. Sie geht online, sobald sie einen buchbaren Termintyp enthält. Bis dahin siehst nur du sie in der Live-Vorschau."
 
 #: lib/tymeslot_web/live/dashboard/theme_settings_component.ex
 #, elixir-autogen, elixir-format
