@@ -50,10 +50,10 @@ defmodule Tymeslot.Demo.Copy do
   def translate("What should we pick up?"), do: dgettext("booking", "What should we pick up?")
 
   def translate("A short first conversation. See how a guest picks a time."),
-    do: dgettext("booking", "A short first conversation. See how a guest picks a time.")
+    do: dgettext("meeting_types", "A short first conversation. See how a guest picks a time.")
 
   def translate("What would you like to talk about?"),
-    do: dgettext("booking", "What would you like to talk about?")
+    do: dgettext("meeting_types", "What would you like to talk about?")
 
   def translate(other), do: other
 

@@ -178,6 +178,21 @@ defmodule TymeslotWeb.Plugs.LocalePlugSurfaceTest do
 
       assert app.assigns.locale == "en"
       assert app.assigns.locale_choice == "en"
+
+      dashboard =
+        build_conn()
+        |> Map.put(:request_path, "/dashboard/overview")
+        |> put_req_cookie("bd_locale", "de")
+        |> init_test_session(%{})
+        |> Map.put(:params, %{})
+        |> fetch_session()
+        |> fetch_cookies()
+        |> assign(:current_user, %{id: 1, locale: nil})
+        |> put_req_header("accept-language", "en")
+        |> LocalePlug.call(@app)
+
+      assert dashboard.assigns.locale == "en"
+      assert dashboard.assigns.locale_choice == nil
     end
 
     test "a booking page remembers its own pick on the next visit" do

@@ -21,3 +21,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Intro call"
 msgstr ""
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A short first conversation. See how a guest picks a time."
+msgstr ""
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What would you like to talk about?"
+msgstr ""
