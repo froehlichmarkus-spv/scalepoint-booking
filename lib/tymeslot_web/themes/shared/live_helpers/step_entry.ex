@@ -23,6 +23,7 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.StepEntry do
   alias Tymeslot.Bookings.SubmissionToken
   alias Tymeslot.ContentTranslations
   alias Tymeslot.CustomFields
+  alias Tymeslot.Demo.Copy
   alias Tymeslot.Meetings.SeatBroadcast
   alias Tymeslot.MeetingTypes
   alias Tymeslot.MeetingTypes.FixedDates
@@ -368,8 +369,12 @@ defmodule TymeslotWeb.Themes.Shared.LiveHelpers.StepEntry do
   def assign_meeting_type(socket, meeting_type) do
     # Looked up afresh, not taken from the page's (already translated) list,
     # so its texts are put into the page's content language here, before the
-    # questions and locations are read from it.
-    meeting_type = ContentTranslations.localise(meeting_type, socket.assigns[:content_locale])
+    # questions and locations are read from it. Demo wording is translated
+    # again on this copy: the question the guest answers is read from it.
+    meeting_type =
+      meeting_type
+      |> ContentTranslations.localise(socket.assigns[:content_locale])
+      |> Copy.maybe_type(socket.assigns[:organizer_profile])
 
     socket
     |> ChosenLength.keep_if_offered(meeting_type)

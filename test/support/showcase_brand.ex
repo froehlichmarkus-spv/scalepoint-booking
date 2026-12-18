@@ -33,7 +33,7 @@ defmodule Tymeslot.Test.ShowcaseBrand do
       "enabled" => true,
       "showcase" => Keyword.get(opts, :showcase, true),
       "name" => Keyword.get(opts, :name, "Showcase Test"),
-      "username" => @username,
+      "username" => Keyword.get(opts, :username, @username),
       "owner_email" => "host@showcase.invalid",
       "notify_email" => "host@showcase.invalid"
     }

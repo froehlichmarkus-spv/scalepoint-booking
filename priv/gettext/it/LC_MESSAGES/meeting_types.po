@@ -21,3 +21,13 @@ msgstr "Una breve conversazione iniziale"
 #, elixir-autogen, elixir-format
 msgid "Intro call"
 msgstr "Chiamata introduttiva"
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "A short first conversation. See how a guest picks a time."
+msgstr "Una breve prima conversazione. Guarda come un ospite sceglie un orario."
+
+#: lib/tymeslot/demo/copy.ex
+#, elixir-autogen, elixir-format
+msgid "What would you like to talk about?"
+msgstr "Di cosa vorresti parlare?"
