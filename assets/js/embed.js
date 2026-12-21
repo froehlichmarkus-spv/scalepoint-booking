@@ -994,7 +994,8 @@
     }
   };
 
-  // New embeds call BookDesk24. The previous global still works.
+  // New embeds can call GrowthOSBooking. BookDesk24 and TymeslotBooking still work.
+  window.GrowthOSBooking = window.TymeslotBooking;
   window.BookDesk24 = window.TymeslotBooking;
 
   /**

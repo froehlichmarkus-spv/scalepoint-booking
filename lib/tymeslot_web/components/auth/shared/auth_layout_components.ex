@@ -27,7 +27,7 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
     <main class="gos-auth" data-m="booking" id="main" data-video={to_string(@video)}>
       <aside class="gos-auth-art" aria-hidden="true">
         <p class="mod-chip">
-          <.icon name="hero-calendar-days" class="gos-icon" /> BookDesk24
+          <.icon name="hero-calendar-days" class="gos-icon" /> Growth OS Booking
         </p>
         <div class="claim">
           <p class="claim-title">
@@ -83,7 +83,7 @@ defmodule TymeslotWeb.Shared.Auth.LayoutComponents do
               </div>
             <% @preview == "permission" -> %>
               <div class="gos-auth-status" role="alert">
-                <h2>{dgettext("auth", "You don't have access to BookDesk24")}</h2>
+                <h2>{dgettext("auth", "You don't have access to Growth OS Booking")}</h2>
                 <p class="sub">
                   {dgettext("auth", "Ask an admin if you need a seat on this workspace.")}
                 </p>

@@ -325,7 +325,7 @@ defmodule TymeslotWeb.Dashboard.PlanComponent do
       {dgettext("plans", "Google Meet, Zoom, Teams"), "—", dgettext("plans", "Included")},
       {dgettext("plans", "Group, polls, recurring"), "—", dgettext("plans", "Included")},
       {dgettext("plans", "Payments, webhooks, reminders"), "—", dgettext("plans", "Included")},
-      {dgettext("plans", "Powered by BookDesk24"), dgettext("plans", "Always"),
+      {dgettext("plans", "Powered by Growth OS Booking"), dgettext("plans", "Always"),
        dgettext("plans", "Hidden")},
       {dgettext("plans", "Your logo and accent"), "—", dgettext("plans", "On your booking page")},
       {dgettext("plans", "Story beside the calendar"), "—", dgettext("plans", "Included")}

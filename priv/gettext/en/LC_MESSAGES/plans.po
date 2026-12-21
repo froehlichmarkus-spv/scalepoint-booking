@@ -114,7 +114,7 @@ msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Powered by BookDesk24"
+msgid "Powered by Growth OS Booking"
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
@@ -150,7 +150,7 @@ msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/meeting_settings/meeting_type_form/creation.ex
 #, elixir-autogen, elixir-format
-msgid "This needs BookDesk24 Pro."
+msgid "This needs Growth OS Booking Pro."
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
@@ -196,7 +196,7 @@ msgstr ""
 
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
-msgid "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
+msgid "Growth OS Booking billing is not connected yet. Try again later or write to %{email}."
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex

@@ -27,7 +27,7 @@ defmodule Tymeslot.Emails.Templates.MagicLink do
   end
 
   defp html_body(user, sign_in_url) do
-    label = dgettext("emails_account", "Sign in to BookDesk24")
+    label = dgettext("emails_account", "Sign in to Growth OS Booking")
 
     mjml_content = """
     #{Text.centered_html(Greeting.html(user), padding: "8px 0 4px 0", font_size: "16px")}
@@ -56,7 +56,7 @@ defmodule Tymeslot.Emails.Templates.MagicLink do
 
     #{Greeting.text(user)}
 
-    #{dgettext("emails_account", "Sign in to BookDesk24:")}
+    #{dgettext("emails_account", "Sign in to Growth OS Booking:")}
     #{sign_in_url}
 
     #{LinkLifetime.once(:magic_link)}

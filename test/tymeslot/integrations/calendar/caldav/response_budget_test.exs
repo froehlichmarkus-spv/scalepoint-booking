@@ -56,8 +56,8 @@ defmodule Tymeslot.Integrations.Calendar.CalDAV.ResponseBudgetTest do
 
       assert message ==
                "The calendar server at https://caldav.example.com listed more items than " <>
-                 "BookDesk24 can process at once. If this address points at a single calendar, " <>
-                 "enter your account's server address instead, and BookDesk24 will find your " <>
+                 "Growth OS Booking can process at once. If this address points at a single calendar, " <>
+                 "enter your account's server address instead, and Growth OS Booking will find your " <>
                  "calendars there."
     end
 

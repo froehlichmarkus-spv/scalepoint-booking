@@ -26,8 +26,11 @@ defmodule Tymeslot.Emails.Templates.CalendarsRemovedTest do
       assert email.to == [{"Olivia", "owner@example.com"}]
       assert email.subject == "“Projects” is no longer on your calendar server"
 
-      assert html =~ "is no longer on your calendar server, so BookDesk24 has stopped using it."
-      assert text =~ "is no longer on your calendar server, so BookDesk24 has stopped using it."
+      assert html =~
+               "is no longer on your calendar server, so Growth OS Booking has stopped using it."
+
+      assert text =~
+               "is no longer on your calendar server, so Growth OS Booking has stopped using it."
 
       for body <- [html, text] do
         assert body =~ "Projects"

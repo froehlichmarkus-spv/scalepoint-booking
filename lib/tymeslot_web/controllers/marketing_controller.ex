@@ -1,6 +1,6 @@
 defmodule TymeslotWeb.MarketingController do
   @moduledoc """
-  The public BookDesk24 page: the v2.8 imagery recipe (hero, mood, one dark
+  The public Growth OS Booking page: the v2.8 imagery recipe (hero, mood, one dark
   band, photo CTA). It is not the signed-in product.
   """
   use TymeslotWeb, :controller

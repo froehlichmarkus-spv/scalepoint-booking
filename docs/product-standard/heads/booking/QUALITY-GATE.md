@@ -1,4 +1,4 @@
-# BookDesk24 · quality gate (DS v2.8 imagery + v2.9 auth)
+# Growth OS Booking · quality gate (DS v2.8 imagery + v2.9 auth)
 
 Stand: 27 Nov 2026. Branch `feat/bookdesk24-ds-v2`. Draft PR #7. Not merged.
 

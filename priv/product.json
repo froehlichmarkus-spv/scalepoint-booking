@@ -1,5 +1,5 @@
 {
-  "umbrella": "ScalePoint Outreach OS",
+  "umbrella": "ScalePoint Growth OS",
   "tagline": "Reach prospects. Start conversations. Get booked.",
   "products": [
     {"key": "booking", "name": "ScalePoint Booking", "role": "Scheduler"},

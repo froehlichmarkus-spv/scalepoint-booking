@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.DsMail do
   @moduledoc """
-  Growth OS mail base v3 for BookDesk24.
+  Growth OS mail base v3 for Growth OS Booking.
 
   The HTML and plain-text shells are the module bases
   `priv/email/booking/base.{de,en}.{html,txt}.eex`. Content slots are the
@@ -32,7 +32,7 @@ defmodule Tymeslot.Emails.Shared.DsMail do
   @spec booking_eyebrow(String.t() | nil) :: String.t()
   def booking_eyebrow(topic) do
     topic = topic |> to_string() |> String.trim()
-    if topic == "", do: "BookDesk24", else: "BookDesk24 · " <> topic
+    if topic == "", do: "Growth OS Booking", else: "Growth OS Booking · " <> topic
   end
 
   @doc "Privacy URL. German and English use the same Growth OS page."
@@ -63,7 +63,7 @@ defmodule Tymeslot.Emails.Shared.DsMail do
     assigns = %{
       "subject" => esc(fields[:title]),
       "preheader" => esc(fields[:preheader] || default_preview()),
-      "eyebrow" => esc(fields[:eyebrow] || "BookDesk24"),
+      "eyebrow" => esc(fields[:eyebrow] || "Growth OS Booking"),
       "title" => esc(fields[:headline] || fields[:title]),
       "body" => subtitle_html(fields[:subtitle]) <> (fields[:body] || ""),
       "card" => card && card.html,

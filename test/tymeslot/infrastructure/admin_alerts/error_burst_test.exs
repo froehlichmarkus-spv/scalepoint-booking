@@ -136,8 +136,8 @@ defmodule Tymeslot.Infrastructure.AdminAlerts.ErrorBurstTest do
       assert :ok = perform_job(EmailWorker, email_job.args)
 
       assert_received {:email, email}
-      assert email.to == [{"BookDesk24 Operator", "ops@example.com"}]
-      assert email.subject == "[ERROR] BookDesk24: 12 more error alerts this hour"
+      assert email.to == [{"Growth OS Booking Operator", "ops@example.com"}]
+      assert email.subject == "[ERROR] Growth OS Booking: 12 more error alerts this hour"
       assert email.text_body =~ "RuntimeError in Example.run_15/0: boom 15"
       refute email.text_body =~ "Example.run_5/0"
       assert email.text_body =~ "new_error: 2 alerts"

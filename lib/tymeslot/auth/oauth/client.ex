@@ -14,7 +14,7 @@ defmodule Tymeslot.Auth.OAuth.Client do
 
   require Logger
 
-  @user_agent "BookDesk24"
+  @user_agent "Growth OS Booking"
 
   @type provider :: Providers.provider()
   @type error :: {:provider_rejected, term()} | {:transport, term()} | {:invalid_response, term()}

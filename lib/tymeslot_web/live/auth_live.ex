@@ -184,7 +184,7 @@ defmodule TymeslotWeb.AuthLive do
       data-page-title={assigns[:page_title]}
       data-title-suffix={
         if @current_state == :login,
-          do: " · BookDesk24",
+          do: " · Growth OS Booking",
           else: " · " <> Tymeslot.Brands.suite_title()
       }
       phx-hook="AuthAutoFocus"

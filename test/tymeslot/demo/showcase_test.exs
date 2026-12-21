@@ -51,7 +51,7 @@ defmodule Tymeslot.Demo.ShowcaseTest do
       brand = Enum.find(Brands.all(), &(&1.showcase == true))
       Brands.bind(brand)
 
-      assert Brands.footer_href() == "/bookdesk24"
+      assert Brands.footer_href() == "/growth-os-booking"
     end
 
     test "path/0 names the page" do

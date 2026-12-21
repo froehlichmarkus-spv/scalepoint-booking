@@ -298,15 +298,15 @@ defmodule TymeslotWeb.AuthLiveTest do
     # name="description">` tag on its own says nothing about what the page
     # actually claims to be.
     @indexable_auth_pages [
-      {"login", "/auth/login", "Log In · BookDesk24",
-       "Sign in to your BookDesk24 account to manage scheduling links, availability, and bookings."},
+      {"login", "/auth/login", "Log In · Growth OS Booking",
+       "Sign in to your Growth OS Booking account to manage scheduling links, availability, and bookings."},
       {"signup", "/auth/signup", "Create an Account · ScalePoint Growth OS · Booking",
-       "Create a BookDesk24 account and start sharing your availability in minutes. No credit card required."},
+       "Create a Growth OS Booking account and start sharing your availability in minutes. No credit card required."},
       {"reset password", "/auth/reset-password",
        "Reset Password · ScalePoint Growth OS · Booking",
-       "Enter your email to receive a password reset link for your BookDesk24 account."},
+       "Enter your email to receive a password reset link for your Growth OS Booking account."},
       {"reset password form", :token, "Choose a New Password · ScalePoint Growth OS · Booking",
-       "Choose a strong new password for your BookDesk24 account."}
+       "Choose a strong new password for your Growth OS Booking account."}
     ]
 
     for {name, path, title, description} <- @indexable_auth_pages do

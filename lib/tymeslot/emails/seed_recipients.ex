@@ -3,7 +3,7 @@ defmodule Tymeslot.Emails.SeedRecipients do
   Addresses that must not receive mail.
 
   The neutral tenant has been a placeholder on two retired domains, and is
-  now BookDesk24. Seeding used to register that owner
+  now Growth OS Booking. Seeding used to register that owner
   through the normal sign-up path, which queues "Verify your email" before
   the account is marked verified. The job does not look at `verified_at`,
   so a later retry still delivers. `SEED_NEUTRAL_TENANT=false` only skips

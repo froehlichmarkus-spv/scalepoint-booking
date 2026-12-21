@@ -81,7 +81,7 @@ defmodule Tymeslot.Plans.Billing do
   def unavailable_message do
     dgettext(
       "plans",
-      "BookDesk24 billing is not connected yet. Try again later or write to %{email}.",
+      "Growth OS Booking billing is not connected yet. Try again later or write to %{email}.",
       email: ErrorHTML.support_email()
     )
   end

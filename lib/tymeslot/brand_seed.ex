@@ -52,7 +52,7 @@ defmodule Tymeslot.BrandSeed do
     end)
   end
 
-  # BookDesk24 is the optional second tenant and stays disabled until its
+  # Growth OS Booking is the optional second tenant and stays disabled until its
   # domain is bought. Production does not register that owner. Provisioning
   # itself sends no verification mail; a queued "Verify your email" is what
   # reached host@scheduler24.io after the account was already verified.
@@ -154,7 +154,7 @@ defmodule Tymeslot.BrandSeed do
 
   defp theme(profile, brand) do
     # The showcase page is the product's own demo, so it takes the cool
-    # "harbour" scheme that sits with the BookDesk24 marketing page.
+    # "harbour" scheme that sits with the Growth OS Booking marketing page.
     scheme =
       cond do
         brand.layout == "sales_room" -> "ink"

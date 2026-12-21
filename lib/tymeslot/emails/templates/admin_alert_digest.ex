@@ -18,7 +18,7 @@ defmodule Tymeslot.Emails.Templates.AdminAlertDigest do
 
   Always English, like `Tymeslot.Emails.Templates.AdminAlert`: it goes to the
   operator's configured alert address, not to a user with a stored locale,
-  and inbox rules file it by its `[SEVERITY] BookDesk24:` subject prefix. The
+  and inbox rules file it by its `[SEVERITY] Growth OS Booking:` subject prefix. The
   text below is plain English with no gettext, for the reason given in
   `Tymeslot.Emails.Templates.AdminAlert`.
   """
@@ -34,18 +34,18 @@ defmodule Tymeslot.Emails.Templates.AdminAlertDigest do
   @spec render(String.t(), map()) :: Email.t()
   def render(recipient, digest) do
     MjmlEmail.base_email()
-    |> Email.to({"BookDesk24 Operator", recipient})
+    |> Email.to({"Growth OS Booking Operator", recipient})
     |> Email.subject(subject(digest))
     |> Email.html_body(html_body(digest))
     |> Email.text_body(text_body(digest))
   end
 
   defp subject(%{"kind" => "errors"} = digest) do
-    "[ERROR] BookDesk24: #{pluralise(total_alerts(digest), "more error alert")} this hour"
+    "[ERROR] Growth OS Booking: #{pluralise(total_alerts(digest), "more error alert")} this hour"
   end
 
   defp subject(digest) do
-    "[INFO] BookDesk24: daily digest (#{pluralise(total_alerts(digest), "alert")})"
+    "[INFO] Growth OS Booking: daily digest (#{pluralise(total_alerts(digest), "alert")})"
   end
 
   defp html_body(digest) do
@@ -69,7 +69,7 @@ defmodule Tymeslot.Emails.Templates.AdminAlertDigest do
 
     TemplateHelper.compile_system_template(
       mjml_content,
-      "BookDesk24 Admin Alert Digest",
+      "Growth OS Booking Admin Alert Digest",
       subject(digest),
       intent: copy.intent,
       eyebrow: "Admin",
@@ -104,7 +104,7 @@ defmodule Tymeslot.Emails.Templates.AdminAlertDigest do
         "#{pluralise(total_alerts(digest), "error alert")} held back after this hour's " <>
           "first ones, newest first",
       footer:
-        "BookDesk24 emails the first few new or returning errors of an hour at once and " <>
+        "Growth OS Booking emails the first few new or returning errors of an hour at once and " <>
           "collects the rest here, so a bad deploy sends one email rather than one per error.",
       text_title: "BOOKDESK24 ERROR ALERT ROLL-UP",
       stage_title: "Error alert roll-up",
@@ -116,7 +116,7 @@ defmodule Tymeslot.Emails.Templates.AdminAlertDigest do
     %{
       headline: "#{pluralise(total_alerts(digest), "info alert")} since the last digest",
       footer:
-        "This is an automated daily digest from BookDesk24. Warnings and errors are emailed " <>
+        "This is an automated daily digest from Growth OS Booking. Warnings and errors are emailed " <>
           "as they happen; informational alerts are collected here.",
       text_title: "BOOKDESK24 ADMIN ALERT DIGEST",
       stage_title: "Daily alert digest",

@@ -264,5 +264,5 @@ msgstr "Das war eine Demo-Buchung. Es wurde nichts gesendet."
 
 #: lib/tymeslot_web/themes/shared/components/demo_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "With your own BookDesk24 page, your guest gets a confirmation email here."
-msgstr "Mit deiner eigenen BookDesk24-Seite bekommt dein Gast hier eine Bestätigungs-E-Mail."
+msgid "With your own Growth OS Booking page, your guest gets a confirmation email here."
+msgstr "Mit deiner eigenen Growth OS Booking-Seite bekommt dein Gast hier eine Bestätigungs-E-Mail."

@@ -64,7 +64,7 @@ defmodule Tymeslot.Emails.Branding do
   The brand name substituted into email copy: the logo's alt text, the inbox
   preview line, the document title, and the organiser strip's fallback title.
 
-  Never returns nil — an instance that has not set one gets "BookDesk24".
+  Never returns nil — an instance that has not set one gets "Growth OS Booking".
   """
   @spec brand_name() :: String.t()
   def brand_name do
@@ -202,7 +202,7 @@ defmodule Tymeslot.Emails.Branding do
 
   @doc """
   Bytes of the logo to attach to an email: the custom logo when one is
-  configured and readable, the stock BookDesk24 logo otherwise, and `:error`
+  configured and readable, the stock Growth OS Booking logo otherwise, and `:error`
   when neither can be read.
   """
   @spec logo_bytes() :: {:ok, binary()} | :error
