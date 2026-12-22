@@ -12,6 +12,10 @@ defmodule TymeslotWeb.MarketingController do
     conn
     |> put_layout(false)
     |> put_root_layout(false)
+    # `/` is served by RootRedirectController, which reuses this action for
+    # unauthenticated visitors. Pin the view so that reuse still renders the
+    # public BookDesk24 page rather than looking up RootRedirectHTML.
+    |> put_view(html: TymeslotWeb.MarketingHTML)
     |> render(:show, demo_path: Showcase.path())
   end
 end
