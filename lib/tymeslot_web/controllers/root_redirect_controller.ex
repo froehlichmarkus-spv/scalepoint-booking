@@ -1,19 +1,22 @@
 defmodule TymeslotWeb.RootRedirectController do
   @moduledoc """
-  Handles the root path routing for self-hosted deployments.
+  Handles the root path.
 
     * Redirects authenticated users to the dashboard.
-    * Redirects unauthenticated users to the login page.
+    * Renders the public BookDesk24 marketing landing page for unauthenticated
+      visitors, so `/` is a public homepage rather than a login wall.
   """
   use TymeslotWeb, :controller
 
-  @doc "Redirects `/` to the dashboard or the login page."
+  alias TymeslotWeb.MarketingController
+
+  @doc "Redirects `/` to the dashboard, or renders the public landing page."
   @spec index(Plug.Conn.t(), map()) :: Plug.Conn.t()
-  def index(conn, _params) do
+  def index(conn, params) do
     if conn.assigns[:current_user] do
       redirect(conn, to: ~p"/dashboard")
     else
-      redirect(conn, to: ~p"/auth/login")
+      MarketingController.show(conn, params)
     end
   end
 end

@@ -16,7 +16,7 @@ defmodule TymeslotWeb.FallbackControllerTest do
       body = conn |> get("/invalid/path/to/trigger/fallback") |> response(404)
 
       # Not the bare Phoenix "Not Found" text — a self-contained, branded page
-      # whose primary action routes to "/", which sends visitors on to auth.
+      # whose primary action routes to "/", the public BookDesk24 landing page.
       # The headline is translated, so HEEx renders it as dynamic content and
       # escapes the apostrophe; the browser still shows a plain one.
       assert body =~ "This page doesn&#39;t exist"
