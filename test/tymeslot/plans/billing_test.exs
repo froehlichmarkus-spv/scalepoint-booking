@@ -14,13 +14,13 @@ defmodule Tymeslot.Plans.BillingTest do
 
   test "an unreachable billing service is one language, with the product and the support address" do
     for {locale, sentence, other} <- [
-          {"en", "BookDesk24 billing is not connected yet", "noch nicht da"},
-          {"de", "Die Abrechnung von BookDesk24 ist noch nicht da", "not connected yet"}
+          {"en", "Growth OS Booking billing is not connected yet", "noch nicht da"},
+          {"de", "Die Abrechnung von Growth OS Booking ist noch nicht da", "not connected yet"}
         ] do
       message =
         Gettext.with_locale(TymeslotWeb.Gettext, locale, fn -> Billing.unavailable_message() end)
 
-      assert message =~ "BookDesk24"
+      assert message =~ "Growth OS Booking"
       assert message =~ ErrorHTML.support_email()
       assert message =~ sentence
       refute message =~ other

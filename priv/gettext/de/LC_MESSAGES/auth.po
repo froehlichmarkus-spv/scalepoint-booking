@@ -109,7 +109,7 @@ msgstr "Ungültiges Token zum Zurücksetzen"
 #: lib/tymeslot_web/components/auth/registration/signup_component.ex
 #, elixir-autogen, elixir-format
 msgid "Join Tymeslot"
-msgstr "Bei BookDesk24 registrieren"
+msgstr "Bei Growth OS Booking registrieren"
 
 #: lib/tymeslot_web/components/auth/session/password_reset_component.ex
 #: lib/tymeslot_web/live/auth_live/page_meta_helper.ex
@@ -128,7 +128,7 @@ msgstr "Anmelden"
 #: lib/tymeslot_web/components/auth/session/login_component.ex
 #, elixir-autogen, elixir-format
 msgid "Log in to Tymeslot"
-msgstr "Bei BookDesk24 anmelden"
+msgstr "Bei Growth OS Booking anmelden"
 
 #: lib/tymeslot_web/controllers/auth/session_controller.ex
 #, elixir-autogen, elixir-format
@@ -761,8 +761,8 @@ msgstr "Versuch es erneut in"
 
 #: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
 #, elixir-autogen, elixir-format
-msgid "You don't have access to BookDesk24"
-msgstr "Du hast keinen Zugang zu BookDesk24"
+msgid "You don't have access to Growth OS Booking"
+msgstr "Du hast keinen Zugang zu Growth OS Booking"
 
 #: lib/tymeslot_web/components/dashboard_layout.ex
 #, elixir-autogen, elixir-format
@@ -777,22 +777,22 @@ msgstr "oder setze dein Passwort zurück."
 #: lib/tymeslot_web/live/auth_live/page_meta_helper.ex
 #, elixir-autogen, elixir-format
 msgid "Choose a strong new password for your Tymeslot account."
-msgstr "Wähle ein starkes neues Passwort für dein BookDesk24-Konto."
+msgstr "Wähle ein starkes neues Passwort für dein Growth OS Booking-Konto."
 
 #: lib/tymeslot_web/live/auth_live/page_meta_helper.ex
 #, elixir-autogen, elixir-format
 msgid "Create a Tymeslot account and start sharing your availability in minutes. No credit card required."
-msgstr "Leg ein BookDesk24-Konto an und teile deine Verfügbarkeit in wenigen Minuten. Keine Kreditkarte nötig."
+msgstr "Leg ein Growth OS Booking-Konto an und teile deine Verfügbarkeit in wenigen Minuten. Keine Kreditkarte nötig."
 
 #: lib/tymeslot_web/live/auth_live/page_meta_helper.ex
 #, elixir-autogen, elixir-format
 msgid "Enter your email to receive a password reset link for your Tymeslot account."
-msgstr "Gib deine E-Mail-Adresse ein. Du bekommst einen Link, um das Passwort für dein BookDesk24-Konto zurückzusetzen."
+msgstr "Gib deine E-Mail-Adresse ein. Du bekommst einen Link, um das Passwort für dein Growth OS Booking-Konto zurückzusetzen."
 
 #: lib/tymeslot_web/live/auth_live/page_meta_helper.ex
 #, elixir-autogen, elixir-format
 msgid "Sign in to your Tymeslot account to manage scheduling links, availability, and bookings."
-msgstr "Melde dich in deinem BookDesk24-Konto an, um Termine, Verfügbarkeit und Buchungen zu verwalten."
+msgstr "Melde dich in deinem Growth OS Booking-Konto an, um Termine, Verfügbarkeit und Buchungen zu verwalten."
 
 #: lib/tymeslot_web/components/auth/session/password_reset_component.ex
 #, elixir-autogen, elixir-format

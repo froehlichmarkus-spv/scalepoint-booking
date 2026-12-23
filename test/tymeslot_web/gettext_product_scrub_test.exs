@@ -7,11 +7,11 @@ defmodule TymeslotWeb.GettextProductScrubTest do
 
   alias Tymeslot.Brands
 
-  test "the house brand shows BookDesk24 instead of the old product name" do
+  test "the house brand shows Growth OS Booking instead of the old product name" do
     Brands.bind(nil)
 
     assert dgettext("onboarding", "Welcome to your Tymeslot dashboard") ==
-             "Welcome to your BookDesk24 dashboard"
+             "Welcome to your Growth OS Booking dashboard"
   end
 
   test "a tenant name replaces the old product name" do

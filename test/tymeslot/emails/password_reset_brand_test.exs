@@ -4,7 +4,7 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
   The neutral brand removes the house name from mail that is not about that
   tenant. That replacement must not run inside the reset URL, or
-  `book.scalepoint-ventures.com` becomes `book.BookDesk24-ventures.com`.
+  `book.scalepoint-ventures.com` becomes `book.Growth OS Booking-ventures.com`.
   Mail to a known tenant owner uses that tenant's name and sender.
   """
 
@@ -26,10 +26,10 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
   defp optional_brand do
     Enum.find(Brands.documents(), &(&1.key == "neutral" and not &1.house_brand)) ||
-      flunk("optional BookDesk24 tenant is missing")
+      flunk("optional Growth OS Booking tenant is missing")
   end
 
-  test "keeps the reset URL verbatim when BookDesk24 is the active brand" do
+  test "keeps the reset URL verbatim when Growth OS Booking is the active brand" do
     user = build_user_data(%{name: "Demo Host", email: "host@bookdesk24.com", username: "studio"})
 
     email =
@@ -40,8 +40,8 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
     assert email.html_body =~ @reset_url
     assert email.text_body =~ @reset_url
-    refute email.html_body =~ "BookDesk24-ventures"
-    refute email.text_body =~ "BookDesk24-ventures"
+    refute email.html_body =~ "Growth OS Booking-ventures"
+    refute email.text_body =~ "Growth OS Booking-ventures"
 
     # The tenant is disabled, so the address is a demo mailbox and the send
     # is dropped instead of delivered.
@@ -80,12 +80,12 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
     body =
       email.html_body
       |> String.replace("bookdesk24-logo.png", "")
-      |> String.replace(~s(alt="BookDesk24"), "")
-      |> String.replace("ScalePoint Growth OS BookDesk24", "ScalePoint Growth OS")
-      |> String.replace("BookDesk24 ·", "·")
+      |> String.replace(~s(alt="Growth OS Booking"), "")
+      |> String.replace("ScalePoint Growth OS Growth OS Booking", "ScalePoint Growth OS")
+      |> String.replace("Growth OS Booking ·", "·")
 
-    refute body =~ "BookDesk24"
-    refute email.text_body =~ "BookDesk24"
+    refute body =~ "Growth OS Booking"
+    refute email.text_body =~ "Growth OS Booking"
   end
 
   test "replaces the house name in prose and leaves addresses alone" do

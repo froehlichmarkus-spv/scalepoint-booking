@@ -114,8 +114,8 @@ msgstr "Propulsé par"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Powered by BookDesk24"
-msgstr "Propulsé par BookDesk24"
+msgid "Powered by Growth OS Booking"
+msgstr "Propulsé par Growth OS Booking"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -150,8 +150,8 @@ msgstr "L’offre Free comprend 1 type d’événement. Passez à Pro pour des t
 
 #: lib/tymeslot_web/live/dashboard/meeting_settings/meeting_type_form/creation.ex
 #, elixir-autogen, elixir-format
-msgid "This needs BookDesk24 Pro."
-msgstr "Cela nécessite BookDesk24 Pro."
+msgid "This needs Growth OS Booking Pro."
+msgstr "Cela nécessite Growth OS Booking Pro."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -196,8 +196,8 @@ msgstr "Votre logo et votre couleur d’accent font partie de Pro."
 
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
-msgid "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
-msgstr "La facturation BookDesk24 n’est pas encore connectée. Réessayez plus tard ou écrivez à %{email}."
+msgid "Growth OS Booking billing is not connected yet. Try again later or write to %{email}."
+msgstr "La facturation Growth OS Booking n’est pas encore connectée. Réessayez plus tard ou écrivez à %{email}."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format

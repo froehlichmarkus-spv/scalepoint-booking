@@ -1,4 +1,4 @@
-# BookDesk24 — Gate 2: SaaS-Ready, White-Label und User Journey
+# Growth OS Booking — Gate 2: SaaS-Ready, White-Label und User Journey
 
 **Datum:** 26. November 2026
 **Branch:** `qa/bookdesk24-saas-ready` gegen `main` (PR #1 und #2 sind gemergt)
@@ -15,7 +15,7 @@
 | 100 % White-Label | **8 / 10** | ≥ 9 | Sichtbarer Text ist die Marke; Kataloge bleiben auf main |
 | User Journey lokal | **8 / 10** | ≥ 9 | Pro-Zahlung gibt es erst mit dem Billing-Dienst |
 
-Lokal laufen Registrierung, Verifizierung, Login, Passwort-Reset, Buchung, Absage und Verschieben. Der 14-Tage-Pro-Trial startet ohne Karte. Checkout und Portal antworten mit dem deutschen Satz „Die Abrechnung von BookDesk24 ist noch nicht da.“ Es gibt keinen eigenen Billing-Stub-Server und keinen Stripe-Aufruf. `priv/gettext` ist identisch mit `main`. Die Du-Umstellung liegt auf PR #7.
+Lokal laufen Registrierung, Verifizierung, Login, Passwort-Reset, Buchung, Absage und Verschieben. Der 14-Tage-Pro-Trial startet ohne Karte. Checkout und Portal antworten mit dem deutschen Satz „Die Abrechnung von Growth OS Booking ist noch nicht da.“ Es gibt keinen eigenen Billing-Stub-Server und keinen Stripe-Aufruf. `priv/gettext` ist identisch mit `main`. Die Du-Umstellung liegt auf PR #7.
 
 `mix credo --strict` ist auf diesem Branch grün. Die gezielten Auth-, Passwort-, Webhook- und Plan-Tests sind grün. Die volle `mix test`-Suite (CI, etwa 45 Minuten) ist hier nicht noch einmal komplett gelaufen.
 
@@ -36,17 +36,17 @@ Lokal laufen Registrierung, Verifizierung, Login, Passwort-Reset, Buchung, Absag
 
 | ID | Score | Ergebnis | Beleg |
 |---|---:|---|---|
-| WL-1 | 8 | Signup, Plan, Buchung und 404 zeigen BookDesk24 und ScalePoint. Gettext ersetzt den Upstream-Namen zur Laufzeit durch den Markennamen (`TymeslotWeb.Gettext.ProductScrub`). CSS-Klassen `tymeslot-*` bleiben im HTML. | `01-signup.png`, `15-booking-home.png` |
+| WL-1 | 8 | Signup, Plan, Buchung und 404 zeigen Growth OS Booking und ScalePoint. Gettext ersetzt den Upstream-Namen zur Laufzeit durch den Markennamen (`TymeslotWeb.Gettext.ProductScrub`). CSS-Klassen `tymeslot-*` bleiben im HTML. | `01-signup.png`, `15-booking-home.png` |
 | WL-2 | 7 | Absender ist ScalePoint Ventures. Das Inline-Logo heißt jetzt `bookdesk24-logo.png`. Links in der lokalen Mail zeigen auf `localhost:4000`, in Produktion auf `PHX_HOST`. | Mailbox, `mjml_email.ex` |
 | WL-3 | 5 | Nur localhost. Kein DNS- oder CNAME-Eingriff. | — |
 | WL-4 | 4 | Google-Consent bleibt laut Lead-Bericht im Testing-Modus. Keine Console-Credentials, nichts geändert. | Lead-Bericht |
-| WL-5 | 8 | Seitentitel der Auth-Seiten: `ScalePoint Growth OS · Booking`. Buchungstitel: `Schedule with Markus Fröhlich · BookDesk24`. Manifest unter `/site.webmanifest`, Favicon aus der Brand. | Signup-HTML, `20-404.png` |
-| WL-6 | 8 | 404 ist markiert: Titel `Page not found · BookDesk24`, Text „Go to BookDesk24“, `support@scalepoint-ventures.com`. 500-Template liegt daneben und ist nicht extra ausgelöst. In Dev mit `DEBUG_ERRORS=true` siehst du stattdessen die Phoenix-Debugseite. | `20-404.png` |
+| WL-5 | 8 | Seitentitel der Auth-Seiten: `ScalePoint Growth OS · Booking`. Buchungstitel: `Schedule with Markus Fröhlich · Growth OS Booking`. Manifest unter `/site.webmanifest`, Favicon aus der Brand. | Signup-HTML, `20-404.png` |
+| WL-6 | 8 | 404 ist markiert: Titel `Page not found · Growth OS Booking`, Text „Go to Growth OS Booking“, `support@scalepoint-ventures.com`. 500-Template liegt daneben und ist nicht extra ausgelöst. In Dev mit `DEBUG_ERRORS=true` siehst du stattdessen die Phoenix-Debugseite. | `20-404.png` |
 | WL-7 | 5 | Stripe-Konto, Produkttexte und Portal-Links sind nicht angefasst. Vendor-Namen in Stripe-Beschreibungen aus dem Lead-Bericht können noch da sein. | — |
-| WL-8 | 6 | Keine neuen Hilfe-Seiten. Die In-App-Texte der Auth- und Plan-Fläche sind auf BookDesk24 gezogen. Ein vollständiger Help-Audit fehlt. | — |
+| WL-8 | 6 | Keine neuen Hilfe-Seiten. Die In-App-Texte der Auth- und Plan-Fläche sind auf Growth OS Booking gezogen. Ein vollständiger Help-Audit fehlt. | — |
 | WL-9 | 8 | Ausgehende Webhooks senden `X-BookDesk24-*` und `User-Agent: BookDesk24-Webhooks/1.0`. Alte Token-Header werden beim Redirect weiter entfernt. Doku: `docs/qa/WEBHOOK-HEADERS.md`. | Header-Tests |
 
-„the scheduler“ ist aus der 404 und den Katalogen raus. Der Button heißt „Go to BookDesk24“, auf Deutsch „Weiter zu %{product}“.
+„the scheduler“ ist aus der 404 und den Katalogen raus. Der Button heißt „Go to Growth OS Booking“, auf Deutsch „Weiter zu %{product}“.
 
 ## Area 3 — User Journey: 7 / 10
 

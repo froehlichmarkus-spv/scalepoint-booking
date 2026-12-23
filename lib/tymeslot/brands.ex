@@ -19,6 +19,7 @@ defmodule Tymeslot.Brands do
   @house_tokens [
     "ScalePoint Ventures",
     "ScalePoint Booking",
+    "ScalePoint Growth OS",
     "ScalePoint Outreach OS",
     "ScalePoint"
   ]
@@ -248,14 +249,14 @@ defmodule Tymeslot.Brands do
   @spec chrome_suffix() :: term()
   def chrome_suffix, do: " · " <> chrome_name()
 
-  @doc "Customer-facing product. Tenants override it; the house default is BookDesk24."
+  @doc "Customer-facing product. Tenants override it; the house default is Growth OS Booking."
   @spec product_name(term()) :: term()
   def product_name(brand \\ nil) do
     brand = brand || mail_identity()
 
     cond do
       present?(brand.product_name) -> brand.product_name
-      brand.house_brand -> "BookDesk24"
+      brand.house_brand -> "Growth OS Booking"
       true -> brand.name
     end
   end
@@ -340,7 +341,7 @@ defmodule Tymeslot.Brands do
     href = public_url(brand)
 
     cond do
-      brand.showcase == true -> "/bookdesk24"
+      brand.showcase == true -> "/growth-os-booking"
       is_nil(href) -> "#"
       brand.house_brand -> href
       leak?(href) -> "#"
@@ -403,16 +404,16 @@ defmodule Tymeslot.Brands do
   @spec scrub(term(), term()) :: term()
   def scrub(text, brand) when is_binary(text) do
     brand = brand || mail_identity()
-    # House copy says BookDesk24. A tenant's own name replaces both the old
-    # product token and BookDesk24, so a white-label mail does not name either.
+    # House copy uses Growth OS Booking. Tenants replace that name and BookDesk24.
     replacement = if brand.house_brand, do: product_name(brand), else: brand.name
 
-    text = replace_visible(text, @legacy_name, replacement)
+    text =
+      replace_visible(replace_visible(text, @legacy_name, replacement), "BookDesk24", replacement)
 
     if brand.house_brand do
       text
     else
-      branded = replace_visible(text, "BookDesk24", brand.name)
+      branded = replace_visible(text, "Growth OS Booking", brand.name)
 
       scrubbed =
         Enum.reduce(@house_tokens, branded, fn token, acc ->
@@ -598,7 +599,7 @@ defmodule Tymeslot.Brands do
 
   # Visible prose only. A link, a hostname, or an address is an identifier:
   # replacing "scalepoint" inside `book.scalepoint-ventures.com` turns the
-  # reset link into `book.BookDesk24-ventures.com`.
+  # reset link into `book.Growth OS Booking-ventures.com`.
   defp replace_visible(text, needle, replacement) when is_binary(needle) do
     replace_visible_regex(~r/#{Regex.escape(needle)}/i, text, replacement)
   end

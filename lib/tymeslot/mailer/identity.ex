@@ -7,7 +7,7 @@ defmodule Tymeslot.Mailer.Identity do
   has not set `MAIL_FROM` keeps its current sender. When those are unset
   too, the suite defaults apply:
 
-    * From: BookDesk24 <noreply@scalepoint-ventures.com>
+    * From: Growth OS Booking <noreply@scalepoint-ventures.com>
     * Reply-To: support@scalepoint-ventures.com
 
   A tenant from-name is applied later by
@@ -16,7 +16,7 @@ defmodule Tymeslot.Mailer.Identity do
   """
 
   @default_from_email "noreply@scalepoint-ventures.com"
-  @default_from_name "BookDesk24"
+  @default_from_name "Growth OS Booking"
   @default_reply_to "support@scalepoint-ventures.com"
 
   @type t :: %{from_name: String.t(), from_email: String.t(), reply_to: String.t()}
@@ -83,7 +83,7 @@ defmodule Tymeslot.Mailer.Identity do
     end
   end
 
-  # "BookDesk24 <noreply@scalepoint-ventures.com>" or a bare address.
+  # "Growth OS Booking <noreply@scalepoint-ventures.com>" or a bare address.
   defp parse_from(value) do
     case Regex.run(~r/\A(?<name>.*?)\s*<(?<email>[^<>]+)>\s*\z/, value) do
       [_all, name, email] ->

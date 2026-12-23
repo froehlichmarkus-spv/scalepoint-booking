@@ -5,7 +5,7 @@ defmodule Tymeslot.Webhooks.HeadersTest do
 
   alias Tymeslot.Webhooks.Headers
 
-  test "current names use the BookDesk24 prefix" do
+  test "current names use the Growth OS Booking prefix" do
     assert Headers.token() == "X-BookDesk24-Token"
     assert Headers.signature() == "X-BookDesk24-Signature"
     assert Headers.timestamp() == "X-BookDesk24-Timestamp"

@@ -54,7 +54,7 @@ defmodule TymeslotWeb.Dashboard.PlanBillingControllerTest do
     conn = conn |> log_in_user(user) |> post("/dashboard/plan/checkout", %{"interval" => "month"})
 
     assert redirected_to(conn) == "/dashboard/plan"
-    assert Flash.get(conn.assigns.flash, :error) =~ "BookDesk24"
+    assert Flash.get(conn.assigns.flash, :error) =~ "Growth OS Booking"
   end
 
   test "a noop checkout stays on the plan page", %{conn: conn, user: user} do
@@ -161,8 +161,8 @@ defmodule TymeslotWeb.Dashboard.PlanBillingControllerTest do
 
   defp down_copy do
     [
-      {"en", "BookDesk24 billing is not connected yet", "noch nicht da"},
-      {"de", "Die Abrechnung von BookDesk24 ist noch nicht da", "not connected yet"}
+      {"en", "Growth OS Booking billing is not connected yet", "noch nicht da"},
+      {"de", "Die Abrechnung von Growth OS Booking ist noch nicht da", "not connected yet"}
     ]
   end
 

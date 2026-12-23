@@ -761,8 +761,8 @@ msgstr "Inténtalo de nuevo"
 
 #: lib/tymeslot_web/components/auth/shared/auth_layout_components.ex
 #, elixir-autogen, elixir-format
-msgid "You don't have access to BookDesk24"
-msgstr "You don't have access to BookDesk24"
+msgid "You don't have access to Growth OS Booking"
+msgstr "You don't have access to Growth OS Booking"
 
 #: lib/tymeslot_web/components/dashboard_layout.ex
 #, elixir-autogen, elixir-format

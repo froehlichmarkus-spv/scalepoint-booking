@@ -1,6 +1,6 @@
 defmodule Tymeslot.Plans do
   @moduledoc """
-  BookDesk24 plan status, kept locally so a request never calls billing.
+  Growth OS Booking plan status, kept locally so a request never calls billing.
 
   A missing entitlement is Free. A new account gets a local 14-day Pro trial
   immediately. growth-os-billing later overwrites that row; an older
