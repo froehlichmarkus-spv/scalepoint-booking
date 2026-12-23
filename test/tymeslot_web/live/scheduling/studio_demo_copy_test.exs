@@ -31,7 +31,7 @@ defmodule TymeslotWeb.Live.Scheduling.StudioDemoCopyTest do
   setup do
     RateLimiter.clear_all()
     AvailabilityCache.clear_all()
-    ShowcaseBrand.install(username: "studio", name: "Growth OS Booking")
+    ShowcaseBrand.install(username: "studio", name: "ScalePoint Booking")
     organiser()
     :ok
   end

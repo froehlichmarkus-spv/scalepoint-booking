@@ -163,7 +163,7 @@ defmodule TymeslotWeb.Dashboard.MeetingSettings.MeetingTypeForm.Creation do
       )
 
   defp error_message(:pro_required),
-    do: dgettext("plans", "This needs Growth OS Booking Pro.")
+    do: dgettext("plans", "This needs ScalePoint Booking Pro.")
 
   defp error_message(:insufficient_plan),
     do: dgettext("dashboard_meeting_form", "Custom booking questions are available on Pro plans.")

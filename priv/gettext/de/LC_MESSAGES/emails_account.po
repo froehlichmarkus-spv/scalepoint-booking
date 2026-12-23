@@ -610,160 +610,160 @@ msgstr "Bitte bestätige deine E-Mail-Adresse."
 
 #: lib/tymeslot/emails/templates/email_change_notification.ex
 #, elixir-autogen, elixir-format
-msgid "A change was requested on your Growth OS Booking account."
-msgstr "Für dein Growth OS Booking-Konto wurde eine Änderung angefordert."
+msgid "A change was requested on your ScalePoint Booking account."
+msgstr "Für dein ScalePoint Booking-Konto wurde eine Änderung angefordert."
 
 #: lib/tymeslot/emails/templates/email_change_notification.ex
 #, elixir-autogen, elixir-format
-msgid "A request has been made to change the email address on your Growth OS Booking account. We're letting you know so you can confirm it was you."
-msgstr "für dein Growth OS Booking-Konto wurde eine Änderung der E-Mail-Adresse angefordert. Wir informierst, damit du bestätigst können, dass du das selbst waren."
+msgid "A request has been made to change the email address on your ScalePoint Booking account. We're letting you know so you can confirm it was you."
+msgstr "für dein ScalePoint Booking-Konto wurde eine Änderung der E-Mail-Adresse angefordert. Wir informierst, damit du bestätigst können, dass du das selbst waren."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "An administrator has created a Growth OS Booking account for you. Accept the invitation to choose how you'll sign in and set up your booking page."
-msgstr "Ein Administrator hat ein Growth OS Booking-Konto für dich erstellt. Nimm die Einladung an, um deine Anmeldemethode zu wählen und deine Buchungsseite einzurichten."
+msgid "An administrator has created a ScalePoint Booking account for you. Accept the invitation to choose how you'll sign in and set up your booking page."
+msgstr "Ein Administrator hat ein ScalePoint Booking-Konto für dich erstellt. Nimm die Einladung an, um deine Anmeldemethode zu wählen und deine Buchungsseite einzurichten."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "As you asked, your Growth OS Booking account has been deleted, together with everything in it. This cannot be undone."
-msgstr "Wie gewünscht wurde dein Growth OS Booking-Konto samt allen Inhalten gelöscht. Das kann nicht rückgängig gemacht werden."
+msgid "As you asked, your ScalePoint Booking account has been deleted, together with everything in it. This cannot be undone."
+msgstr "Wie gewünscht wurde dein ScalePoint Booking-Konto samt allen Inhalten gelöscht. Das kann nicht rückgängig gemacht werden."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "As you asked, your Growth OS Booking account is scheduled for deletion on %{date}. Until then it is frozen: your booking page is offline and nobody can book you. If you change your mind, sign in before that date and you can restore your account."
-msgstr "Wie gewünscht wird dein Growth OS Booking-Konto am %{date} gelöscht. Bis dahin ist es eingefroren: deine Buchungsseite ist offline und niemand kann bei dir buchen. Wenn du es dir anders überlegst, melde dich vor diesem Datum an und stelle dein Konto wieder her."
+msgid "As you asked, your ScalePoint Booking account is scheduled for deletion on %{date}. Until then it is frozen: your booking page is offline and nobody can book you. If you change your mind, sign in before that date and you can restore your account."
+msgstr "Wie gewünscht wird dein ScalePoint Booking-Konto am %{date} gelöscht. Bis dahin ist es eingefroren: deine Buchungsseite ist offline und niemand kann bei dir buchen. Wenn du es dir anders überlegst, melde dich vor diesem Datum an und stelle dein Konto wieder her."
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "Confirm the new email address on your Growth OS Booking account."
-msgstr "Bestätige die neue E-Mail-Adresse deines Growth OS Booking-Kontos."
+msgid "Confirm the new email address on your ScalePoint Booking account."
+msgstr "Bestätige die neue E-Mail-Adresse deines ScalePoint Booking-Kontos."
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "Confirm your email to finish signing up for Growth OS Booking."
-msgstr "Bestätige deine E-Mail-Adresse, um die Registrierung bei Growth OS Booking abzuschließen."
+msgid "Confirm your email to finish signing up for ScalePoint Booking."
+msgstr "Bestätige deine E-Mail-Adresse, um die Registrierung bei ScalePoint Booking abzuschließen."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Email Address Changed - Growth OS Booking Account"
-msgstr "E-Mail-Adresse geändert – Growth OS Booking-Konto"
+msgid "Email Address Changed - ScalePoint Booking Account"
+msgstr "E-Mail-Adresse geändert – ScalePoint Booking-Konto"
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "If you did not ask for this, contact whoever runs this Growth OS Booking service straight away."
-msgstr "Wenn du das nicht veranlasst hast, wende dich umgehend an den Betreiber dieses Growth OS Booking-Dienstes."
+msgid "If you did not ask for this, contact whoever runs this ScalePoint Booking service straight away."
+msgstr "Wenn du das nicht veranlasst hast, wende dich umgehend an den Betreiber dieses ScalePoint Booking-Dienstes."
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Sign In to Growth OS Booking"
-msgstr "Bei Growth OS Booking anmelden"
+msgid "Sign In to ScalePoint Booking"
+msgstr "Bei ScalePoint Booking anmelden"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Sign In to Growth OS Booking:"
-msgstr "Bei Growth OS Booking anmelden:"
+msgid "Sign In to ScalePoint Booking:"
+msgstr "Bei ScalePoint Booking anmelden:"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Someone asked to reset the password for your Growth OS Booking account, but your account signs in with %{provider}, so it has no password to reset. Use the button below and choose %{provider} to sign in."
-msgstr "Jemand hat das Zurücksetzen des Passworts für dein Growth OS Booking-Konto angefordert. Dein Konto meldet sich jedoch über %{provider} an und hat daher kein Passwort, das zurückgesetzt werden könnte. Nutze die Schaltfläche unten und wähle %{provider}, um dich anzumelden."
+msgid "Someone asked to reset the password for your ScalePoint Booking account, but your account signs in with %{provider}, so it has no password to reset. Use the button below and choose %{provider} to sign in."
+msgstr "Jemand hat das Zurücksetzen des Passworts für dein ScalePoint Booking-Konto angefordert. Dein Konto meldet sich jedoch über %{provider} an und hat daher kein Passwort, das zurückgesetzt werden könnte. Nutze die Schaltfläche unten und wähle %{provider}, um dich anzumelden."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new Growth OS Booking account with this email address, which already has an account. If it was you, sign in below, or reset your password if you can't remember it."
-msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues Growth OS Booking-Konto zu erstellen, obwohl für sie bereits ein Konto besteht. Falls du das warst, melde dich unten an oder setze dein Passwort zurück, wenn du es nicht mehr weißt."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address, which already has an account. If it was you, sign in below, or reset your password if you can't remember it."
+msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues ScalePoint Booking-Konto zu erstellen, obwohl für sie bereits ein Konto besteht. Falls du das warst, melde dich unten an oder setze dein Passwort zurück, wenn du es nicht mehr weißt."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new Growth OS Booking account with this email address, which already has an account. If it was you, sign in with %{provider} below."
-msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues Growth OS Booking-Konto zu erstellen, obwohl für sie bereits ein Konto besteht. Falls du das warst, melde dich unten über %{provider} an."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address, which already has an account. If it was you, sign in with %{provider} below."
+msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues ScalePoint Booking-Konto zu erstellen, obwohl für sie bereits ein Konto besteht. Falls du das warst, melde dich unten über %{provider} an."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new Growth OS Booking account with this email address. It belongs to an account that is scheduled for deletion on %{date}. If it was you, sign in before then to restore that account, or sign up again after that date."
-msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues Growth OS Booking-Konto zu erstellen. Sie gehört zu einem Konto, dessen Löschung für den %{date} geplant ist. Falls du das warst, melde dich vor diesem Datum an, um das Konto wiederherzustellen, oder registriere dich nach diesem Datum erneut."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address. It belongs to an account that is scheduled for deletion on %{date}. If it was you, sign in before then to restore that account, or sign up again after that date."
+msgstr "Jemand hat gerade versucht, mit dieser E-Mail-Adresse ein neues ScalePoint Booking-Konto zu erstellen. Sie gehört zu einem Konto, dessen Löschung für den %{date} geplant ist. Falls du das warst, melde dich vor diesem Datum an, um das Konto wiederherzustellen, oder registriere dich nach diesem Datum erneut."
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "This link expires in 24 hours. If you didn't sign up for Growth OS Booking, you can ignore this email and no account will be created."
-msgstr "Dieser Link ist 24 Stunden gültig. Falls du dich nicht bei Growth OS Booking registriert hast, kannst du diese E-Mail ignorieren; es wird kein Konto erstellt."
+msgid "This link expires in 24 hours. If you didn't sign up for ScalePoint Booking, you can ignore this email and no account will be created."
+msgstr "Dieser Link ist 24 Stunden gültig. Falls du dich nicht bei ScalePoint Booking registriert hast, kannst du diese E-Mail ignorieren; es wird kein Konto erstellt."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "You already have a Growth OS Booking account"
-msgstr "Du hast bereits ein Growth OS Booking-Konto"
+msgid "You already have a ScalePoint Booking account"
+msgstr "Du hast bereits ein ScalePoint Booking-Konto"
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "You asked to change the email address on your Growth OS Booking account to %{new_email}."
-msgstr "Du hast angefordert, die E-Mail-Adresse deines Growth OS Booking-Kontos auf %{new_email} zu ändern."
+msgid "You asked to change the email address on your ScalePoint Booking account to %{new_email}."
+msgstr "Du hast angefordert, die E-Mail-Adresse deines ScalePoint Booking-Kontos auf %{new_email} zu ändern."
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "You asked to change the email address on your Growth OS Booking account. Confirm the new address below to finish the switch."
-msgstr "Du hast angefordert, die E-Mail-Adresse deines Growth OS Booking-Kontos zu ändern. Bestätige unten die neue Adresse, um die Umstellung abzuschließen."
+msgid "You asked to change the email address on your ScalePoint Booking account. Confirm the new address below to finish the switch."
+msgstr "Du hast angefordert, die E-Mail-Adresse deines ScalePoint Booking-Kontos zu ändern. Bestätige unten die neue Adresse, um die Umstellung abzuschließen."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "You're invited to Growth OS Booking"
-msgstr "Du bist zu Growth OS Booking eingeladen"
+msgid "You're invited to ScalePoint Booking"
+msgstr "Du bist zu ScalePoint Booking eingeladen"
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "You're signing up for Growth OS Booking with %{provider}. Confirm this email address to create your account and sign in."
-msgstr "Du registrierst dich bei Growth OS Booking über %{provider}. Bestätige diese E-Mail-Adresse, um dein Konto zu erstellen und dich anzumelden."
+msgid "You're signing up for ScalePoint Booking with %{provider}. Confirm this email address to create your account and sign in."
+msgstr "Du registrierst dich bei ScalePoint Booking über %{provider}. Bestätige diese E-Mail-Adresse, um dein Konto zu erstellen und dich anzumelden."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account email address has been successfully changed."
-msgstr "Die E-Mail-Adresse deines Growth OS Booking-Kontos wurde erfolgreich geändert."
+msgid "Your ScalePoint Booking account email address has been successfully changed."
+msgstr "Die E-Mail-Adresse deines ScalePoint Booking-Kontos wurde erfolgreich geändert."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
-msgstr "Die E-Mail-Adresse deines Growth OS Booking-Kontos wurde erfolgreich geändert. Diese Bestätigung geht an deine bisherige Adresse, damit du weißt, dass die Umstellung erfolgt ist."
+msgid "Your ScalePoint Booking account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
+msgstr "Die E-Mail-Adresse deines ScalePoint Booking-Kontos wurde erfolgreich geändert. Diese Bestätigung geht an deine bisherige Adresse, damit du weißt, dass die Umstellung erfolgt ist."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account has been deleted"
-msgstr "Dein Growth OS Booking-Konto wurde gelöscht"
+msgid "Your ScalePoint Booking account has been deleted"
+msgstr "Dein ScalePoint Booking-Konto wurde gelöscht"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account has no password"
-msgstr "Dein Growth OS Booking-Konto hat kein Passwort"
+msgid "Your ScalePoint Booking account has no password"
+msgstr "Dein ScalePoint Booking-Konto hat kein Passwort"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account has no password to reset."
-msgstr "Dein Growth OS Booking-Konto hat kein Passwort, das zurückgesetzt werden könnte."
+msgid "Your ScalePoint Booking account has no password to reset."
+msgstr "Dein ScalePoint Booking-Konto hat kein Passwort, das zurückgesetzt werden könnte."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account is ready. Accept the invitation to sign in."
-msgstr "Dein Growth OS Booking-Konto ist bereit. Nimm die Einladung an, um dich anzumelden."
+msgid "Your ScalePoint Booking account is ready. Accept the invitation to sign in."
+msgstr "Dein ScalePoint Booking-Konto ist bereit. Nimm die Einladung an, um dich anzumelden."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking account is scheduled for deletion"
-msgstr "Dein Growth OS Booking-Konto ist zur Löschung vorgemerkt"
+msgid "Your ScalePoint Booking account is scheduled for deletion"
+msgstr "Dein ScalePoint Booking-Konto ist zur Löschung vorgemerkt"
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your Growth OS Booking email address has been changed."
-msgstr "Die E-Mail-Adresse deines Growth OS Booking-Kontos wurde geändert."
+msgid "Your ScalePoint Booking email address has been changed."
+msgstr "Die E-Mail-Adresse deines ScalePoint Booking-Kontos wurde geändert."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your upcoming bookings have been deleted from Growth OS Booking. Your guests were not notified. Calendar events and video links that already exist have been left as they are. If a meeting will not take place, please contact your guests yourself."
-msgstr "Deine anstehenden Buchungen wurden aus Growth OS Booking gelöscht. Deine Gäste wurden nicht benachrichtigt. Bereits vorhandene Kalendereinträge und Videolinks wurden unverändert belassen. Wenn ein Termin nicht stattfindet, informiere deine Gäste bitte selbst."
+msgid "Your upcoming bookings have been deleted from ScalePoint Booking. Your guests were not notified. Calendar events and video links that already exist have been left as they are. If a meeting will not take place, please contact your guests yourself."
+msgstr "Deine anstehenden Buchungen wurden aus ScalePoint Booking gelöscht. Deine Gäste wurden nicht benachrichtigt. Bereits vorhandene Kalendereinträge und Videolinks wurden unverändert belassen. Wenn ein Termin nicht stattfindet, informiere deine Gäste bitte selbst."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your upcoming bookings will be deleted from Growth OS Booking with your account. Your guests will not be notified. Calendar events and video links that already exist will stay as they are. If a meeting will not take place, please contact your guests yourself."
-msgstr "Deine anstehenden Buchungen werden zusammen mit deinem Konto aus Growth OS Booking gelöscht. Deine Gäste werden nicht benachrichtigt. Bereits vorhandene Kalendereinträge und Videolinks bleiben unverändert bestehen. Wenn ein Termin nicht stattfindet, informiere deine Gäste bitte selbst."
+msgid "Your upcoming bookings will be deleted from ScalePoint Booking with your account. Your guests will not be notified. Calendar events and video links that already exist will stay as they are. If a meeting will not take place, please contact your guests yourself."
+msgstr "Deine anstehenden Buchungen werden zusammen mit deinem Konto aus ScalePoint Booking gelöscht. Deine Gäste werden nicht benachrichtigt. Bereits vorhandene Kalendereinträge und Videolinks bleiben unverändert bestehen. Wenn ein Termin nicht stattfindet, informiere deine Gäste bitte selbst."
 
 #: lib/tymeslot/emails/shared/link_lifetime.ex
 #, elixir-autogen, elixir-format
@@ -799,13 +799,13 @@ msgstr "Anmeldung"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format
-msgid "Sign in to Growth OS Booking"
-msgstr "Bei Growth OS Booking anmelden"
+msgid "Sign in to ScalePoint Booking"
+msgstr "Bei ScalePoint Booking anmelden"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format
-msgid "Sign in to Growth OS Booking:"
-msgstr "Bei Growth OS Booking anmelden:"
+msgid "Sign in to ScalePoint Booking:"
+msgstr "Bei ScalePoint Booking anmelden:"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format

@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Buttons do
   @moduledoc """
-  Primary call-to-action buttons for Growth OS Booking emails.
+  Primary call-to-action buttons for ScalePoint Booking emails.
 
   Pill-shaped, bold, single-CTA ethos. The button background comes from the
   caller-supplied `intent` — a button always matches the intent of the email

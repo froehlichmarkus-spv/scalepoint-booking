@@ -7,11 +7,11 @@ defmodule TymeslotWeb.GettextProductScrubTest do
 
   alias Tymeslot.Brands
 
-  test "the house brand shows Growth OS Booking instead of the old product name" do
+  test "the house brand shows ScalePoint Booking instead of the old product name" do
     Brands.bind(nil)
 
     assert dgettext("onboarding", "Welcome to your Tymeslot dashboard") ==
-             "Welcome to your Growth OS Booking dashboard"
+             "Welcome to your ScalePoint Booking dashboard"
   end
 
   test "a tenant name replaces the old product name" do
@@ -20,5 +20,15 @@ defmodule TymeslotWeb.GettextProductScrubTest do
 
     assert dgettext("onboarding", "Welcome to your Tymeslot dashboard") ==
              "Welcome to your Acme dashboard"
+  end
+
+  test "a tenant named ScalePoint Booking keeps a single product name" do
+    brand = Brands.neutral_default()
+    Brands.bind(%{brand | name: "ScalePoint Booking", house_brand: false, product_name: nil})
+
+    assert Brands.scrub("With your own ScalePoint Booking page") ==
+             "With your own ScalePoint Booking page"
+
+    refute Brands.scrub("With your own ScalePoint Booking page") =~ "Booking Booking"
   end
 end

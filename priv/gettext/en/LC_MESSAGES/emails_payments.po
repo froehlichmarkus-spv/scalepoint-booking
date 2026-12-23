@@ -294,10 +294,10 @@ msgstr ""
 
 #: lib/tymeslot/emails/templates/connect_account_restricted.ex
 #, elixir-autogen, elixir-format
-msgid "Once Stripe is satisfied, your account state updates automatically. Nothing more is needed on Growth OS Booking's side."
+msgid "Once Stripe is satisfied, your account state updates automatically. Nothing more is needed on ScalePoint Booking's side."
 msgstr ""
 
 #: lib/tymeslot/emails/templates/series_refund_failed.ex
 #, elixir-autogen, elixir-format
-msgid "Refund the attendee from your payments in Growth OS Booking or from your Stripe dashboard, or let them know what happens next."
+msgid "Refund the attendee from your payments in ScalePoint Booking or from your Stripe dashboard, or let them know what happens next."
 msgstr ""

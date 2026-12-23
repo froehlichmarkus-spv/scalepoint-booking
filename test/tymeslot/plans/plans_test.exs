@@ -43,7 +43,7 @@ defmodule Tymeslot.PlansTest do
 
   test "brand tokens file matches the Growth OS contract" do
     Brands.reload()
-    assert Brands.product_name() == "Growth OS Booking"
+    assert Brands.product_name() == "ScalePoint Booking"
     css = File.read!(Path.expand("brand/tokens.css"))
 
     assert css =~
@@ -53,7 +53,7 @@ defmodule Tymeslot.PlansTest do
   test "the house brand exposes both product names" do
     Brands.reload()
     brand = Brands.neutral_default()
-    assert Brands.product_name(brand) == "Growth OS Booking"
+    assert Brands.product_name(brand) == "ScalePoint Booking"
     assert Brands.suite_name(brand) == "ScalePoint Ventures Growth OS"
     assert Brands.module_name(brand) == "Booking"
     assert Brands.suite_title(brand) == "ScalePoint Growth OS · Booking"

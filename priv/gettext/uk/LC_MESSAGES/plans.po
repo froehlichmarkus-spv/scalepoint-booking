@@ -114,8 +114,8 @@ msgstr "Працює на"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Powered by Growth OS Booking"
-msgstr "Працює на Growth OS Booking"
+msgid "Powered by ScalePoint Booking"
+msgstr "Працює на ScalePoint Booking"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -150,8 +150,8 @@ msgstr "План Free містить 1 тип події. Перейдіть н�
 
 #: lib/tymeslot_web/live/dashboard/meeting_settings/meeting_type_form/creation.ex
 #, elixir-autogen, elixir-format
-msgid "This needs Growth OS Booking Pro."
-msgstr "Для цього потрібен Growth OS Booking Pro."
+msgid "This needs ScalePoint Booking Pro."
+msgstr "Для цього потрібен ScalePoint Booking Pro."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -196,8 +196,8 @@ msgstr "Ваш логотип і колір акценту входять до P
 
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
-msgid "Growth OS Booking billing is not connected yet. Try again later or write to %{email}."
-msgstr "Оплата Growth OS Booking ще не підключена. Спробуйте пізніше або напишіть на %{email}."
+msgid "ScalePoint Booking billing is not connected yet. Try again later or write to %{email}."
+msgstr "Оплата ScalePoint Booking ще не підключена. Спробуйте пізніше або напишіть на %{email}."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format

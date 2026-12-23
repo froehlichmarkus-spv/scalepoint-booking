@@ -201,7 +201,7 @@ defmodule Tymeslot.Slack.API do
 
   # Extract a fallback text string for accessibility / push notifications.
   defp extract_fallback_text(blocks) do
-    Enum.find_value(blocks, "Growth OS Booking notification", fn
+    Enum.find_value(blocks, "ScalePoint Booking notification", fn
       %{"type" => "header", "text" => %{"text" => text}} -> text
       %{"type" => "section", "text" => %{"text" => text}} -> text
       _block -> nil

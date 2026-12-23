@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Frame do
   @moduledoc """
-  The shared outer MJML scaffold for every Growth OS Booking email.
+  The shared outer MJML scaffold for every ScalePoint Booking email.
 
   Both the transactional layout (`MjmlEmail.base_mjml_template/2`) and the
   system layout (`Layouts.system_layout/2`) render the same outer shell —

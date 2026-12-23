@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Styles do
   @moduledoc """
-  Public facade for the Growth OS Booking email design system.
+  Public facade for the ScalePoint Booking email design system.
 
   The system is split across three focused sub-modules:
 

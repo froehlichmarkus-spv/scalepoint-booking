@@ -264,5 +264,5 @@ msgstr "This was a demo booking. Nothing was sent."
 
 #: lib/tymeslot_web/themes/shared/components/demo_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "With your own Growth OS Booking page, your guest gets a confirmation email here."
-msgstr "With your own Growth OS Booking page, your guest gets a confirmation email here."
+msgid "With your own ScalePoint Booking page, your guest gets a confirmation email here."
+msgstr "With your own ScalePoint Booking page, your guest gets a confirmation email here."

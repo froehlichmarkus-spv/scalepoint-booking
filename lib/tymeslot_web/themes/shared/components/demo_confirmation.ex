@@ -38,7 +38,7 @@ defmodule TymeslotWeb.Themes.Shared.Components.DemoConfirmation do
         {dgettext("booking_confirmation", "This was a demo booking. Nothing was sent.")}
         {dgettext(
           "booking_confirmation",
-          "With your own Growth OS Booking page, your guest gets a confirmation email here."
+          "With your own ScalePoint Booking page, your guest gets a confirmation email here."
         )}
       </p>
       <a href={~p"/auth/signup"} class="demo-confirmation__cta" data-testid="demo-signup">

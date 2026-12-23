@@ -397,7 +397,7 @@ defmodule Tymeslot.Workers.SyncExchangeCalendarWorkerTest do
       assert {:discard, reason} = run(integration)
 
       assert reason ==
-               "Exchange server returned more data than Growth OS Booking can process at once"
+               "Exchange server returned more data than ScalePoint Booking can process at once"
 
       # An expected end of the job: no error report every cycle.
       assert SyncExchangeCalendarWorker.expected_outcome?(reason)

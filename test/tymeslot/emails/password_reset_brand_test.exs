@@ -4,7 +4,7 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
   The neutral brand removes the house name from mail that is not about that
   tenant. That replacement must not run inside the reset URL, or
-  `book.scalepoint-ventures.com` becomes `book.Growth OS Booking-ventures.com`.
+  `book.scalepoint-ventures.com` becomes `book.ScalePoint Booking-ventures.com`.
   Mail to a known tenant owner uses that tenant's name and sender.
   """
 
@@ -26,10 +26,10 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
   defp optional_brand do
     Enum.find(Brands.documents(), &(&1.key == "neutral" and not &1.house_brand)) ||
-      flunk("optional Growth OS Booking tenant is missing")
+      flunk("optional ScalePoint Booking tenant is missing")
   end
 
-  test "keeps the reset URL verbatim when Growth OS Booking is the active brand" do
+  test "keeps the reset URL verbatim when ScalePoint Booking is the active brand" do
     user = build_user_data(%{name: "Demo Host", email: "host@bookdesk24.com", username: "studio"})
 
     email =
@@ -40,8 +40,8 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
 
     assert email.html_body =~ @reset_url
     assert email.text_body =~ @reset_url
-    refute email.html_body =~ "Growth OS Booking-ventures"
-    refute email.text_body =~ "Growth OS Booking-ventures"
+    refute email.html_body =~ "ScalePoint Booking-ventures"
+    refute email.text_body =~ "ScalePoint Booking-ventures"
 
     # The tenant is disabled, so the address is a demo mailbox and the send
     # is dropped instead of delivered.
@@ -80,12 +80,12 @@ defmodule Tymeslot.Emails.PasswordResetBrandTest do
     body =
       email.html_body
       |> String.replace("bookdesk24-logo.png", "")
-      |> String.replace(~s(alt="Growth OS Booking"), "")
-      |> String.replace("ScalePoint Growth OS Growth OS Booking", "ScalePoint Growth OS")
-      |> String.replace("Growth OS Booking ·", "·")
+      |> String.replace(~s(alt="ScalePoint Booking"), "")
+      |> String.replace("ScalePoint Growth OS ScalePoint Booking", "ScalePoint Growth OS")
+      |> String.replace("ScalePoint Booking ·", "·")
 
-    refute body =~ "Growth OS Booking"
-    refute email.text_body =~ "Growth OS Booking"
+    refute body =~ "ScalePoint Booking"
+    refute email.text_body =~ "ScalePoint Booking"
   end
 
   test "replaces the house name in prose and leaves addresses alone" do

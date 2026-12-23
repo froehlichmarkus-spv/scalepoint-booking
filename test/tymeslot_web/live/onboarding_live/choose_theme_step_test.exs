@@ -83,8 +83,8 @@ defmodule TymeslotWeb.OnboardingLive.ChooseThemeStepTest do
     assert swatch_tag(html, "cobalt") =~ ~s(aria-label="Kobalt")
     assert html =~ ~s(>Kobalt</span>)
 
-    # The old product name is rewritten to Growth OS Booking. Other untranslated names stay as given.
-    assert swatch_tag(html, "tymeslot") =~ ~s(aria-label="Growth OS Booking")
+    # The old product name is rewritten to ScalePoint Booking. Other untranslated names stay as given.
+    assert swatch_tag(html, "tymeslot") =~ ~s(aria-label="ScalePoint Booking")
   end
 
   test "marks the choice the stored setting holds" do

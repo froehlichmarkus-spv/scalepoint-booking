@@ -294,10 +294,10 @@ msgstr "Po zrušení zbývajících termínů série se účastníkovi nepodaři
 
 #: lib/tymeslot/emails/templates/connect_account_restricted.ex
 #, elixir-autogen, elixir-format
-msgid "Once Stripe is satisfied, your account state updates automatically. Nothing more is needed on Growth OS Booking's side."
-msgstr "Jakmile bude Stripe spokojen, stav vašeho účtu se aktualizuje automaticky. Ze strany Growth OS Bookingu už není potřeba nic dalšího."
+msgid "Once Stripe is satisfied, your account state updates automatically. Nothing more is needed on ScalePoint Booking's side."
+msgstr "Jakmile bude Stripe spokojen, stav vašeho účtu se aktualizuje automaticky. Ze strany ScalePoint Bookingu už není potřeba nic dalšího."
 
 #: lib/tymeslot/emails/templates/series_refund_failed.ex
 #, elixir-autogen, elixir-format
-msgid "Refund the attendee from your payments in Growth OS Booking or from your Stripe dashboard, or let them know what happens next."
-msgstr "Vraťte účastníkovi peníze ve svých platbách v aplikaci Growth OS Booking nebo na nástěnce Stripe, případně mu dejte vědět, jak to bude dál."
+msgid "Refund the attendee from your payments in ScalePoint Booking or from your Stripe dashboard, or let them know what happens next."
+msgstr "Vraťte účastníkovi peníze ve svých platbách v aplikaci ScalePoint Booking nebo na nástěnce Stripe, případně mu dejte vědět, jak to bude dál."

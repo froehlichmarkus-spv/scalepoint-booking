@@ -97,7 +97,7 @@ defmodule Tymeslot.Bookings.NextcloudTalkBookingLifecycleTest do
                 "lobbyState" => 1,
                 "lobbyTimer" => DateTime.to_unix(start_time),
                 "description" =>
-                  "Booked through Growth OS Booking.\n\nReference: " <> reference(booked)
+                  "Booked through ScalePoint Booking.\n\nReference: " <> reference(booked)
               }}
            ]
 

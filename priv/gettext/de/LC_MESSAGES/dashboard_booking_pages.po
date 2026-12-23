@@ -353,7 +353,7 @@ msgstr "Gespeichert."
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format
 msgid "Show a short story beside the calendar. A Free page keeps the calendar and the badge."
-msgstr "Zeig neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und den Hinweis „Bereitgestellt von Growth OS Booking“."
+msgstr "Zeig neben dem Kalender eine kurze Geschichte. Eine Free-Seite behält den Kalender und den Hinweis „Bereitgestellt von ScalePoint Booking“."
 
 #: lib/tymeslot_web/live/dashboard/sales_room_component.ex
 #, elixir-autogen, elixir-format

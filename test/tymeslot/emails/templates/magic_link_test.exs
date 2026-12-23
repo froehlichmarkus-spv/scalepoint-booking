@@ -42,6 +42,6 @@ defmodule Tymeslot.Emails.Templates.MagicLinkTest do
     assert reset.html_body =~ "Speichern und anmelden"
     assert reset.html_body =~ "Er funktioniert einmal und"
     assert magic.html_body =~ "Er funktioniert einmal und 15 Minuten lang."
-    assert magic.html_body =~ "Bei Growth OS Booking anmelden"
+    assert magic.html_body =~ "Bei ScalePoint Booking anmelden"
   end
 end

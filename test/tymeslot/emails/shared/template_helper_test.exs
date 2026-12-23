@@ -15,7 +15,7 @@ defmodule Tymeslot.Emails.Shared.TemplateHelperTest do
         )
 
       # Should use default preview text from system_layout
-      assert html =~ "A message from Growth OS Booking"
+      assert html =~ "A message from ScalePoint Booking"
     end
 
     test "uses provided preview when not nil" do

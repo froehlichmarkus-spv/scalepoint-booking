@@ -10,17 +10,17 @@ defmodule Tymeslot.Mailer.IdentityTest do
 
   test "uses the suite defaults when nothing is set" do
     assert Identity.resolve(getenv(%{})) == %{
-             from_name: "Growth OS Booking",
+             from_name: "ScalePoint Booking",
              from_email: "noreply@scalepoint-ventures.com",
              reply_to: "support@scalepoint-ventures.com"
            }
   end
 
   test "parses a display name out of MAIL_FROM" do
-    env = %{"MAIL_FROM" => "Growth OS Booking <noreply@scalepoint-ventures.com>"}
+    env = %{"MAIL_FROM" => "ScalePoint Booking <noreply@scalepoint-ventures.com>"}
 
     assert Identity.resolve(getenv(env)) == %{
-             from_name: "Growth OS Booking",
+             from_name: "ScalePoint Booking",
              from_email: "noreply@scalepoint-ventures.com",
              reply_to: "support@scalepoint-ventures.com"
            }

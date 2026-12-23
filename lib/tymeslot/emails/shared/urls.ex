@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Urls do
   @moduledoc """
-  App URL building helpers for Growth OS Booking emails.
+  App URL building helpers for ScalePoint Booking emails.
   """
 
   alias Tymeslot.Utils.UrlBuilder

@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.MjmlEmail do
   @moduledoc """
-  Base MJML template for Growth OS Booking transactional emails.
+  Base MJML template for ScalePoint Booking transactional emails.
 
   ## Anatomy
 
@@ -313,7 +313,7 @@ defmodule Tymeslot.Emails.Shared.MjmlEmail do
   Display name on `From`.
 
   A white-label tenant's `sender_name` wins when it is set. The house
-  brand uses the platform name (`MAIL_FROM`, default Growth OS Booking).
+  brand uses the platform name (`MAIL_FROM`, default ScalePoint Booking).
   """
   @spec fetch_from_name() :: String.t()
   def fetch_from_name do
@@ -322,7 +322,7 @@ defmodule Tymeslot.Emails.Shared.MjmlEmail do
         name
 
       _unused ->
-        get_config_email_setting(:from_name) || "Growth OS Booking"
+        get_config_email_setting(:from_name) || "ScalePoint Booking"
     end
   end
 

@@ -39,7 +39,8 @@ defmodule Tymeslot.Emails.Templates.EmailChangeConfirmed do
 
   defp recipient_and_subject(:old, old_email, _new_email),
     do:
-      {old_email, dgettext("emails_account", "Email Address Changed - Growth OS Booking Account")}
+      {old_email,
+       dgettext("emails_account", "Email Address Changed - ScalePoint Booking Account")}
 
   defp recipient_and_subject(:new, _old_email, new_email),
     do: {new_email, dgettext("emails_account", "Email Address Changed Successfully")}
@@ -68,14 +69,14 @@ defmodule Tymeslot.Emails.Templates.EmailChangeConfirmed do
     do:
       dgettext(
         "emails_account",
-        "Your Growth OS Booking account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
+        "Your ScalePoint Booking account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
       )
 
   defp intro(:new),
     do:
       dgettext(
         "emails_account",
-        "Your Growth OS Booking account email address has been successfully changed."
+        "Your ScalePoint Booking account email address has been successfully changed."
       )
 
   defp security_notice(:old),
@@ -114,7 +115,7 @@ defmodule Tymeslot.Emails.Templates.EmailChangeConfirmed do
     TemplateHelper.compile_system_template(
       mjml_content,
       dgettext("emails_account", "Account Update"),
-      dgettext("emails_account", "Your Growth OS Booking email address has been changed."),
+      dgettext("emails_account", "Your ScalePoint Booking email address has been changed."),
       intent: @intent,
       eyebrow: dgettext("emails_account", "Confirmed"),
       stage_title: dgettext("emails_account", "Email change complete"),

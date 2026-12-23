@@ -8,14 +8,14 @@ defmodule Tymeslot.Emails.Templates.AdminAlertTest do
     test "goes to the operator, under a subject carrying the severity" do
       email = AdminAlert.render("ops@example.com", "Payments", :warning, "Payment failed", %{})
 
-      assert email.to == [{"Growth OS Booking Operator", "ops@example.com"}]
-      assert email.subject == "[WARNING] Growth OS Booking: Payments"
+      assert email.to == [{"ScalePoint Booking Operator", "ops@example.com"}]
+      assert email.subject == "[WARNING] ScalePoint Booking: Payments"
     end
 
     test "marks an error with the warning sign" do
       email = AdminAlert.render("ops@example.com", "Payments", :error, "Payment failed", %{})
 
-      assert email.subject == "[ERROR] ⚠️ Growth OS Booking: Payments"
+      assert email.subject == "[ERROR] ⚠️ ScalePoint Booking: Payments"
     end
 
     test "stays in English whatever the process locale" do
@@ -55,7 +55,7 @@ defmodule Tymeslot.Emails.Templates.AdminAlertTest do
         AdminAlert.render("ops@example.com", "General", :warning, "Test alert", %{}).html_body
 
       assert html =~ "<!doctype html>"
-      assert html =~ "<title>Growth OS Booking Admin Alert</title>"
+      assert html =~ "<title>ScalePoint Booking Admin Alert</title>"
       assert html =~ "Test alert"
       assert String.ends_with?(String.trim(html), "</html>")
     end

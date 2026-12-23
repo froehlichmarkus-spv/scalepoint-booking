@@ -1,6 +1,6 @@
 defmodule TymeslotWeb.MarketingShowcaseLinkTest do
   @moduledoc """
-  The public Growth OS Booking page links the demo booking page when, and only when,
+  The public ScalePoint Booking page links the demo booking page when, and only when,
   an enabled brand is marked `showcase`. The link follows the brand's
   username, so it cannot point at a page that is not there.
   """

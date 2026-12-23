@@ -71,15 +71,22 @@ defmodule TymeslotWeb.MarketingControllerTest do
   test "the previous /bookdesk24 path still serves the public page", %{conn: conn} do
     body = conn |> get(~p"/bookdesk24") |> html_response(200)
 
-    assert body =~ "<title>Growth OS Booking</title>"
-    assert body =~ "Growth OS Booking"
+    assert body =~ "<title>ScalePoint Booking</title>"
+    assert body =~ "ScalePoint Booking"
     refute body =~ "BookDesk24"
   end
 
-  test "the public page names Growth OS Booking", %{conn: conn} do
+  test "the public page names ScalePoint Booking", %{conn: conn} do
+    body = conn |> get(~p"/scalepoint-booking") |> html_response(200)
+
+    assert body =~ "<title>ScalePoint Booking</title>"
+    assert body =~ ~s(<p class="pill">ScalePoint Booking</p>)
+  end
+
+  test "the previous /growth-os-booking path still serves the public page", %{conn: conn} do
     body = conn |> get(~p"/growth-os-booking") |> html_response(200)
 
-    assert body =~ "<title>Growth OS Booking</title>"
-    assert body =~ ~s(<p class="pill">Growth OS Booking</p>)
+    assert body =~ "<title>ScalePoint Booking</title>"
+    assert body =~ "ScalePoint Booking"
   end
 end

@@ -53,8 +53,8 @@ defmodule Tymeslot.Emails.BrandingTest do
   defp png_path, do: temp_file(png_bytes())
 
   describe "brand_name/0" do
-    test "defaults to Growth OS Booking when the instance has not set one" do
-      assert Branding.brand_name() == "Growth OS Booking"
+    test "defaults to ScalePoint Booking when the instance has not set one" do
+      assert Branding.brand_name() == "ScalePoint Booking"
     end
 
     test "returns the configured name" do
@@ -63,11 +63,11 @@ defmodule Tymeslot.Emails.BrandingTest do
       assert Branding.brand_name() == "Beaver Dental"
     end
 
-    test "falls back to Growth OS Booking when the override is cleared" do
+    test "falls back to ScalePoint Booking when the override is cleared" do
       {:ok, _settings} = AppSettings.update(%{email_brand_name: "Beaver Dental"})
       {:ok, _settings} = AppSettings.update(%{email_brand_name: nil})
 
-      assert Branding.brand_name() == "Growth OS Booking"
+      assert Branding.brand_name() == "ScalePoint Booking"
     end
   end
 
@@ -300,11 +300,11 @@ defmodule Tymeslot.Emails.BrandingTest do
       )
     end
 
-    test "the stock branding renders the Growth OS Booking name and turquoise accent" do
+    test "the stock branding renders the ScalePoint Booking name and turquoise accent" do
       mjml = transactional_mjml()
 
-      assert mjml =~ ~s(alt="Growth OS Booking")
-      assert mjml =~ "Jane Smith via Growth OS Booking"
+      assert mjml =~ ~s(alt="ScalePoint Booking")
+      assert mjml =~ "Jane Smith via ScalePoint Booking"
       assert mjml =~ "#0d786c"
     end
 
@@ -315,7 +315,7 @@ defmodule Tymeslot.Emails.BrandingTest do
 
       assert mjml =~ ~s(alt="Beaver Dental")
       assert mjml =~ "Jane Smith via Beaver Dental"
-      refute mjml =~ "via Growth OS Booking"
+      refute mjml =~ "via ScalePoint Booking"
     end
 
     test "a configured accent reaches the rendered stage band" do
@@ -332,12 +332,12 @@ defmodule Tymeslot.Emails.BrandingTest do
       {:ok, _settings} =
         AppSettings.update(%{email_brand_name: "Beaver Dental", email_brand_accent: "#7c3aed"})
 
-      assert transactional_mjml() =~ "Growth OS Booking</a>"
+      assert transactional_mjml() =~ "ScalePoint Booking</a>"
       refute transactional_mjml() =~ "Beaver Dental</a>"
     end
 
     # Regression: the organiser strip is built by `TemplateHelper`, not by the
-    # layout, so it carried its own hardcoded "Growth OS Booking" fallback. Every
+    # layout, so it carried its own hardcoded "ScalePoint Booking" fallback. Every
     # appointment email goes through that path, which meant the strip stayed
     # unbranded no matter what the instance had configured.
     test "the organiser strip title follows the brand name" do

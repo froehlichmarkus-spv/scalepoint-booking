@@ -179,7 +179,7 @@ defmodule Tymeslot.Telegram.MessageBuilder do
 
   @spec build_test_message() :: String.t()
   def build_test_message do
-    "#{emoji(:check)} <b>Growth OS Booking Test</b>\n\nThis is a test message from your Growth OS Booking integration. If you see this, notifications are working correctly!"
+    "#{emoji(:check)} <b>ScalePoint Booking Test</b>\n\nThis is a test message from your ScalePoint Booking integration. If you see this, notifications are working correctly!"
   end
 
   # Private helpers

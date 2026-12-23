@@ -45,7 +45,7 @@ defmodule TymeslotWeb.Dashboard.VideoSettings.NextcloudTalkFormTest do
       view = open_talk_form(conn)
       html = render(view)
       assert html =~ "sign in to Nextcloud in your browser as this login name first"
-      assert html =~ "the app password works only for Growth OS Booking"
+      assert html =~ "the app password works only for ScalePoint Booking"
       assert html =~ "about a week after the meeting ends"
 
       # A password manager must not take the pair for a sign-in to Tymeslot.

@@ -994,7 +994,8 @@
     }
   };
 
-  // New embeds can call GrowthOSBooking. BookDesk24 and TymeslotBooking still work.
+  // New embeds can call ScalePointBooking. GrowthOSBooking, BookDesk24 and TymeslotBooking still work.
+  window.ScalePointBooking = window.TymeslotBooking;
   window.GrowthOSBooking = window.TymeslotBooking;
   window.BookDesk24 = window.TymeslotBooking;
 

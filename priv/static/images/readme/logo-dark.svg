@@ -37,12 +37,12 @@
     <circle cx="0" cy="10" r="5" fill="url(#logoFlow2)"/>
   </g>
   
-  <!-- Text: Growth OS Booking -->
+  <!-- Text: ScalePoint Booking -->
   <text x="165" y="110" 
         dominant-baseline="central"
         font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" 
         font-size="52" 
         font-weight="900" 
         fill="url(#textGrad)"
-        letter-spacing="-0.03em">Growth OS Booking</text>
+        letter-spacing="-0.03em">ScalePoint Booking</text>
 </svg>

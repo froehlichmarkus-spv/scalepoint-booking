@@ -1,6 +1,6 @@
 defmodule Tymeslot.Plans.AccountDeletionHook do
   @moduledoc """
-  Cancels the Growth OS Booking subscription before the account is deleted.
+  Cancels the ScalePoint Booking subscription before the account is deleted.
 
   A billing error aborts the deletion so a paying subscription is not left
   behind. A 404 (no billing account) is success.

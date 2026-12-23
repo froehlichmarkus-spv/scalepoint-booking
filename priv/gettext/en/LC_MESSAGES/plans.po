@@ -114,7 +114,7 @@ msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Powered by Growth OS Booking"
+msgid "Powered by ScalePoint Booking"
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
@@ -150,7 +150,7 @@ msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/meeting_settings/meeting_type_form/creation.ex
 #, elixir-autogen, elixir-format
-msgid "This needs Growth OS Booking Pro."
+msgid "This needs ScalePoint Booking Pro."
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
@@ -196,7 +196,7 @@ msgstr ""
 
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
-msgid "Growth OS Booking billing is not connected yet. Try again later or write to %{email}."
+msgid "ScalePoint Booking billing is not connected yet. Try again later or write to %{email}."
 msgstr ""
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex

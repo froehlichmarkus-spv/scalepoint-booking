@@ -116,7 +116,7 @@ defmodule Tymeslot.Emails.Templates.BookingPaymentRefunded do
             ),
           stage_subtitle: refund_subtitle(context, refunded_amount),
           invoice: %{
-            plan: "Growth OS Booking",
+            plan: "ScalePoint Booking",
             invoice_no: "",
             status: dgettext("emails_booking_changes", "Refunded"),
             tone: :success,

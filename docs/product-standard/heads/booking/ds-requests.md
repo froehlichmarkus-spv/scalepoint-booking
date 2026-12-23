@@ -1,4 +1,4 @@
-# DS requests · Growth OS Booking
+# DS requests · ScalePoint Booking
 
 Tokens and sprite symbols that the module needs and the Design System does not ship. No local token was invented for these.
 

@@ -1,6 +1,6 @@
 # Webhook-Header
 
-Ausgehende Webhooks von Growth OS Booking senden nur noch diese Header:
+Ausgehende Webhooks von ScalePoint Booking senden nur noch diese Header:
 
 | Header | Inhalt |
 |---|---|

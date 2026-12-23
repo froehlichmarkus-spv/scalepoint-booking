@@ -145,7 +145,7 @@ defmodule Tymeslot.Workers.SyncCalDavCalendarWorker.RefusedRequestsTest do
                })
 
       assert reason ==
-               "CalDAV server returned more data than Growth OS Booking can process at once"
+               "CalDAV server returned more data than ScalePoint Booking can process at once"
 
       # An expected end of the job: no error report every cycle.
       assert SyncCalDavCalendarWorker.expected_outcome?(reason)

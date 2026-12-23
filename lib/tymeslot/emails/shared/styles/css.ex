@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Styles.CSS do
   @moduledoc """
-  Generates the MJML-embedded CSS for Growth OS Booking emails.
+  Generates the MJML-embedded CSS for ScalePoint Booking emails.
 
   Two public outputs:
 

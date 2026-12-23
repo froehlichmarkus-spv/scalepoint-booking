@@ -188,7 +188,7 @@ defmodule TymeslotWeb.AdminLiveEmailBrandingTest do
         |> render_submit(%{"key" => "email_brand_name", "value" => String.duplicate("a", 61)})
 
       assert html =~ "That value is too long."
-      assert Branding.brand_name() == "Growth OS Booking"
+      assert Branding.brand_name() == "ScalePoint Booking"
     end
 
     test "submitting the built-in default unchanged still acknowledges the save", %{conn: conn} do
@@ -197,11 +197,11 @@ defmodule TymeslotWeb.AdminLiveEmailBrandingTest do
       html =
         lv
         |> form("#admin-setting-form-email_brand_name")
-        |> render_submit(%{"key" => "email_brand_name", "value" => "Growth OS Booking"})
+        |> render_submit(%{"key" => "email_brand_name", "value" => "ScalePoint Booking"})
 
       assert_push_event(lv, "ts:setting-saved", %{key: "email_brand_name"})
       refute html =~ "Email brand name updated."
-      assert Branding.brand_name() == "Growth OS Booking"
+      assert Branding.brand_name() == "ScalePoint Booking"
     end
   end
 

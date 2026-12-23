@@ -1,6 +1,6 @@
 defmodule Tymeslot.Plans.ReturnUrls do
   @moduledoc """
-  HTTPS return addresses growth-os-billing accepts for Growth OS Booking.
+  HTTPS return addresses growth-os-billing accepts for ScalePoint Booking.
 
   Checkout's success page is `/welcome?checkout=success`. A bare `/welcome`
   is the link in billing's trial-started mail and opens the dashboard. The

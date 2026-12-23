@@ -3,7 +3,7 @@ defmodule TymeslotWeb.RootRedirectController do
   Handles the root path.
 
     * Redirects authenticated users to the dashboard.
-    * Renders the public BookDesk24 marketing landing page for unauthenticated
+    * Renders the public ScalePoint Booking marketing landing page for unauthenticated
       visitors, so `/` is a public homepage rather than a login wall.
   """
   use TymeslotWeb, :controller

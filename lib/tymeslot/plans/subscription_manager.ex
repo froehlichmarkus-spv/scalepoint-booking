@@ -2,7 +2,7 @@ defmodule Tymeslot.Plans.SubscriptionManager do
   @moduledoc """
   Branding answer for the upstream subscription-manager behaviour.
 
-  Checkout and cancellation of the Growth OS Booking subscription live in
+  Checkout and cancellation of the ScalePoint Booking subscription live in
   growth-os-billing. This module only tells the app when the fixed Free
   badge is required. Pro never shows it.
   """

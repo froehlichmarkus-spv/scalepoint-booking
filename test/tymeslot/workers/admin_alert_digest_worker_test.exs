@@ -76,8 +76,8 @@ defmodule Tymeslot.Workers.AdminAlertDigestWorkerTest do
       assert :ok = perform_job(EmailWorker, job.args)
 
       assert_received {:email, email}
-      assert email.to == [{"Growth OS Booking Operator", "ops@example.com"}]
-      assert email.subject == "[INFO] Growth OS Booking: daily digest (2 alerts)"
+      assert email.to == [{"ScalePoint Booking Operator", "ops@example.com"}]
+      assert email.subject == "[INFO] ScalePoint Booking: daily digest (2 alerts)"
       assert email.text_body =~ "Refund of 100 processed for user 1"
       assert email.text_body =~ "Google sync recovered"
       assert email.html_body =~ "Google sync recovered"

@@ -89,7 +89,7 @@ defmodule TymeslotWeb.Dashboard.Calendar.CalendarSurfaceTreatAsTest do
     assert has_element?(
              lv,
              "#calendar-preview-treat-as",
-             "Affects Growth OS Booking bookings only. Your calendar doesn't change."
+             "Affects ScalePoint Booking bookings only. Your calendar doesn't change."
            )
 
     refute has_element?(lv, "#calendar-preview-busy")

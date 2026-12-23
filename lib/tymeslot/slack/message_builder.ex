@@ -189,7 +189,7 @@ defmodule Tymeslot.Slack.MessageBuilder do
   @spec build_test_blocks() :: [map()]
   def build_test_blocks do
     [
-      header("Growth OS Booking test message"),
+      header("ScalePoint Booking test message"),
       section_text(
         "If you can see this, your Slack integration is configured correctly. " <>
           "You'll start receiving notifications when meetings are booked, " <>
@@ -295,7 +295,7 @@ defmodule Tymeslot.Slack.MessageBuilder do
       %{
         "type" => "context",
         "elements" => [
-          %{"type" => "mrkdwn", "text" => "#{more} more #{noun} in Growth OS Booking"}
+          %{"type" => "mrkdwn", "text" => "#{more} more #{noun} in ScalePoint Booking"}
         ]
       }
     ]
@@ -372,7 +372,7 @@ defmodule Tymeslot.Slack.MessageBuilder do
                   "type" => "button",
                   "text" => %{
                     "type" => "plain_text",
-                    "text" => "Open in Growth OS Booking",
+                    "text" => "Open in ScalePoint Booking",
                     "emoji" => true
                   },
                   "url" => url,

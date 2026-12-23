@@ -1,6 +1,6 @@
 defmodule Tymeslot.Plans.Entitlement do
   @moduledoc """
-  Local cache of a host's Growth OS Booking plan. growth-os-billing is the source of
+  Local cache of a host's ScalePoint Booking plan. growth-os-billing is the source of
   truth once it has pushed a version; a missing row means Free.
   """
 
