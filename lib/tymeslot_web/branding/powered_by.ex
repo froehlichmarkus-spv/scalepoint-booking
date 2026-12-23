@@ -1,6 +1,6 @@
 defmodule TymeslotWeb.Branding.PoweredBy do
   @moduledoc """
-  Fixed "Powered by BookDesk24" badge for Free booking pages.
+  Fixed "Powered by ScalePoint Booking" badge for Free booking pages.
 
   Rendered through `:theme_extensions`, so every theme and the embed get it.
   It sits fixed on the viewport, outside the theme's custom CSS container.

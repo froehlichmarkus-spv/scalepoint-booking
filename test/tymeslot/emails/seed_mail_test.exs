@@ -21,7 +21,7 @@ defmodule Tymeslot.Emails.SeedMailTest do
   alias Tymeslot.Repo
   alias Tymeslot.Workers.EmailWorker
 
-  test "refuses retired domains and the disabled BookDesk24 owner" do
+  test "refuses retired domains and the disabled ScalePoint Booking owner" do
     assert SeedRecipients.blocked?("host@scheduler24.io")
     assert SeedRecipients.blocked?("host@" <> "meet" <> "desk24.com")
     assert SeedRecipients.blocked?("host@bookdesk24.com")

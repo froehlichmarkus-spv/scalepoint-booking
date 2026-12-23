@@ -52,7 +52,7 @@ defmodule Tymeslot.BrandSeed do
     end)
   end
 
-  # BookDesk24 is the optional second tenant and stays disabled until its
+  # ScalePoint Booking is the optional second tenant and stays disabled until its
   # domain is bought. Production does not register that owner. Provisioning
   # itself sends no verification mail; a queued "Verify your email" is what
   # reached host@scheduler24.io after the account was already verified.
@@ -154,7 +154,7 @@ defmodule Tymeslot.BrandSeed do
 
   defp theme(profile, brand) do
     # The showcase page is the product's own demo, so it takes the cool
-    # "harbour" scheme that sits with the BookDesk24 marketing page.
+    # "harbour" scheme that sits with the ScalePoint Booking marketing page.
     scheme =
       cond do
         brand.layout == "sales_room" -> "ink"
@@ -375,8 +375,16 @@ defmodule Tymeslot.BrandSeed do
 
   defp assert_private!(brand, body) do
     body = Brands.scrub(body, brand)
+    # The tenant's own display name may be ScalePoint Booking. That is the
+    # configured identity, not a leak of another tenant's house name.
+    checked =
+      if is_binary(brand.name) and brand.name != "" do
+        String.replace(body, brand.name, "", global: true)
+      else
+        body
+      end
 
-    if Brands.leak?(body) do
+    if Brands.leak?(checked) do
       snippet =
         Regex.scan(~r/.{0,40}(scalepoint|tymeslot|\bspv\b).{0,40}/i, body)
         |> Enum.map(&hd/1)

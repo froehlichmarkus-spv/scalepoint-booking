@@ -52,7 +52,7 @@ services:
       SPV_SENDER_EMAIL: booking@scalepoint-ventures.com
       SPV_SENDER_NAME: ScalePoint Ventures
       NEUTRAL_SENDER_EMAIL: booking@bookdesk24.com
-      NEUTRAL_SENDER_NAME: BookDesk24
+      NEUTRAL_SENDER_NAME: ScalePoint Booking
       SOURCE_OFFER_URL: ${SOURCE_OFFER_URL:-https://github.com/froehlichmarkus-spv/scalepoint-booking}
       PLANS_ENABLED: ${PLANS_ENABLED:-true}
       GROWTH_OS_BILLING_URL: ${GROWTH_OS_BILLING_URL:-}

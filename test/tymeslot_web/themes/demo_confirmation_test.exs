@@ -19,7 +19,7 @@ defmodule TymeslotWeb.Themes.DemoConfirmationTest do
 
   @demo_copy [
     "This was a demo booking. Nothing was sent.",
-    "With your own BookDesk24 page, your guest gets a confirmation email here.",
+    "With your own ScalePoint Booking page, your guest gets a confirmation email here.",
     "Create your booking page"
   ]
 

@@ -60,7 +60,7 @@ defmodule Tymeslot.Emails.Shared.MailPolicy do
     |> Enum.all?(fn [_all, url] -> allowed_url(url) end)
   end
 
-  @doc "Replaces forbidden vendor names with BookDesk24."
+  @doc "Replaces forbidden vendor names with ScalePoint Booking."
   @spec scrub_vendors(String.t()) :: String.t()
   def scrub_vendors(text) when is_binary(text) do
     text
@@ -72,7 +72,7 @@ defmodule Tymeslot.Emails.Shared.MailPolicy do
 
   defp replace_vendors(text) do
     Enum.reduce(@vendors, text, fn vendor, acc ->
-      String.replace(acc, ~r/#{Regex.escape(vendor)}/i, "BookDesk24")
+      String.replace(acc, ~r/#{Regex.escape(vendor)}/i, "ScalePoint Booking")
     end)
   end
 

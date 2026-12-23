@@ -1,8 +1,8 @@
-# BookDesk24
+# ScalePoint Booking
 
 Stand 24. November 2026. Das ist ein Plan, keine Schaltung. Die Domain `bookdesk24.com` ist nicht gekauft. Es wird hier nichts deployt, nichts auf dem Server geändert und keine Domain oder kein Abo bestellt.
 
-BookDesk24 ist der Name der neutralen Standalone-Vorlage. Die früheren Produktnamen bleiben nur als gesperrte Alt-Adressen, damit keine Mail mehr dorthin geht.
+ScalePoint Booking ist der Name der neutralen Standalone-Vorlage. Die früheren Produktnamen bleiben nur als gesperrte Alt-Adressen, damit keine Mail mehr dorthin geht.
 
 ## Was der Code jetzt tut
 
@@ -14,7 +14,7 @@ Die Vorlage liegt in `priv/brands/neutral.json` und `deploy/brands/neutral.json`
 | `enabled` | `false` |
 | `default` | `false` |
 | `house_brand` | `false` |
-| `name` / `product_label` / `sender_name` / `footer` | BookDesk24 |
+| `name` / `product_label` / `sender_name` / `footer` | ScalePoint Booking |
 | `sender_email` | `booking@bookdesk24.com` |
 | `owner_email` / `notify_email` | `host@bookdesk24.com` |
 | `hosts` | `book.bookdesk24.com` |
@@ -26,16 +26,16 @@ Der Mandant ist deaktiviert. `Brands.all/0` lädt ihn nicht, der Seed legt keine
 
 ## Absender
 
-Solange der Mandant aus ist, verschickt nichts als BookDesk24.
+Solange der Mandant aus ist, verschickt nichts als ScalePoint Booking.
 
 Nach der Aktivierung:
 
 - `NEUTRAL_SENDER_EMAIL=booking@bookdesk24.com`
-- `NEUTRAL_SENDER_NAME=BookDesk24`
-- `NEUTRAL_BRAND_NAME=BookDesk24`
-- `NEUTRAL_FOOTER=BookDesk24`
+- `NEUTRAL_SENDER_NAME=ScalePoint Booking`
+- `NEUTRAL_BRAND_NAME=ScalePoint Booking`
+- `NEUTRAL_FOOTER=ScalePoint Booking`
 
-Das sind die Env-Schlüssel, die die JSON-Datei schon nennt (`sender_email_env` und so weiter). Die Instanz-Absender `EMAIL_FROM_*` bleiben ScalePoint. BookDesk24 gilt nur für Empfänger dieses Mandanten.
+Das sind die Env-Schlüssel, die die JSON-Datei schon nennt (`sender_email_env` und so weiter). Die Instanz-Absender `EMAIL_FROM_*` bleiben ScalePoint. ScalePoint Booking gilt nur für Empfänger dieses Mandanten.
 
 Postfach `booking@bookdesk24.com` erst anlegen, wenn die Domain gekauft und die DNS-Einträge unten live sind. Vorher würde jede Mail bouncen.
 
@@ -73,7 +73,7 @@ Erst wenn Domain, DNS, Zertifikat, Postfächer und SPF/DKIM stehen.
 2. `NEUTRAL_OWNER_PASSWORD` setzen, mindestens 12 Zeichen.
 3. `SEED_NEUTRAL_TENANT=true` nur für den Boot, der den Benutzer `host@bookdesk24.com` anlegen soll. Danach kann es wieder aus, der Benutzer bleibt.
 4. `NEUTRAL_SENDER_EMAIL` und `NEUTRAL_SENDER_NAME` wie oben.
-5. Einmal starten und prüfen, dass die Seite unter `book.bookdesk24.com` die BookDesk24-Vorlage zeigt und keine ScalePoint-Namen.
+5. Einmal starten und prüfen, dass die Seite unter `book.bookdesk24.com` die ScalePoint Booking-Vorlage zeigt und keine ScalePoint-Namen.
 6. Eine Testmail an eine echte Adresse schicken, nicht an eine zurückgezogene Platzhalter-Adresse.
 
 Der Seed verschickt keine Verifikationsmail. Der Besitzer wird als verifiziert markiert. Eine „Verify your email“ an diese Adresse ist ein Fehler.

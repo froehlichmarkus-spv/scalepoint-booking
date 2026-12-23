@@ -21,7 +21,7 @@ defmodule Tymeslot.Emails.Shared.MailPolicyTest do
     html =
       DsMail.document(%{
         title: "You are booked",
-        eyebrow: "BookDesk24 · Confirmed",
+        eyebrow: "ScalePoint Booking · Confirmed",
         body: "<p>Tuesday with Lena.</p>",
         cta_label: "Open booking",
         cta_url: "https://book.scalepoint-ventures.com/m/1",
@@ -48,7 +48,7 @@ defmodule Tymeslot.Emails.Shared.MailPolicyTest do
     html =
       DsMail.document(%{
         title: "Reset",
-        eyebrow: "BookDesk24 · Security",
+        eyebrow: "ScalePoint Booking · Security",
         body: "<p>Reset.</p>",
         cta_label: "Open",
         cta_url: "https://evil.example/phish"
@@ -99,7 +99,7 @@ defmodule Tymeslot.Emails.Shared.MailPolicyTest do
     html =
       DsMail.document(%{
         title: "You are booked",
-        eyebrow: "BookDesk24 · Confirmed",
+        eyebrow: "ScalePoint Booking · Confirmed",
         body: "<p>Tuesday.</p>",
         cta_label: "Join meeting",
         cta_url: "https://book.scalepoint-ventures.com/m/1"

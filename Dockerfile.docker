@@ -72,6 +72,12 @@ RUN mix release tymeslot
 # which the entrypoint uses to wait for the external database.
 FROM debian:trixie-slim AS release-slim
 
+# Optional image provenance. Pass --build-arg GIT_COMMIT=$(git rev-parse HEAD)
+# so the built image records the exact source revision. Defaults to unknown
+# when the caller does not supply a SHA.
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.revision=$GIT_COMMIT
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     postgresql-client \
     curl \
@@ -127,6 +133,10 @@ CMD ["/app/start-docker.sh"]
 # This stage is last, so `docker build` without --target still produces the
 # batteries-included image every existing self-hoster runs.
 FROM release-slim AS release
+
+# Re-declare so a build that targets this last stage still records the SHA.
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.revision=$GIT_COMMIT
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     postgresql \

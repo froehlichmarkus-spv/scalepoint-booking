@@ -124,14 +124,14 @@ defmodule MailPreview do
         DsMail.document(%{
           title: status,
           headline: status,
-          eyebrow: "BookDesk24 · " <> status,
+          eyebrow: "ScalePoint Booking · " <> status,
           body:
             if(locale == "de",
               do: "<p>Der Betrag ist unterwegs.</p>",
               else: "<p>The amount is on its way.</p>"
             ),
           invoice: %{
-            plan: "BookDesk24",
+            plan: "ScalePoint Booking",
             invoice_no: "in_demo",
             status: status,
             tone: :success,

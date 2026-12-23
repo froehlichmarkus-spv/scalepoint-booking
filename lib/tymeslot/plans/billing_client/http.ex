@@ -1,6 +1,6 @@
 defmodule Tymeslot.Plans.BillingClient.HTTP do
   @moduledoc """
-  growth-os-billing client. Bearer auth is the BookDesk24 path. The API key
+  growth-os-billing client. Bearer auth is the ScalePoint Booking path. The API key
   stays in the server environment. This module does not set Stripe tax.
   """
 

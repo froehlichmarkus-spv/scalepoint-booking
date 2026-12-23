@@ -733,5 +733,5 @@ msgstr "Список також додано як файл CSV для елект
 
 #: lib/tymeslot/emails/templates/appointment_confirmation/payment_blocks.ex
 #, elixir-autogen, elixir-format
-msgid "BookDesk24 platform fee: %{amount}"
-msgstr "Комісія платформи BookDesk24: %{amount}"
+msgid "ScalePoint Booking platform fee: %{amount}"
+msgstr "Комісія платформи ScalePoint Booking: %{amount}"

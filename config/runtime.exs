@@ -109,7 +109,7 @@ end
 booking_legal_link.("BOOKING_LEGAL_NOTICE_URL", :booking_legal_notice_url)
 booking_legal_link.("BOOKING_PRIVACY_POLICY_URL", :booking_privacy_policy_url)
 
-# House defaults for the public BookDesk24 site. A self-hosted install overrides
+# House defaults for the public ScalePoint Booking site. A self-hosted install overrides
 # these with the env vars above, or sets ENFORCE_LEGAL_AGREEMENTS=false.
 # Tests keep the unset config from config/test.exs.
 if config_env() != :test do
@@ -995,7 +995,7 @@ if System.get_env("SPV_DEMO_CALENDAR") == "true" do
   config :tymeslot, :calendar_providers, Map.put(providers, :demo, enabled: true)
 end
 
-# BookDesk24 plan gating. Off by default so a self-hosted install and the
+# ScalePoint Booking plan gating. Off by default so a self-hosted install and the
 # upstream test suite keep the open feature checker. Subscription events stay
 # on growth-os-billing; this process only stores the pushed entitlement.
 plans_enabled? = fn ->

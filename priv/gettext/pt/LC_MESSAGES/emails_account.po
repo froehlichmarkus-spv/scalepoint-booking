@@ -601,7 +601,7 @@ msgstr "Confirme seu novo e-mail"
 #: lib/tymeslot/emails/templates/password_reset.ex
 #, elixir-autogen, elixir-format
 msgid "Instructions to reset your password."
-msgstr "Instruções para redefinir sua senha do BookDesk24."
+msgstr "Instruções para redefinir sua senha do ScalePoint Booking."
 
 #: lib/tymeslot/emails/templates/email_verification.ex
 #, elixir-autogen, elixir-format
@@ -610,160 +610,160 @@ msgstr "Confirme seu endereço de e-mail."
 
 #: lib/tymeslot/emails/templates/email_change_notification.ex
 #, elixir-autogen, elixir-format
-msgid "A change was requested on your BookDesk24 account."
-msgstr "Foi pedida uma mudança na sua conta do BookDesk24."
+msgid "A change was requested on your ScalePoint Booking account."
+msgstr "Foi pedida uma mudança na sua conta do ScalePoint Booking."
 
 #: lib/tymeslot/emails/templates/email_change_notification.ex
 #, elixir-autogen, elixir-format
-msgid "A request has been made to change the email address on your BookDesk24 account. We're letting you know so you can confirm it was you."
-msgstr "Foi feito um pedido para trocar o endereço de e-mail da sua conta do BookDesk24. Estamos avisando para você confirmar que foi você."
+msgid "A request has been made to change the email address on your ScalePoint Booking account. We're letting you know so you can confirm it was you."
+msgstr "Foi feito um pedido para trocar o endereço de e-mail da sua conta do ScalePoint Booking. Estamos avisando para você confirmar que foi você."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "An administrator has created a BookDesk24 account for you. Accept the invitation to choose how you'll sign in and set up your booking page."
-msgstr "Um administrador criou uma conta do BookDesk24 para você. Aceite o convite para escolher como vai entrar e configurar sua página de agendamento."
+msgid "An administrator has created a ScalePoint Booking account for you. Accept the invitation to choose how you'll sign in and set up your booking page."
+msgstr "Um administrador criou uma conta do ScalePoint Booking para você. Aceite o convite para escolher como vai entrar e configurar sua página de agendamento."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "As you asked, your BookDesk24 account has been deleted, together with everything in it. This cannot be undone."
-msgstr "Conforme solicitado, sua conta do BookDesk24 foi excluída, junto com tudo o que havia nela. Isso não pode ser desfeito."
+msgid "As you asked, your ScalePoint Booking account has been deleted, together with everything in it. This cannot be undone."
+msgstr "Conforme solicitado, sua conta do ScalePoint Booking foi excluída, junto com tudo o que havia nela. Isso não pode ser desfeito."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "As you asked, your BookDesk24 account is scheduled for deletion on %{date}. Until then it is frozen: your booking page is offline and nobody can book you. If you change your mind, sign in before that date and you can restore your account."
-msgstr "Conforme solicitado, a exclusão da sua conta do BookDesk24 está agendada para %{date}. Até lá, ela fica congelada: sua página de agendamento fica fora do ar e ninguém consegue agendar com você. Se mudar de ideia, entre antes dessa data e você poderá restaurar sua conta."
+msgid "As you asked, your ScalePoint Booking account is scheduled for deletion on %{date}. Until then it is frozen: your booking page is offline and nobody can book you. If you change your mind, sign in before that date and you can restore your account."
+msgstr "Conforme solicitado, a exclusão da sua conta do ScalePoint Booking está agendada para %{date}. Até lá, ela fica congelada: sua página de agendamento fica fora do ar e ninguém consegue agendar com você. Se mudar de ideia, entre antes dessa data e você poderá restaurar sua conta."
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "Confirm the new email address on your BookDesk24 account."
-msgstr "Confirme o novo endereço de e-mail da sua conta do BookDesk24."
+msgid "Confirm the new email address on your ScalePoint Booking account."
+msgstr "Confirme o novo endereço de e-mail da sua conta do ScalePoint Booking."
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "Confirm your email to finish signing up for BookDesk24."
-msgstr "Confirme seu e-mail para terminar seu cadastro no BookDesk24."
+msgid "Confirm your email to finish signing up for ScalePoint Booking."
+msgstr "Confirme seu e-mail para terminar seu cadastro no ScalePoint Booking."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Email Address Changed - BookDesk24 Account"
-msgstr "Endereço de e-mail trocado - conta do BookDesk24"
+msgid "Email Address Changed - ScalePoint Booking Account"
+msgstr "Endereço de e-mail trocado - conta do ScalePoint Booking"
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "If you did not ask for this, contact whoever runs this BookDesk24 service straight away."
-msgstr "Se você não pediu isso, entre em contato imediatamente com o responsável por este serviço do BookDesk24."
+msgid "If you did not ask for this, contact whoever runs this ScalePoint Booking service straight away."
+msgstr "Se você não pediu isso, entre em contato imediatamente com o responsável por este serviço do ScalePoint Booking."
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Sign In to BookDesk24"
-msgstr "Entrar no BookDesk24"
+msgid "Sign In to ScalePoint Booking"
+msgstr "Entrar no ScalePoint Booking"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Sign In to BookDesk24:"
-msgstr "Entrar no BookDesk24:"
+msgid "Sign In to ScalePoint Booking:"
+msgstr "Entrar no ScalePoint Booking:"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Someone asked to reset the password for your BookDesk24 account, but your account signs in with %{provider}, so it has no password to reset. Use the button below and choose %{provider} to sign in."
-msgstr "Alguém pediu para redefinir a senha da sua conta do BookDesk24, mas sua conta entra com %{provider}, então não tem senha para redefinir. Use o botão abaixo e escolha %{provider} para entrar."
+msgid "Someone asked to reset the password for your ScalePoint Booking account, but your account signs in with %{provider}, so it has no password to reset. Use the button below and choose %{provider} to sign in."
+msgstr "Alguém pediu para redefinir a senha da sua conta do ScalePoint Booking, mas sua conta entra com %{provider}, então não tem senha para redefinir. Use o botão abaixo e escolha %{provider} para entrar."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new BookDesk24 account with this email address, which already has an account. If it was you, sign in below, or reset your password if you can't remember it."
-msgstr "Alguém acabou de tentar criar uma nova conta no BookDesk24 com este endereço de e-mail, que já tem uma conta. Se foi você, entre abaixo, ou redefina sua senha se não lembrar dela."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address, which already has an account. If it was you, sign in below, or reset your password if you can't remember it."
+msgstr "Alguém acabou de tentar criar uma nova conta no ScalePoint Booking com este endereço de e-mail, que já tem uma conta. Se foi você, entre abaixo, ou redefina sua senha se não lembrar dela."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new BookDesk24 account with this email address, which already has an account. If it was you, sign in with %{provider} below."
-msgstr "Alguém acabou de tentar criar uma nova conta no BookDesk24 com este endereço de e-mail, que já tem uma conta. Se foi você, entre com %{provider} abaixo."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address, which already has an account. If it was you, sign in with %{provider} below."
+msgstr "Alguém acabou de tentar criar uma nova conta no ScalePoint Booking com este endereço de e-mail, que já tem uma conta. Se foi você, entre com %{provider} abaixo."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Someone just tried to create a new BookDesk24 account with this email address. It belongs to an account that is scheduled for deletion on %{date}. If it was you, sign in before then to restore that account, or sign up again after that date."
-msgstr "Alguém acabou de tentar criar uma nova conta no BookDesk24 com este endereço de e-mail. Ele pertence a uma conta com exclusão agendada para %{date}. Se foi você, entre antes disso para restaurar essa conta ou crie uma conta novamente depois dessa data."
+msgid "Someone just tried to create a new ScalePoint Booking account with this email address. It belongs to an account that is scheduled for deletion on %{date}. If it was you, sign in before then to restore that account, or sign up again after that date."
+msgstr "Alguém acabou de tentar criar uma nova conta no ScalePoint Booking com este endereço de e-mail. Ele pertence a uma conta com exclusão agendada para %{date}. Se foi você, entre antes disso para restaurar essa conta ou crie uma conta novamente depois dessa data."
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "This link expires in 24 hours. If you didn't sign up for BookDesk24, you can ignore this email and no account will be created."
-msgstr "Este link expira em 24 horas. Se não foi você que se cadastrou no BookDesk24, pode ignorar este e-mail, e nenhuma conta vai ser criada."
+msgid "This link expires in 24 hours. If you didn't sign up for ScalePoint Booking, you can ignore this email and no account will be created."
+msgstr "Este link expira em 24 horas. Se não foi você que se cadastrou no ScalePoint Booking, pode ignorar este e-mail, e nenhuma conta vai ser criada."
 
 #: lib/tymeslot/emails/templates/signup_attempt_notice.ex
 #, elixir-autogen, elixir-format
-msgid "You already have a BookDesk24 account"
-msgstr "Você já tem uma conta no BookDesk24"
+msgid "You already have a ScalePoint Booking account"
+msgstr "Você já tem uma conta no ScalePoint Booking"
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "You asked to change the email address on your BookDesk24 account to %{new_email}."
-msgstr "Você pediu para trocar o endereço de e-mail da sua conta do BookDesk24 para %{new_email}."
+msgid "You asked to change the email address on your ScalePoint Booking account to %{new_email}."
+msgstr "Você pediu para trocar o endereço de e-mail da sua conta do ScalePoint Booking para %{new_email}."
 
 #: lib/tymeslot/emails/templates/email_change_verification.ex
 #, elixir-autogen, elixir-format
-msgid "You asked to change the email address on your BookDesk24 account. Confirm the new address below to finish the switch."
-msgstr "Você pediu para trocar o endereço de e-mail da sua conta do BookDesk24. Confirme o novo endereço abaixo para terminar a troca."
+msgid "You asked to change the email address on your ScalePoint Booking account. Confirm the new address below to finish the switch."
+msgstr "Você pediu para trocar o endereço de e-mail da sua conta do ScalePoint Booking. Confirme o novo endereço abaixo para terminar a troca."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "You're invited to BookDesk24"
-msgstr "Convite para o BookDesk24"
+msgid "You're invited to ScalePoint Booking"
+msgstr "Convite para o ScalePoint Booking"
 
 #: lib/tymeslot/emails/templates/social_signup_confirmation.ex
 #, elixir-autogen, elixir-format
-msgid "You're signing up for BookDesk24 with %{provider}. Confirm this email address to create your account and sign in."
-msgstr "Você está se cadastrando no BookDesk24 com %{provider}. Confirme este endereço de e-mail para criar sua conta e entrar."
+msgid "You're signing up for ScalePoint Booking with %{provider}. Confirm this email address to create your account and sign in."
+msgstr "Você está se cadastrando no ScalePoint Booking com %{provider}. Confirme este endereço de e-mail para criar sua conta e entrar."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account email address has been successfully changed."
-msgstr "O endereço de e-mail da sua conta do BookDesk24 foi trocado."
+msgid "Your ScalePoint Booking account email address has been successfully changed."
+msgstr "O endereço de e-mail da sua conta do ScalePoint Booking foi trocado."
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
-msgstr "O endereço de e-mail da sua conta do BookDesk24 foi trocado. Esta confirmação está indo para seu endereço anterior para você saber que a troca aconteceu."
+msgid "Your ScalePoint Booking account email address has been successfully changed. This confirmation is being sent to your previous address so you know the switch happened."
+msgstr "O endereço de e-mail da sua conta do ScalePoint Booking foi trocado. Esta confirmação está indo para seu endereço anterior para você saber que a troca aconteceu."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account has been deleted"
-msgstr "Sua conta do BookDesk24 foi excluída"
+msgid "Your ScalePoint Booking account has been deleted"
+msgstr "Sua conta do ScalePoint Booking foi excluída"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account has no password"
-msgstr "Sua conta do BookDesk24 não tem senha"
+msgid "Your ScalePoint Booking account has no password"
+msgstr "Sua conta do ScalePoint Booking não tem senha"
 
 #: lib/tymeslot/emails/templates/no_password_to_reset.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account has no password to reset."
-msgstr "Sua conta do BookDesk24 não tem senha para redefinir."
+msgid "Your ScalePoint Booking account has no password to reset."
+msgstr "Sua conta do ScalePoint Booking não tem senha para redefinir."
 
 #: lib/tymeslot/emails/templates/account_invitation.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account is ready. Accept the invitation to sign in."
-msgstr "Sua conta do BookDesk24 está pronta. Aceite o convite para entrar."
+msgid "Your ScalePoint Booking account is ready. Accept the invitation to sign in."
+msgstr "Sua conta do ScalePoint Booking está pronta. Aceite o convite para entrar."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 account is scheduled for deletion"
-msgstr "A exclusão da sua conta do BookDesk24 foi agendada"
+msgid "Your ScalePoint Booking account is scheduled for deletion"
+msgstr "A exclusão da sua conta do ScalePoint Booking foi agendada"
 
 #: lib/tymeslot/emails/templates/email_change_confirmed.ex
 #, elixir-autogen, elixir-format
-msgid "Your BookDesk24 email address has been changed."
-msgstr "Seu endereço de e-mail do BookDesk24 foi trocado."
+msgid "Your ScalePoint Booking email address has been changed."
+msgstr "Seu endereço de e-mail do ScalePoint Booking foi trocado."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your upcoming bookings have been deleted from BookDesk24. Your guests were not notified. Calendar events and video links that already exist have been left as they are. If a meeting will not take place, please contact your guests yourself."
-msgstr "Seus próximos agendamentos foram excluídos do BookDesk24. Seus convidados não foram avisados. Os eventos de calendário e os links de vídeo que já existiam foram mantidos como estavam. Se uma reunião não for acontecer, avise você mesmo os seus convidados."
+msgid "Your upcoming bookings have been deleted from ScalePoint Booking. Your guests were not notified. Calendar events and video links that already exist have been left as they are. If a meeting will not take place, please contact your guests yourself."
+msgstr "Seus próximos agendamentos foram excluídos do ScalePoint Booking. Seus convidados não foram avisados. Os eventos de calendário e os links de vídeo que já existiam foram mantidos como estavam. Se uma reunião não for acontecer, avise você mesmo os seus convidados."
 
 #: lib/tymeslot/emails/templates/account_deletion_notice.ex
 #, elixir-autogen, elixir-format
-msgid "Your upcoming bookings will be deleted from BookDesk24 with your account. Your guests will not be notified. Calendar events and video links that already exist will stay as they are. If a meeting will not take place, please contact your guests yourself."
-msgstr "Seus próximos agendamentos serão excluídos do BookDesk24 junto com sua conta. Seus convidados não serão avisados. Os eventos de calendário e os links de vídeo que já existem continuarão como estão. Se uma reunião não for acontecer, avise você mesmo os seus convidados."
+msgid "Your upcoming bookings will be deleted from ScalePoint Booking with your account. Your guests will not be notified. Calendar events and video links that already exist will stay as they are. If a meeting will not take place, please contact your guests yourself."
+msgstr "Seus próximos agendamentos serão excluídos do ScalePoint Booking junto com sua conta. Seus convidados não serão avisados. Os eventos de calendário e os links de vídeo que já existem continuarão como estão. Se uma reunião não for acontecer, avise você mesmo os seus convidados."
 
 #: lib/tymeslot/emails/shared/link_lifetime.ex
 #, elixir-autogen, elixir-format
@@ -799,13 +799,13 @@ msgstr "Entrar"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format
-msgid "Sign in to BookDesk24"
-msgstr "Entrar no BookDesk24"
+msgid "Sign in to ScalePoint Booking"
+msgstr "Entrar no ScalePoint Booking"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format
-msgid "Sign in to BookDesk24:"
-msgstr "Entrar no BookDesk24:"
+msgid "Sign in to ScalePoint Booking:"
+msgstr "Entrar no ScalePoint Booking:"
 
 #: lib/tymeslot/emails/templates/magic_link.ex
 #, elixir-autogen, elixir-format
