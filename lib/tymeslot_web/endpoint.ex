@@ -297,12 +297,15 @@ defmodule TymeslotWeb.Endpoint do
 
   # Use custom body reader to cache raw body for webhooks needed for signature verification
   # Length reduced to 5MB for security; webhooks are typically much smaller.
+  # Plug 1.21 splits multipart limits: `:length` is in-memory parts, `:file_length`
+  # is uploaded files. Both stay at 5MB so the previous combined cap is unchanged.
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
     body_reader: {TymeslotWeb.Plugs.WebhookBodyCachePlug, :read_body, []},
     json_decoder: Phoenix.json_library(),
-    length: 5_000_000
+    length: 5_000_000,
+    file_length: 5_000_000
 
   plug Plug.MethodOverride
   plug Plug.Head
