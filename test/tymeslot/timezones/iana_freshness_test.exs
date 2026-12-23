@@ -7,7 +7,7 @@ defmodule Tymeslot.Timezones.IanaFreshnessTest do
   reaches users only through a Tymeslot release. IANA publishes rule changes
   at a few weeks' notice, and a missed one puts booking slots an hour out in
   the affected zones. Excluded from default runs because it needs the
-  network; the nightly `Excluded suites` workflow is what makes it bite.
+  network; the weekly `Excluded suites` workflow is what makes it bite.
   """
 
   use ExUnit.Case, async: true

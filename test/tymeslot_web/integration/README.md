@@ -17,7 +17,7 @@ Scope the `calendar_integration` run to a path as shown. The tag is also on `tes
 
 The other modules here carry tags that run by default, so a plain `mix test test/tymeslot_web/integration/` picks them up.
 
-Both excluded tags also run nightly in CI, via `.github/workflows/excluded-suites.yml`, which takes a manual trigger too.
+Both excluded tags also run weekly in CI, via `.github/workflows/excluded-suites.yml`, which takes a manual trigger too.
 
 ## What the two excluded suites cover
 

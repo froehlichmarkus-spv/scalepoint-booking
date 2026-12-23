@@ -75,7 +75,7 @@ jobs:
       - run: mix deps.audit
       # deps.audit's advisory database is frozen into its release, so its
       # answer only moves with mix.lock. The live-registry check (hex.audit)
-      # runs nightly in dependency-advisories.yml instead, because a newly
+      # runs weekly in dependency-advisories.yml instead, because a newly
       # published advisory is a reason to bump a dependency, not a reason
       # for main to go red.
       - run: mix excellent_migrations.check_safety

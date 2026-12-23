@@ -5,7 +5,7 @@ defmodule Tymeslot.Security.FieldValidators.TldFreshnessTest do
   `TLDList` rejects any ending absent from `priv/tlds.json`, so drift here is
   not untidiness: every ending IANA has delegated since the file was last
   synced is an address this build refuses. Excluded from default runs because
-  it needs the network; the nightly `Excluded suites` workflow is what makes it
+  it needs the network; the weekly `Excluded suites` workflow is what makes it
   bite.
   """
 

@@ -4,8 +4,8 @@ name: Flake hunt
 # one ordering. A test that fails one run in twenty is invisible there until it
 # fails on somebody's unrelated branch, where it reads as "CI is flaky again"
 # and gets re-run rather than investigated. This job runs the suite repeatedly
-# on a schedule and names the tests that failed, so a flake is found here,
-# against nobody's deadline, instead of during someone else's review.
+# on a weekly schedule and names the tests that failed, so a flake is found
+# here, against nobody's deadline, instead of during someone else's review.
 #
 # It reports; it never gates. There is deliberately no `push` or
 # `pull_request` trigger, so it cannot appear as a check on a pull request and
@@ -16,16 +16,17 @@ name: Flake hunt
 # quieter way of never looking.
 on:
   schedule:
-    # Nightly at 23:11 UTC. Deliberately hours clear of the 03:17
-    # excluded-suites slot rather than merely a few minutes off it: this is the
-    # long job in the repo (a full loop is measured in hours, not minutes), so
-    # a nearby slot would mean the two runs overlapping most nights. Off the
-    # hour for the reason excluded-suites gives: the scheduler is most
-    # contended at :00 and jobs queued there are the ones that get dropped.
-    - cron: "11 23 * * *"
+    # Weekly on Friday at 23:11 UTC. Deliberately a different weekday from
+    # excluded-suites (Monday 03:17) and dependency-advisories (Wednesday
+    # 04:37): this is the long job in the repo (a full loop is measured in
+    # hours, not minutes), so sharing a day with either would mean the runs
+    # overlapping. Off the hour for the reason excluded-suites gives: the
+    # scheduler is most contended at :00 and jobs queued there are the ones
+    # that get dropped.
+    - cron: "11 23 * * 5"
   # Manual trigger, with the run count exposed, so a suspected flake can be
   # hunted on demand at whatever N the suspicion warrants instead of waiting
-  # for the night.
+  # for the weekly run.
   workflow_dispatch:
     inputs:
       runs:
@@ -42,11 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     # Only run on GitHub, not Gitea
     if: github.server_url == 'https://github.com'
-    # Roughly triple the nightly's ~1 hour, so a slow runner or a manually
-    # dispatched N of 20-odd still finishes, while a wedged run is cut at three
-    # hours rather than drifting up to the 360-minute platform default. Being
-    # cut off costs the whole report, not just the remaining iterations, which
-    # is why this is set deliberately rather than left to the default.
+    # Roughly triple the scheduled run's ~1 hour, so a slow runner or a
+    # manually dispatched N of 20-odd still finishes, while a wedged run is cut
+    # at three hours rather than drifting up to the 360-minute platform
+    # default. Being cut off costs the whole report, not just the remaining
+    # iterations, which is why this is set deliberately rather than left to
+    # the default.
     timeout-minutes: 180
     services:
       postgres:
@@ -62,13 +64,13 @@ jobs:
       TEST_DB_POOL_SIZE: "10"
       ELIXIR_VERSION: "1.20.4"
       OTP_VERSION: "28.5.0.7"
-      # Empty on a scheduled run, so the nightly gets the default. One run of
-      # this suite measured 284s on a 9-core machine and 407s on a contended
+      # Empty on a scheduled run, so the weekly job gets the default. One run
+      # of this suite measured 284s on a 9-core machine and 407s on a contended
       # one; the runner here has 4 vCPUs, so size on the latter. 12 runs is
-      # then a 1.5-hour nightly, which has roughly a 70% chance of catching a
-      # one-in-ten flake on any given night and is near-certain to catch one
-      # across a week of them. Raising N mostly buys a faster answer, not a
-      # different one, and it is a manual-dispatch input for exactly that.
+      # then a 1.5-hour weekly hunt, which has roughly a 70% chance of catching
+      # a one-in-ten flake on any given week. Raising N buys a more certain
+      # answer on that same week, and it is a manual-dispatch input for
+      # exactly that.
       RUNS: ${{ github.event.inputs.runs || '12' }}
     steps:
       - uses: actions/checkout@v5
@@ -78,7 +80,7 @@ jobs:
           otp-version: ${{ env.OTP_VERSION }}
       # Restore the cache verify.yml saves on every push to main, and never
       # save one: a run that goes red skips the save, so a cache of this job's
-      # own was never written and every night started cold. A cold start
+      # own was never written and every run started cold. A cold start
       # recompiles mjml, whose precompiled NIF download from GitHub releases
       # fails intermittently (`header_too_long` from :httpc), and that killed
       # whole runs before a single test ran. The path list must match

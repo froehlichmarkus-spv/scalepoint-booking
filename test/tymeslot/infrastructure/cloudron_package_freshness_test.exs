@@ -9,7 +9,7 @@ defmodule Tymeslot.Infrastructure.CloudronPackageFreshnessTest do
   users get a toolchain we no longer build or test against, or lose a runtime
   dependency outright (its 2026-09 move to `cloudron/node-base` dropped
   ffmpeg, which silently disabled video backgrounds). Excluded from default
-  runs because it needs the network; the nightly `Excluded suites` workflow is
+  runs because it needs the network; the weekly `Excluded suites` workflow is
   what makes it bite.
   """
 

@@ -13,9 +13,10 @@ name: Dependency advisories
 # never blocks a push or a pull request.
 on:
   schedule:
-    # Nightly at 04:37 UTC, off the hour (GitHub's scheduler is most contended
-    # at :00) and clear of the other nightly jobs.
-    - cron: "37 4 * * *"
+    # Weekly on Wednesday at 04:37 UTC, off the hour (GitHub's scheduler is
+    # most contended at :00) and on a different weekday from the other weekly
+    # jobs.
+    - cron: "37 4 * * 3"
   # Manual trigger, to confirm a bump cleared the advisory or to check before
   # cutting a release.
   workflow_dispatch:

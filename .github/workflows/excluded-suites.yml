@@ -11,14 +11,14 @@ name: Excluded suites
 # slow down every pull request, which is exactly why they are excluded there.
 on:
   schedule:
-    # Nightly at 03:17 UTC. The run is a couple of minutes on a warm cache, so
-    # nightly costs little and bounds how long a rotted suite can hide to a
-    # single day; weekly would let a break sit through a whole release cycle.
-    # Deliberately off the hour, because GitHub's scheduler is most contended
-    # at :00 and jobs queued there are the ones that get dropped.
-    - cron: "17 3 * * *"
+    # Weekly on Monday at 03:17 UTC. The run is a couple of minutes on a warm
+    # cache. A weekday of its own keeps it clear of dependency-advisories
+    # (Wednesday 04:37) and flake-hunt (Friday 23:11). Deliberately off the
+    # hour, because GitHub's scheduler is most contended at :00 and jobs
+    # queued there are the ones that get dropped.
+    - cron: "17 3 * * 1"
   # Manual trigger so the whole set can be run by hand before cutting a
-  # release, rather than trusting the last nightly.
+  # release, rather than trusting the last weekly run.
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
           otp-version: ${{ env.OTP_VERSION }}
       # Restore the cache verify.yml saves on every push to main, and never
       # save one: a run that goes red skips the save, so a cache of this job's
-      # own was never written and every night started cold. A cold start
+      # own was never written and every run started cold. A cold start
       # recompiles mjml, whose precompiled NIF download from GitHub releases
       # fails intermittently (`header_too_long` from :httpc), and that killed
       # whole runs before a single test ran. The path list must match
@@ -89,7 +89,7 @@ jobs:
       # hold a `testuser` account and a calendar named "Test Calendar". A plain
       # `ckulka/baikal:latest` service container has neither — they come from
       # the web installer — so there is no image to point this at. Until one
-      # exists, running that module here would fail every night for a reason
+      # exists, running that module here would fail every run for a reason
       # nobody can act on. Widen this step the moment a seeded image lands.
       - name: calendar_integration
         if: ${{ !cancelled() }}
@@ -100,9 +100,9 @@ jobs:
       - name: migrations
         if: ${{ !cancelled() }}
         run: mix test --only migrations
-      # Fetches IANA's TLD list. Nightly is the point: the validator refuses
-      # any ending absent from priv/tlds.json, so this is what bounds how long
-      # a newly delegated TLD can be silently refused to a single day.
+      # Fetches IANA's TLD list. The weekly run is what bounds how long a
+      # newly delegated TLD can be silently refused: the validator refuses
+      # any ending absent from priv/tlds.json.
       - name: tld_freshness
         if: ${{ !cancelled() }}
         run: mix test --only tld_freshness
