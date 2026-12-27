@@ -1,10 +1,10 @@
-# BookDesk24 · Inventar (DS v2, Schritt 1)
+# ScalePoint Booking · Inventar (DS v2, Schritt 1)
 
 Stand: 26. Nov 2026. Branch `feat/bookdesk24-ds-v2`, aufgesetzt auf `qa/bookdesk24-saas-ready` (PR #6, `f42621e`) und damit auf `main` (`d019ced`).
 
 Runde 5 auf `feat/bookdesk24-product-ux` (`a2c588a`) ist committet und gepusht. Nichts lag uncommitted. Dieser Branch merged PR #5 nicht: PR #5 zieht Inter, DM Serif und Teal mit, und seine `.po`-Änderungen schneiden sich mit PR #6. Verhalten, das nur auf PR #5 liegt (Zeitzonen-Fallback Europe/Berlin, Slot-Bottom-Sheet, eine Navy-Aktion pro Terminkarte, Skeletons), wird gegen DS v2 neu gebaut, nicht zurückgemergt.
 
-Quellen: `HEADS-BRIEF-V2.md` (Common part und Brief BookDesk24), `MIGRATION.md` §1, `PRODUCT-UX-STANDARD.md` v2, `CONTENT.md` §5.
+Quellen: `HEADS-BRIEF-V2.md` (Common part und Brief ScalePoint Booking), `MIGRATION.md` §1, `PRODUCT-UX-STANDARD.md` v2, `CONTENT.md` §5.
 
 ## Abgrenzung zu PR #6
 

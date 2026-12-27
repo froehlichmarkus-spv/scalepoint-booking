@@ -1,6 +1,6 @@
 defmodule TymeslotWeb.GrowthOsBillingChainTest do
   @moduledoc """
-  The automated BookDesk24 plan chain, driven only by signed growth-os-billing
+  The automated ScalePoint Booking plan chain, driven only by signed growth-os-billing
   pushes to `POST /webhooks/growth-os-billing`: signup trial, checkout,
   dunning with grace, restriction, reactivation, cancel at period end, and
   the trial that ends without a payment.

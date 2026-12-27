@@ -123,7 +123,8 @@ echo ""
 # Build context is the current directory (the repository root). The tag matches
 # docker-compose.build.yml, and stays clear of the published luka1thb/tymeslot
 # image that docker-compose.yml pulls.
-docker build -f Dockerfile.docker -t tymeslot:local .
+git_commit="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
+docker build -f Dockerfile.docker --build-arg "GIT_COMMIT=${git_commit}" -t tymeslot:local .
 
 echo ""
 echo "========================================"

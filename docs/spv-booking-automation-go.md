@@ -1,4 +1,4 @@
-# BookDesk24: automatic plan chain, GO package
+# ScalePoint Booking: automatic plan chain, GO package
 
 One GO from Markus runs this file top to bottom. Executor: Outreach OS Lead (or the Booking head). Every step has a check; a failed check means section 7 (rollback), then report.
 
@@ -16,7 +16,7 @@ Never print, echo, cat or log a secret value. Check names only (`grep -c '^NAME=
 | Billing push | billing `MODULE_BOOKING_WEBHOOK_URL=https://book.scalepoint-ventures.com/webhooks/growth-os-billing`; Booking verifies `X-GOS-Signature` (HMAC-SHA256, 5 min) with `GROWTH_OS_BILLING_WEBHOOK_SECRET`. Probe 2026-11-27: wrong key 400, billing key accepted. No booking push has happened yet (0 booking accounts at billing). |
 | Resync | Oban cron every 6 h pulls `GET /v1/entitlements` for trials, past-due and ended periods |
 | Access | Pro while `trialing` (trial not over), `active`, or `past_due` inside `grace_until`. Free immediately on `read_only` or `canceled`, and when `past_due` `grace_until` is not still ahead. Grace is compared with the payload's test-clock time only when `GROWTH_OS_BILLING_TEST_CLOCK` is on; otherwise the wall clock. Free: 1 event type, 1 calendar, Pro features off, extra event types paused, not deleted |
-| Booking mails | `SEND_EMAILS=true`, Resend, From `BookDesk24 <noreply@scalepoint-ventures.com>`, Reply-To `support@scalepoint-ventures.com`. Booking sends account and booking mails only, no plan mails |
+| Booking mails | `SEND_EMAILS=true`, Resend, From `ScalePoint Booking <noreply@scalepoint-ventures.com>`, Reply-To `support@scalepoint-ventures.com`. Booking sends account and booking mails only, no plan mails |
 | Billing mails | billing sends trial_ending, subscription_started, payment_failed_d0/d3/d6, read_only, payment_recovered, cancel_scheduled, subscription_ended. `trial_started` exists only in the local billing copy, not deployed |
 | Billing mode | `ALLOW_LIVE_MODE=false`, `MAIL_ALLOW_REAL_RECIPIENTS=false`, `MAIL_TEST_RECIPIENT` is a Resend sink, so billing mails in test mode do not reach a person today |
 
@@ -152,7 +152,7 @@ curl -fsS -X POST https://billing.scalepoint-ventures.com/internal/tick -H "Auth
 
 | # | Step | Expected |
 | --- | --- | --- |
-| 6.1 | Sign up `markus+boo-e2e1@…` on `/auth/signup`, open the verify mail | Verify mail from BookDesk24 (Resend); account verified |
+| 6.1 | Sign up `markus+boo-e2e1@…` on `/auth/signup`, open the verify mail | Verify mail from ScalePoint Booking (Resend); account verified |
 | 6.2 | Read plan | `pro`, `trialing`, trial ends in 14 days, version ≥ 1 (billing push arrived) |
 | 6.3 | Inbox | One `trial_started` mail from billing (`markus+trial-started@…`); its button opens `/welcome` → `/dashboard`. No second welcome mail from Booking |
 | 6.4 | Create a second event type, enable a Pro feature (polls) | Allowed during trial |

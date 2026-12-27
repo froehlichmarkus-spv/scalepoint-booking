@@ -31,12 +31,12 @@ defmodule TymeslotWeb.Layouts do
   embed_templates "layouts/*"
 
   @doc """
-  Document-title suffix. The login page is BookDesk24. Every other page in
+  Document-title suffix. The login page is ScalePoint Booking. Every other page in
   this layout keeps the suite title.
   """
   @spec title_suffix(map()) :: String.t()
   def title_suffix(assigns) do
-    if login_request?(assigns), do: "BookDesk24", else: Brands.suite_title()
+    if login_request?(assigns), do: "ScalePoint Booking", else: Brands.suite_title()
   end
 
   defp login_request?(assigns) do

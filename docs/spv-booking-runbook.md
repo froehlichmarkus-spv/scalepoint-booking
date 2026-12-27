@@ -109,11 +109,11 @@ Ein älteres Image wieder einsetzen: siehe „Image bauen und ausrollen“, Schr
 
 ## Abrechnung einschalten
 
-Die gemeinsame Abrechnung läuft auf `https://billing.scalepoint-ventures.com`. BookDesk24 legt keinen Stripe-Schlüssel ab und ändert `automatic_tax` nicht. Trial-Ende-Mails schickt die Abrechnung. Die alte Vorlage in dieser App bleibt aus, sobald der HTTP-Client aktiv ist.
+Die gemeinsame Abrechnung läuft auf `https://billing.scalepoint-ventures.com`. ScalePoint Booking legt keinen Stripe-Schlüssel ab und ändert `automatic_tax` nicht. Trial-Ende-Mails schickt die Abrechnung. Die alte Vorlage in dieser App bleibt aus, sobald der HTTP-Client aktiv ist.
 
 In `/opt/spv-booking/deploy/.env` stehen nur die Namen. Die geheimen Werte kommen aus `/opt/growth-os-billing/.env` und gehören nicht ins Git und nicht in den Chat.
 
-| Name in BookDesk24 | Wert |
+| Name in ScalePoint Booking | Wert |
 | --- | --- |
 | `GROWTH_OS_BILLING_URL` | `https://billing.scalepoint-ventures.com` |
 | `GROWTH_OS_BILLING_API_KEY` | `MODULE_BOOKING_API_KEY` aus `/opt/growth-os-billing/.env` |
@@ -169,13 +169,13 @@ curl -fsS https://billing.scalepoint-ventures.com/healthz
 curl -fsS http://127.0.0.1:4473/healthcheck
 ```
 
-Sind URL und API-Key gesetzt, spricht die App mit `Tymeslot.Plans.BillingClient.HTTP`. Der Satz „Die Abrechnung von BookDesk24 ist noch nicht da“ erscheint nur, solange `GET /healthz` auf dem Billing-Host nicht mit 2xx antwortet. Webhooks kommen an `POST /webhooks/growth-os-billing`.
+Sind URL und API-Key gesetzt, spricht die App mit `Tymeslot.Plans.BillingClient.HTTP`. Der Satz „Die Abrechnung von ScalePoint Booking ist noch nicht da“ erscheint nur, solange `GET /healthz` auf dem Billing-Host nicht mit 2xx antwortet. Webhooks kommen an `POST /webhooks/growth-os-billing`.
 
 ## Transaktionsmail über Resend
 
 Die Anwendung bleibt auf SMTP, solange `RESEND_API_KEY` leer ist. Ein gesetzter Schlüssel in Produktion schaltet auf Resend um, auch wenn `EMAIL_ADAPTER` weiter `smtp` ist. Der Schlüssel darf nur senden. Die Anwendung ruft beim Start keine Domain-API auf.
 
-Absender, wenn `MAIL_FROM` leer ist und Compose den Standard einsetzt: `BookDesk24 <noreply@scalepoint-ventures.com>`. Antworten gehen an `support@scalepoint-ventures.com` (`MAIL_REPLY_TO`). Ein Mandant mit eigenem Absendernamen behält diesen Namen. Die Domain `scalepoint-ventures.com` muss in Resend schon verifiziert sein. Der reine Sendeschlüssel kann das nicht prüfen.
+Absender, wenn `MAIL_FROM` leer ist und Compose den Standard einsetzt: `ScalePoint Booking <noreply@scalepoint-ventures.com>`. Antworten gehen an `support@scalepoint-ventures.com` (`MAIL_REPLY_TO`). Ein Mandant mit eigenem Absendernamen behält diesen Namen. Die Domain `scalepoint-ventures.com` muss in Resend schon verifiziert sein. Der reine Sendeschlüssel kann das nicht prüfen.
 
 Zustellung ist aus, solange `SEND_EMAILS` nicht `true` ist. Dann schreibt die Anwendung die Mail nur ins Log.
 

@@ -8,8 +8,8 @@ defmodule Tymeslot.Emails.Shared.DsMailTest do
   import Tymeslot.EmailTestHelpers
 
   test "eyebrow is BOOKING · TOPIC" do
-    assert DsMail.booking_eyebrow("Confirmed") == "BookDesk24 · Confirmed"
-    assert DsMail.booking_eyebrow("Bestätigt") == "BookDesk24 · Bestätigt"
+    assert DsMail.booking_eyebrow("Confirmed") == "ScalePoint Booking · Confirmed"
+    assert DsMail.booking_eyebrow("Bestätigt") == "ScalePoint Booking · Bestätigt"
   end
 
   test "the shell carries the header CIDs, the navy button and the legal links" do
@@ -54,7 +54,7 @@ defmodule Tymeslot.Emails.Shared.DsMailTest do
     email = AppointmentConfirmation.render(:attendee, "guest@example.com", details)
 
     assert email.html_body =~ "role=\"article\""
-    assert email.html_body =~ "BookDesk24 ·"
+    assert email.html_body =~ "ScalePoint Booking ·"
     assert email.html_body =~ "cid:header-booking-light@booking.scalepoint"
     assert email.html_body =~ details.attendee_name
 
@@ -70,7 +70,7 @@ defmodule Tymeslot.Emails.Shared.DsMailTest do
     verify = EmailVerification.render(user, "https://book.scalepoint-ventures.com/verify/tok")
 
     for email <- [reset, verify] do
-      assert email.html_body =~ "BookDesk24 ·"
+      assert email.html_body =~ "ScalePoint Booking ·"
       refute email.html_body =~ "Tymeslot"
       refute email.text_body =~ "Tymeslot"
     end

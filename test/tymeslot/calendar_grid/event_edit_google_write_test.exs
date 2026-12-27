@@ -242,7 +242,7 @@ defmodule Tymeslot.CalendarGrid.EventEditGoogleWriteTest do
                "shared" => %{"room" => "4.12"}
              }
 
-      assert sent["source"]["title"] == "BookDesk24"
+      assert sent["source"]["title"] == "ScalePoint Booking"
     end
   end
 end

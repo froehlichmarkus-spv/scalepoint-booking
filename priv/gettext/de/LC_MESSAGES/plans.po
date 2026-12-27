@@ -114,8 +114,8 @@ msgstr "Bereitgestellt von"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
-msgid "Powered by BookDesk24"
-msgstr "Bereitgestellt von BookDesk24"
+msgid "Powered by ScalePoint Booking"
+msgstr "Bereitgestellt von ScalePoint Booking"
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -150,8 +150,8 @@ msgstr "Der Free-Tarif umfasst 1 Terminart. Wechsle zu Pro für unbegrenzte Term
 
 #: lib/tymeslot_web/live/dashboard/meeting_settings/meeting_type_form/creation.ex
 #, elixir-autogen, elixir-format
-msgid "This needs BookDesk24 Pro."
-msgstr "Dafür brauchst du BookDesk24 Pro."
+msgid "This needs ScalePoint Booking Pro."
+msgstr "Dafür brauchst du ScalePoint Booking Pro."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format
@@ -196,8 +196,8 @@ msgstr "Dein Logo und deine Akzentfarbe gehören zu Pro."
 
 #: lib/tymeslot/plans/billing.ex
 #, elixir-autogen, elixir-format
-msgid "BookDesk24 billing is not connected yet. Try again later or write to %{email}."
-msgstr "Die Abrechnung von BookDesk24 ist noch nicht da. Versuch es später noch einmal oder schreib an %{email}."
+msgid "ScalePoint Booking billing is not connected yet. Try again later or write to %{email}."
+msgstr "Die Abrechnung von ScalePoint Booking ist noch nicht da. Versuch es später noch einmal oder schreib an %{email}."
 
 #: lib/tymeslot_web/live/dashboard/plan_component.ex
 #, elixir-autogen, elixir-format

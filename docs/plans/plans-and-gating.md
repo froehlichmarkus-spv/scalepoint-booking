@@ -1,4 +1,4 @@
-# BookDesk24: Pläne, Gating und Design-Tokens
+# ScalePoint Booking: Pläne, Gating und Design-Tokens
 
 Stand: 25.11.2026. Umgesetzt im Fork `froehlichmarkus-spv/scalepoint-booking`
 auf `feat/bookdesk24-plans-gating`. Kein Deploy, kein Merge, keine Secrets.
@@ -19,9 +19,9 @@ existieren im Fork, die Zeilennummern weichen ab. Interne Modulnamen
 | Free-Kalender | Ein Kalender, jeder Provider inklusive Google. Meet, Zoom und Teams sind Pro. |
 | Free sonst | Keine Gruppen, Polls, Serien, Zahlungen, Webhooks, Slack, Telegram, Erinnerungen, weiteren Buchungsseiten. Fragen und Analytics an. Bestätigung und Storno bleiben an. |
 | Downgrade | Pausiert, löscht nie. Überzählige Event-Typen sind nicht öffentlich buchbar. Bestehende Kalender bleiben für die Konfliktprüfung aktiv. |
-| Badge | Free: fest „Powered by BookDesk24“, nicht abschaltbar. Pro: kein Badge. |
+| Badge | Free: fest „Powered by ScalePoint Booking“, nicht abschaltbar. Pro: kein Badge. |
 | White-Label | Pro: eigenes Logo und eigene Akzentfarbe nur auf der Buchungsseite. Die Akzentfarbe überschreibt dort `--spv-teal`, `--spv-teal-strong` und `--spv-teal-light`. |
-| Namen | `product_name` BookDesk24, `byline` by ScalePoint, `suite_name` ScalePoint Ventures Growth OS, `module_name` Booking, Seitentitel Admin/Login/Dashboard: ScalePoint Growth OS · Booking. Mandanten überschreiben die Felder in der Brand-JSON oder per ENV. |
+| Namen | `product_name` ScalePoint Booking, `byline` by ScalePoint, `suite_name` ScalePoint Ventures Growth OS, `module_name` Booking, Seitentitel Admin/Login/Dashboard: ScalePoint Growth OS · Booking. Mandanten überschreiben die Felder in der Brand-JSON oder per ENV. |
 | Design | `brand/tokens.css` ist die gemeinsame Token-Datei mit dem Growth-OS-CRM. Cards weiß, Radius 8px, dezente Border. Teal für CTAs und aktive Zustände. DM Serif Display nur für Headlines, Inter für die UI. |
 | Connect | `AccountCurrency.charges_enabled_for_user?/1`. `PAYMENT_APPLICATION_FEE_BP` nicht setzen. |
 | DATABASE_URL | Sonderzeichen im Passwort sind PR #1. Hier nicht erneut geändert. |
@@ -47,7 +47,7 @@ auf `users`. Reconnect schreibt die bestehende Zeile und zählt nicht als neu.
 - Free kann keinen zweiten Event-Typ anlegen, auch nicht per Duplizieren oder parallel.
 - Free kann keinen zweiten Kalender verbinden. Reconnect des vorhandenen Kalenders bleibt möglich.
 - Free: Gruppe, Preis, Reminder, Meet/Zoom/Teams, Webhook/Slack/Telegram, Poll, Serie und zusätzliche Buchungsseite werden serverseitig abgelehnt.
-- Badge „Powered by BookDesk24“ auf den Themes, im Embed und in der `.ics`-Beschreibung bei Free. Pro ohne Badge.
+- Badge „Powered by ScalePoint Booking“ auf den Themes, im Embed und in der `.ics`-Beschreibung bei Free. Pro ohne Badge.
 - Pro-Logo und Pro-Akzent nur auf der Buchungsseite. Free zeigt das hochgeladene Logo nicht.
 - Downgrade löscht nichts. Überzählige Event-Typen sind nicht buchbar. Bestehende Buchungen bleiben.
 - Webhook-Replay und eine ältere `source_version` ändern den gespeicherten Plan nicht.

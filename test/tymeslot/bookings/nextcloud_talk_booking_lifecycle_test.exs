@@ -96,7 +96,8 @@ defmodule Tymeslot.Bookings.NextcloudTalkBookingLifecycleTest do
                 "permissions" => 244,
                 "lobbyState" => 1,
                 "lobbyTimer" => DateTime.to_unix(start_time),
-                "description" => "Booked through BookDesk24.\n\nReference: " <> reference(booked)
+                "description" =>
+                  "Booked through ScalePoint Booking.\n\nReference: " <> reference(booked)
               }}
            ]
 

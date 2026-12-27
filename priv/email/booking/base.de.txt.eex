@@ -13,7 +13,7 @@ Fragen? Antworte einfach auf diese Mail oder schreib an support@scalepoint-ventu
 
 --
 <%= assigns["footer_reason"] %>
-<%= if assigns["powered_by"] do %>Powered by BookDesk24
+<%= if assigns["powered_by"] do %>Powered by ScalePoint Booking
 <% end %>ScalePoint Ventures Oy · Almavägen 26, 65610 Mustasaari, Finnland · Y-Tunnus 3620767-9
 Datenschutz: <%= assigns["privacy_url"] %>
 Impressum: <%= assigns["notice_url"] %>

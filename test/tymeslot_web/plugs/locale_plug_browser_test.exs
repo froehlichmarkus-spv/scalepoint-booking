@@ -1,6 +1,6 @@
 defmodule TymeslotWeb.Plugs.LocalePlugBrowserTest do
   @moduledoc """
-  First-visit language detection for Outreach OS.
+  First-visit language detection for Growth OS.
 
   A browser whose preferred language is `de*` gets German. Anything else
   gets English. A manual choice, stored in the `bd_locale` cookie and the

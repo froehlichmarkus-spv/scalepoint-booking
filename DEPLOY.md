@@ -71,7 +71,7 @@ Nimmt die Site aus Caddy und lädt neu. Container stoppen zusätzlich mit `SPV_S
 
 ## Marken
 
-`deploy/brands/scalepoint.json` ist die produktive Marke und der Standard. `deploy/brands/neutral.json` ist die Vorlage BookDesk24 (`booking@bookdesk24.com`). Sie steht auf `enabled: false`. Die Domain ist nicht gekauft. Aktivierung, DNS und SMTP stehen in `docs/plans/bookdesk24.md`. `SEED_NEUTRAL_TENANT` bleibt in der Produktion `false`.
+`deploy/brands/scalepoint.json` ist die produktive Marke und der Standard. `deploy/brands/neutral.json` ist die Vorlage ScalePoint Booking (`booking@bookdesk24.com`). Sie steht auf `enabled: false`. Die Domain ist nicht gekauft. Aktivierung, DNS und SMTP stehen in `docs/plans/bookdesk24.md`. `SEED_NEUTRAL_TENANT` bleibt in der Produktion `false`.
 
 Eine schon eingereihte Mail an eine zurückgezogene Platzhalter-Adresse wird nicht mehr zugestellt. Wer die wartenden Jobs abbrechen will, tut das erst nach Freigabe und löscht dabei keine Benutzer:
 

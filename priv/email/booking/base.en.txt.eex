@@ -13,7 +13,7 @@ Questions? Reply to this email or write to support@scalepoint-ventures.com.
 
 --
 <%= assigns["footer_reason"] %>
-<%= if assigns["powered_by"] do %>Powered by BookDesk24
+<%= if assigns["powered_by"] do %>Powered by ScalePoint Booking
 <% end %>ScalePoint Ventures Oy · Almavägen 26, 65610 Mustasaari, Finland · Business ID 3620767-9
 Privacy: <%= assigns["privacy_url"] %>
 Legal notice: <%= assigns["notice_url"] %>

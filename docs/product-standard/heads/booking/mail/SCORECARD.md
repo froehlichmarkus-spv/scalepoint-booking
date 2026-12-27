@@ -1,10 +1,10 @@
-# Scorecard · BookDesk24 mail on Growth OS base v3
+# Scorecard · ScalePoint Booking mail on Growth OS base v3
 
 Measured on the rendered booking set (confirmation guest and host, reminder, reschedule, cancellation, password reset, verify email, payment refund), German and English. A 9 means that check was run, not assumed. Nothing was sent.
 
 | # | Criterion | Score | Evidence |
 |---|---|---|---|
-| 1 | Header / Polar Light | **9** | Light and dark header PNGs are the booking CID pair (`header-booking-light@2x.png`, `header-booking-dark@2x.png`), shown at 600×144. Light and dark shots show the ridge, the aurora edge, and the Growth OS · BookDesk24 pill. |
+| 1 | Header / Polar Light | **9** | Light and dark header PNGs are the booking CID pair (`header-booking-light@2x.png`, `header-booking-dark@2x.png`), shown at 600×144. Light and dark shots show the ridge, the aurora edge, and the Growth OS · ScalePoint Booking pill. |
 | 2 | Hierarchy and typography | **9** | Eyebrow, one `h1` at 27/34, body at 16/26. One arrow button (`Meeting beitreten` / `Join meeting`). Reschedule and cancel stay text links. The old meeting-details table is no longer repeated above the slot card. |
 | 3 | Tangibility (product card) | **9** | Slot card on confirmation, reminder, reschedule, and cancellation (date, time with the recipient's zone, status chip, with / duration / location). Invoice card on the payment-refund mail. |
 | 4 | Footer readability and links | **9.5** | Reason line, company line, underlined Datenschutz/Impressum or Privacy/Legal notice. Both languages use `https://scalepoint-ventures.com/growthos/legal/privacy` and `/notice`. Terms stay hidden. Footer ink `#4A5566` on `#F4F7FB` and link `#0B6E66` on white are in `MailPolicy.contrast_pairs/0` and clear 4.5:1. |

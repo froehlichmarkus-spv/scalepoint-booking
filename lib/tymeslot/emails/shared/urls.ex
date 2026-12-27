@@ -1,6 +1,6 @@
 defmodule Tymeslot.Emails.Shared.Urls do
   @moduledoc """
-  App URL building helpers for BookDesk24 emails.
+  App URL building helpers for ScalePoint Booking emails.
   """
 
   alias Tymeslot.Utils.UrlBuilder

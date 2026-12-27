@@ -61,7 +61,7 @@ defmodule Tymeslot.Webhooks.PayloadBuilder do
       webhook_id: "test",
       data: %{
         message:
-          "This is a test webhook from BookDesk24. If you receive this, your webhook is configured correctly!",
+          "This is a test webhook from ScalePoint Booking. If you receive this, your webhook is configured correctly!",
         test: true
       }
     }
